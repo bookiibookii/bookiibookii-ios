@@ -41,11 +41,9 @@ struct LibraryCardSharePreview: View {
                 VStack(alignment: .leading, spacing: 8) {
                     bookTitleChip
 
-                    Image("ic_quote")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundColor(isLightTextTheme ? Color("main100") : Color.white.opacity(0.85))
+                    // 다운로드 이미지에서도 깨지지 않도록 SVG 에셋 대신 벡터 Shape로 그림
+                    QuoteIconShape()
+                        .fill(isLightTextTheme ? Color("main100") : Color.white.opacity(0.85))
                         .frame(width: 28, height: 28)
                         .padding(.top, 12)
 
