@@ -54,11 +54,15 @@ private struct FitContentDetentModifier: ViewModifier {
     @State private var contentHeight: CGFloat = 0
 
     func body(content: Content) -> some View {
-        content
-            .fixedSize(horizontal: false, vertical: true)
-            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
-            .frame(maxHeight: .infinity, alignment: .top)
-            .presentationDetents(contentHeight > 0 ? [.height(contentHeight)] : [.medium])
+        // 콘텐츠를 이상적 높이(내부 ScrollView 포함 전체 펼침)로 측정하고,
+        // 화면보다 길어지는 경우에만 바깥 스크롤로 넘친 부분을 볼 수 있게 한다.
+        ScrollView(showsIndicators: false) {
+            content
+                .fixedSize(horizontal: false, vertical: true)
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentHeight = $0 }
+        }
+        .scrollBounceBehavior(.basedOnSize)
+        .presentationDetents(contentHeight > 0 ? [.height(contentHeight)] : [.medium])
     }
 }
 
