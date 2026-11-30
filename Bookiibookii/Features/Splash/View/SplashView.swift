@@ -68,6 +68,7 @@ struct SplashView: View {
             .frame(width: 204, height: 22)
             .foregroundColor(Color("main200"))
             .frame(height: 68)
+            .a11yDecorative()
     }
 
     // MARK: - 프레임 1: 중앙 대형 워드마크
@@ -78,6 +79,8 @@ struct SplashView: View {
             .scaledToFit()
             .frame(width: 300, height: 32)
             .foregroundColor(Color("main200"))
+            .accessibilityLabel(A11yLabel.appName)
+            .a11yHeader()
             .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
 
@@ -130,6 +133,7 @@ struct SplashView: View {
                     Spacer().frame(height: 28)
 
                     preview()
+                        .a11yDecorative()
                 }
                 .frame(maxWidth: .infinity)
             }

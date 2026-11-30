@@ -59,6 +59,7 @@ struct LoginView: View {
                 .scaledToFit()
                 .frame(width: 72, height: 72)
                 .foregroundColor(Color("white"))
+                .a11yDecorative()
 
             Image("ic_bookii_text")
                 .renderingMode(.template)
@@ -66,6 +67,7 @@ struct LoginView: View {
                 .scaledToFit()
                 .frame(width: 204, height: 22)
                 .foregroundColor(Color("white"))
+                .a11yDecorative()
 
             (
                 Text("읽고, 교환하고, 기록하다 -\n")
@@ -90,15 +92,16 @@ struct LoginView: View {
                 .foregroundColor(Color("white"))
 
             HStack(spacing: 24) {
-                circleButton(icon: "ic_kakao", background: Color("kakao"), action: viewModel.loginWithKakao)
-                circleButton(icon: "ic_google", background: Color("white"), action: viewModel.loginWithGoogle)
-                circleButton(icon: "ic_apple", background: Color("black"), tint: Color("white"), action: viewModel.loginWithApple)
+                circleButton(icon: "ic_kakao", label: A11yLabel.loginKakao, background: Color("kakao"), action: viewModel.loginWithKakao)
+                circleButton(icon: "ic_google", label: A11yLabel.loginGoogle, background: Color("white"), action: viewModel.loginWithGoogle)
+                circleButton(icon: "ic_apple", label: A11yLabel.loginApple, background: Color("black"), tint: Color("white"), action: viewModel.loginWithApple)
             }
         }
     }
 
     private func circleButton(
         icon: String,
+        label: String,
         background: Color,
         tint: Color? = nil,
         action: @escaping () -> Void
@@ -122,6 +125,7 @@ struct LoginView: View {
             .background(background)
             .clipShape(Circle())
         }
+        .accessibilityLabel(label)
     }
 
     // MARK: - 약관 안내 (tv_terms_notice 대응)
