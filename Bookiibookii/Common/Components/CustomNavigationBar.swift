@@ -13,18 +13,14 @@ struct CustomNavigationBar: View {
 
     var body: some View {
         HStack(spacing: 0) {
-            Button(action: onBack) {
-                Image(systemName: "chevron.backward")
-                    .font(.system(size: 20, weight: .bold))
-                    .foregroundStyle(Color("grey700"))
-            }
-            .frame(width: 44, height: 44)
+            BookiiBackButton(icon: .sfChevronBackward, iconSize: 20, tint: Color("grey700"), tapSize: 44, action: onBack)
 
             Spacer()
 
             Text(title)
                 .pretendardText(size: 18, weight: .medium)
                 .foregroundStyle(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 

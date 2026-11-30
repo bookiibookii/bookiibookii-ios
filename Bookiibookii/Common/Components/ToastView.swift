@@ -25,6 +25,7 @@ struct ToastView: ViewModifier {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
                     Text(message.text)
                         .pretendardText(size: 14)
                         .foregroundColor(Color("grey700"))
@@ -41,6 +42,7 @@ struct ToastView: ViewModifier {
                 .padding(.bottom, bottomPadding)
                 .transition(.opacity.combined(with: .move(edge: .bottom)))
                 .task(id: message) {
+                    A11yAnnouncer.announce(message.text)
                     try? await Task.sleep(nanoseconds: 2_000_000_000)
                     guard !Task.isCancelled else { return }
                     withAnimation(.easeOut(duration: 0.3)) { self.message = nil }

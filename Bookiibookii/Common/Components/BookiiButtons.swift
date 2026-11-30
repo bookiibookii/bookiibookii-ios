@@ -44,6 +44,7 @@ struct FooterButton: View {
             .background(containerColor)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
+        .accessibilityLabel(text)
         .disabled(!enabled || isLoading)
         .overlay {
             if !enabled, !isLoading, let onDisabledTap {

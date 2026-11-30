@@ -19,6 +19,7 @@ struct DeletePopover: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundColor(Color("grey700"))
+                    .a11yDecorative()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)

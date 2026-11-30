@@ -41,6 +41,7 @@ struct ProfilePlaceholder: View {
                 .resizable()
                 .scaledToFill()
                 .frame(width: size, height: size)
+                .a11yDecorative()
             if let imageUrl, !imageUrl.isEmpty, let url = URL(string: imageUrl) {
                 KFImage(url)
                     .placeholder { Color.clear }
@@ -49,6 +50,7 @@ struct ProfilePlaceholder: View {
                     .resizable()
                     .scaledToFill()
                     .frame(width: size, height: size)
+                    .a11yDecorative()
             }
         }
         .frame(width: size, height: size)

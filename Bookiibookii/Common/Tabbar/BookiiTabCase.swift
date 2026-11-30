@@ -14,6 +14,14 @@ enum BookiiTabCase: Int, CaseIterable {
         }
     }
 
+    var a11yLabel: String {
+        switch self {
+        case .home: return A11yLabel.tabExplore
+        case .tracker: return A11yLabel.tabTracker
+        case .library: return A11yLabel.tabLibrary
+        }
+    }
+
     var iconName: String {
         switch self {
         case .home: return "ic_group_32"

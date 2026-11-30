@@ -65,6 +65,8 @@ struct MainTabView: View {
             )
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(tab.a11yLabel)
+        .a11ySelected(isSelected)
     }
 }
 
