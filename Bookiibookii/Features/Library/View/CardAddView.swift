@@ -347,7 +347,7 @@ struct CardAddView: View {
 
             multilineField(
                 text: $viewModel.memo,
-                placeholder: "어떤 책을 읽어볼까요?",
+                placeholder: "해당 구절의 코멘트를 작성해주세요",
                 height: viewModel.memo.isEmpty ? 52 : 120
             )
         }
