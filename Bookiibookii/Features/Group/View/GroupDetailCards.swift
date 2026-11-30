@@ -151,6 +151,7 @@ struct GroupDetailDescriptionCard: View {
                             .pretendardText(size: 14)
                             .foregroundColor(Color("grey500"))
                             .padding(.horizontal, 6)
+                            .padding(.vertical, 2)
                             .background(RoundedRectangle(cornerRadius: 8).fill(Color("grey100")))
                         HStack(alignment: .bottom, spacing: 4) {
                             Text(exchangePlaceName)

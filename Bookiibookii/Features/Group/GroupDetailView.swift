@@ -77,9 +77,10 @@ struct GroupDetailView: View {
                 viewModel: commentVM,
                 peekHeight: $peekHeight,
                 onProfileTap: { selectedProfileNickname = NicknameRoute(nickname: $0) },
-                onInputFocus: { sheetDetent = .fraction(0.6) }
+                onInputFocus: { sheetDetent = .large }
             )
-            .presentationDetents([.height(peekHeight), .fraction(0.6)], selection: $sheetDetent)
+            // 최소: 댓글 0개 크기(헤더+입력창), 최대: 화면 최상단까지 채움
+            .presentationDetents([.height(peekHeight), .large], selection: $sheetDetent)
             .presentationDragIndicator(.visible)
             .presentationCornerRadius(20)
             .presentationBackground(Color("white"))
@@ -91,7 +92,7 @@ struct GroupDetailView: View {
             // 답글 진입 시 시트를 펼쳐 대상 댓글과 입력창이 함께 보이게 한다.
             // 포커스/키보드는 CommentInputTextView가 focusTrigger로 처리.
             .onChange(of: commentVM.state.replyRequestId) { _, newValue in
-                if newValue > 0 { sheetDetent = .fraction(0.6) }
+                if newValue > 0 { sheetDetent = .large }
             }
             // 시트가 상세 위에 뜨므로 댓글 토스트도 시트 안에서 표시해야 보인다
             .toast($commentVM.toast)

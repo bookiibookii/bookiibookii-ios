@@ -301,7 +301,7 @@ private struct CommentInputField: View {
     @ObservedObject var viewModel: GroupCommentViewModel
     var onInputFocus: (() -> Void)?
 
-    @State private var contentHeight: CGFloat = 48
+    @State private var contentHeight: CGFloat = 40
 
     private var effectiveContent: String {
         let draft = viewModel.state.draft
