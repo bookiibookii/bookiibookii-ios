@@ -76,20 +76,14 @@ struct AddressManagementView: View {
 
     private var header: some View {
         HStack {
-            Button { dismiss() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { dismiss() }
 
             Spacer()
 
             Text("주소지 관리")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -132,6 +126,7 @@ struct AddressManagementView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     // MARK: - Content
@@ -224,6 +219,7 @@ struct AddressManagementView: View {
                 viewModel.menuDeliveryId = viewModel.menuDeliveryId == address.id ? nil : address.id
                 viewModel.menuExchangeId = nil
             }
+            .accessibilityLabel(A11yLabel.moreMenuOf(address.placeName))
 
             if viewModel.menuDeliveryId == address.id {
                 overflowMenu(
@@ -248,6 +244,7 @@ struct AddressManagementView: View {
                 viewModel.menuExchangeId = viewModel.menuExchangeId == address.id ? nil : address.id
                 viewModel.menuDeliveryId = nil
             }
+            .accessibilityLabel(A11yLabel.moreMenuOf(address.placeName))
 
             if viewModel.menuExchangeId == address.id {
                 overflowMenu(
@@ -299,6 +296,7 @@ struct AddressManagementView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 
     private func meatballButton(action: @escaping () -> Void) -> some View {
@@ -338,6 +336,7 @@ struct AddressManagementView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)

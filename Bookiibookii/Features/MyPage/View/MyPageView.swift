@@ -76,20 +76,14 @@ struct MyPageView: View {
 
     private var topBar: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("마이페이지")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -101,6 +95,7 @@ struct MyPageView: View {
                     .frame(width: 40, height: 40)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.settings)
         }
         .padding(.horizontal, 16)
         .frame(height: 68)
@@ -175,6 +170,7 @@ struct MyPageView: View {
                     .clipShape(RoundedRectangle(cornerRadius: 12))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.shareProfile)
         }
     }
 
@@ -232,6 +228,7 @@ struct MyPageView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 28, height: 28)
+                .a11yDecorative()
 
             if let intro = viewModel.profile?.introduction, !intro.isEmpty {
                 Text(intro)
@@ -258,6 +255,7 @@ struct MyPageView: View {
                     Text("한 줄 소개를 입력하세요...")
                         .pretendardText(size: 15, weight: .regular)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
 
                 TextField("", text: Binding(
@@ -269,6 +267,7 @@ struct MyPageView: View {
                 .tint(Color("main200"))
                 .lineLimit(1...4)
                 .focused($isIntroductionFocused)
+                .accessibilityLabel(A11yLabel.introductionInput)
             }
             .frame(maxWidth: .infinity, minHeight: 80, alignment: .topLeading)
 
@@ -332,6 +331,7 @@ struct MyPageView: View {
             sectionHeader(title: "나의 책장", showChevron: true) {
                 container.navigationRouter.push(to: .myBookShelf)
             }
+            .accessibilityLabel(A11yLabel.viewBookshelf)
 
             if !viewModel.userBooks.isEmpty {
                 ScrollView(.horizontal, showsIndicators: false) {
@@ -354,6 +354,7 @@ struct MyPageView: View {
                 let nickname = viewModel.profile?.nickname ?? ""
                 container.navigationRouter.push(to: .myReviews(initialTab: .written, nickname: nickname))
             }
+            .accessibilityLabel(A11yLabel.viewWrittenReviews)
 
             summaryCard {
                 HStack(spacing: 8) {
@@ -363,6 +364,7 @@ struct MyPageView: View {
                         .scaledToFit()
                         .frame(width: 24, height: 24)
                         .foregroundColor(Color("main200"))
+                        .a11yDecorative()
 
                     HStack(spacing: 0) {
                         Text("\(viewModel.bookReviewCount)")
@@ -372,6 +374,7 @@ struct MyPageView: View {
                             .pretendardText(size: 16, weight: .regular)
                             .foregroundColor(Color("grey700"))
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
 
@@ -393,6 +396,7 @@ struct MyPageView: View {
                 let nickname = viewModel.profile?.nickname ?? ""
                 container.navigationRouter.push(to: .myReviews(initialTab: .received, nickname: nickname))
             }
+            .accessibilityLabel(A11yLabel.viewReceivedReviews)
 
             summaryCard {
                 HStack(spacing: 8) {
@@ -400,6 +404,7 @@ struct MyPageView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
 
                     receivedSummaryText
                 }
@@ -438,6 +443,7 @@ struct MyPageView: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Shared Components
@@ -454,6 +460,7 @@ struct MyPageView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
                 }
             }
         }
@@ -601,6 +608,7 @@ private struct WrittenReviewCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -643,6 +651,7 @@ private struct ReceivedReviewCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .contain)
     }
 
     private var reviewerHeader: some View {
@@ -683,6 +692,7 @@ private struct ReactionChip: View {
                 .scaledToFit()
                 .frame(width: 20, height: 20)
                 .foregroundColor(isBoomUp ? Color("main200") : Color("grey500"))
+                .a11yDecorative()
 
             Text(isBoomUp ? "좋았어요" : "별로였어요")
                 .pretendardText(size: 14, weight: .medium)
@@ -713,6 +723,8 @@ private struct StarRatingView: View {
                     .foregroundColor(Color("sub200"))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

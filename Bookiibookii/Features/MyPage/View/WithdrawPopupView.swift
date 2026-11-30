@@ -10,20 +10,11 @@ struct WithdrawPopupView: View {
                 Text("회원 탈퇴")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
 
                 Spacer()
 
-                Button(action: onCancel) {
-                    Image("ic_x")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 20, height: 20)
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 32, height: 32)
-                        .background(Circle().fill(Color("grey100")))
-                }
-                .buttonStyle(.plain)
+                BookiiCloseButton(action: onCancel)
             }
 
             Text("회원 탈퇴 시 부키부키에 저장된 모든 정보가 삭제되며, 되돌릴 수 없습니다. 그래도 탈퇴하시겠습니까?")
@@ -40,6 +31,7 @@ struct WithdrawPopupView: View {
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: -3)
+        .a11yModal(onDismiss: onCancel)
     }
 }
 

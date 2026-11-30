@@ -99,20 +99,14 @@ struct ProfileChangeView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("내 프로필")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -149,6 +143,7 @@ struct ProfileChangeView: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(A11yLabel.changeProfilePhoto)
         .frame(maxWidth: .infinity)
     }
 
@@ -176,6 +171,7 @@ struct ProfileChangeView: View {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture { showPhotoSheet = false }
+                .a11yDecorative()
 
             ProfilePhotoBottomSheet(
                 onTakePhoto: {
@@ -198,6 +194,7 @@ struct ProfileChangeView: View {
             )
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
+            .a11yModal(onDismiss: { showPhotoSheet = false })
             .transition(.move(edge: .bottom).combined(with: .opacity))
         }
     }
@@ -302,6 +299,7 @@ struct ProfileChangeView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     private var birthSection: some View {
@@ -318,6 +316,7 @@ struct ProfileChangeView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity)
@@ -329,6 +328,8 @@ struct ProfileChangeView: View {
                 .clipShape(RoundedRectangle(cornerRadius: 16))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.selectBirthdate)
+            .accessibilityValue(viewModel.birthDate == nil ? "" : birthDisplayText)
         }
     }
 

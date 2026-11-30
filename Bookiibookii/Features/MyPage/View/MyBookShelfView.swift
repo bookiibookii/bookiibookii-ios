@@ -101,20 +101,14 @@ struct MyBookShelfView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("나의 책장")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -139,6 +133,7 @@ struct MyBookShelfView: View {
                         .foregroundColor(Color("grey900"))
 
                     countBadge(viewModel.representativeCountText)
+                        .accessibilityLabel(A11yLabel.bookCountOf(viewModel.representativeBooks.count, MyBookShelfViewModel.maxRepresentativeCount))
                 }
 
                 Spacer()
@@ -193,6 +188,7 @@ struct MyBookShelfView: View {
                         .foregroundColor(Color("grey900"))
 
                     countBadge(viewModel.favoriteCountText)
+                        .accessibilityLabel(A11yLabel.bookCountOf(viewModel.favoriteBooks.count, MyBookShelfViewModel.maxFavoriteCount))
                 }
 
                 Text("부키부키에서 읽지 않은 책도 등록할 수 있어요.")
@@ -233,6 +229,7 @@ struct MyBookShelfView: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(viewModel.isFavoriteMutating || viewModel.needsBookshelfRefresh)
+                .accessibilityLabel(showDelete ? A11yLabel.deleteOf(book.title.stripBookSubtitle()) : A11yLabel.replace)
             }
 
             VStack(alignment: .leading, spacing: 4) {
@@ -246,8 +243,10 @@ struct MyBookShelfView: View {
                     .foregroundColor(Color("grey700"))
                     .lineLimit(1)
             }
+            .accessibilityElement(children: .combine)
         }
         .frame(width: 119, alignment: .leading)
+        .accessibilityElement(children: .contain)
     }
 
     private var favoriteAddSlot: some View {
@@ -266,6 +265,7 @@ struct MyBookShelfView: View {
             .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(A11yLabel.addLifeBook)
         .disabled(
             viewModel.favoriteBooks.count >= MyBookShelfViewModel.maxFavoriteCount ||
             viewModel.isFavoriteMutating || viewModel.needsBookshelfRefresh
@@ -327,6 +327,8 @@ struct MyBookShelfView: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(viewModel.isGridView ? A11yLabel.viewAsList : A11yLabel.viewAsAlbum)
+            .accessibilityValue(A11yLabel.bookCountOf(viewModel.completedBooks.count))
 
             Spacer(minLength: 8)
 
@@ -344,6 +346,7 @@ struct MyBookShelfView: View {
                     Text("|")
                         .pretendardText(size: 14, weight: .regular)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
 
                 Button {
@@ -354,6 +357,7 @@ struct MyBookShelfView: View {
                         .foregroundColor(viewModel.sort == option ? Color("main200") : Color("grey500"))
                 }
                 .buttonStyle(.plain)
+                .a11ySelected(viewModel.sort == option)
             }
         }
     }
@@ -418,6 +422,7 @@ struct MyBookShelfView: View {
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var completedListView: some View {
@@ -483,6 +488,7 @@ struct MyBookShelfView: View {
                 .stroke(Color("grey100"), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Shared
@@ -521,6 +527,7 @@ struct MyBookShelfView: View {
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: 10))
+            .a11yDecorative()
     }
 }
 
@@ -612,6 +619,8 @@ private struct BookshelfStarRating: View {
                     .foregroundColor(starColor(for: index))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

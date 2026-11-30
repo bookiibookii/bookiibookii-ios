@@ -35,6 +35,7 @@ struct ProfileShareSheet: View {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture { onClose() }
+                .a11yDecorative()
 
             VStack(spacing: 0) {
                 ScrollView(showsIndicators: false) {
@@ -62,6 +63,7 @@ struct ProfileShareSheet: View {
             .frame(maxWidth: .infinity)
             .background(sheetBackground)
             .clipShape(RoundedRectangle(cornerRadius: 24))
+            .a11yModal(onDismiss: onClose)
             .padding(.horizontal, 20)
             .frame(maxHeight: UIScreen.main.bounds.height * 0.85)
         }
@@ -80,21 +82,13 @@ struct ProfileShareSheet: View {
             Text("프로필 공유")
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(titleColor)
+                .a11yHeader()
 
             ProfileShareDayNightToggle(isDark: $isDark)
 
             Spacer(minLength: 0)
 
-            Button(action: onClose) {
-                Image("ic_x")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
-                    .frame(width: 32, height: 32)
-                    .background(Color("grey100"))
-                    .clipShape(Circle())
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(style: .circle(iconSize: 24, tint: nil), action: onClose)
         }
     }
 
@@ -103,12 +97,15 @@ struct ProfileShareSheet: View {
             shareActionButton(asset: "ic_insta", label: "인스타그램", circularBackground: false) {
                 Task { await shareToInstagram() }
             }
+            .accessibilityLabel(A11yLabel.shareInstagram)
             shareActionButton(asset: "img_share_x", label: "X", circularBackground: false) {
                 Task { await shareToX() }
             }
+            .accessibilityLabel(A11yLabel.shareX)
             shareActionButton(asset: "ic_download", label: "다운로드", circularBackground: true) {
                 Task { await downloadCard() }
             }
+            .accessibilityLabel(A11yLabel.saveImage)
             shareActionButton(asset: "ic_link", label: "링크 복사", circularBackground: true) {
                 Task { await copyShareLink() }
             }
@@ -143,6 +140,7 @@ struct ProfileShareSheet: View {
                             .frame(width: 56, height: 56)
                     }
                 }
+                .a11yDecorative()
 
                 Text(label)
                     .pretendardText(size: 14, weight: .regular)
@@ -315,7 +313,7 @@ private struct ProfileShareDayNightToggle: View {
             .clipShape(Capsule())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel(isDark ? "라이트 모드로 전환" : "다크 모드로 전환")
+        .accessibilityLabel(isDark ? A11yLabel.switchToLightMode : A11yLabel.switchToDarkMode)
     }
 }
 
@@ -361,11 +359,13 @@ struct ProfileShareCardContent: View {
                 .foregroundColor(Color("main200"))
                 .frame(width: 113, height: 12)
                 .padding(.horizontal, 24)
+                .a11yDecorative()
 
             VStack(spacing: 8) {
                 profileImage
                     .frame(width: 92, height: 92)
                     .clipShape(ProfileSquircle())
+                    .a11yDecorative()
 
                 Text(nickname.isEmpty ? "-" : nickname)
                     .pretendardText(size: 20, weight: .heavy)
@@ -379,6 +379,7 @@ struct ProfileShareCardContent: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 28, height: 28)
+                    .a11yDecorative()
 
                 Text(introduction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
                      ? "한 줄 소개를 입력해주세요"
@@ -408,6 +409,7 @@ struct ProfileShareCardContent: View {
                 .scaledToFit()
                 .frame(width: 167, height: 24)
                 .padding(.top, 12)
+                .a11yDecorative()
 
             separatorBg.frame(height: 10)
 

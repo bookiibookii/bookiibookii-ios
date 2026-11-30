@@ -48,14 +48,7 @@ struct NoticeDetailView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
@@ -63,6 +56,7 @@ struct NoticeDetailView: View {
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
                 .lineLimit(1)
+                .a11yHeader()
 
             Spacer()
 
@@ -117,6 +111,7 @@ struct NoticeDetailView: View {
             Text("·")
                 .pretendardText(size: 14, weight: .regular)
                 .foregroundColor(Color("grey500"))
+                .a11yDecorative()
 
             Text(detail.detailDateOnlyText)
                 .pretendardText(size: 14, weight: .regular)
@@ -126,6 +121,7 @@ struct NoticeDetailView: View {
                 .pretendardText(size: 14, weight: .regular)
                 .foregroundColor(Color("grey500"))
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -40,6 +40,7 @@ struct ExchangeAddressFormSheet: View {
             Text(mode.title)
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 20)
@@ -65,8 +66,12 @@ struct ExchangeAddressFormSheet: View {
                         Text("대표 희망 교환 장소로 설정")
                             .pretendardText(size: 16, weight: .medium)
                             .foregroundColor(Color("grey900"))
+                            .a11yDecorative()
                         Spacer()
                         ExchangeMainToggle(isOn: $formState.isDefault)
+                            .accessibilityRepresentation {
+                                Toggle(A11yLabel.setDefaultExchangePlace, isOn: $formState.isDefault)
+                            }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -127,7 +132,10 @@ struct ExchangeAddressFormSheet: View {
                 Text("*")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(A11yLabel.required)
 
             Button { isSearchPresented = true } label: {
                 HStack(spacing: 8) {
@@ -137,6 +145,7 @@ struct ExchangeAddressFormSheet: View {
                         .scaledToFit()
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
 
                     Text(
                         formState.searchDisplayText.isEmpty
@@ -177,6 +186,7 @@ struct ExchangeAddressFormSheet: View {
                 .foregroundColor(Color("grey500")))
             .font(.pretendard(size: 15))
             .foregroundColor(Color("grey900"))
+            .accessibilityLabel(title)
             .padding(16)
             .background(Color("white"))
             .overlay(

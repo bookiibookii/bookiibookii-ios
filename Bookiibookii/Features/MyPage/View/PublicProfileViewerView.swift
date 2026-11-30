@@ -45,6 +45,8 @@ struct PublicProfileViewerView: View {
                 .scaledToFit()
                 .foregroundColor(Color("main200"))
                 .frame(height: 20)
+                .accessibilityLabel(A11yLabel.appName)
+                .a11yHeader()
                 .frame(maxWidth: .infinity)
                 .frame(height: 68)
 

@@ -94,14 +94,7 @@ struct OtherProfileView: View {
 
     private var topBar: some View {
         HStack {
-            Button(action: close) {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton(action: close)
 
             Spacer()
 
@@ -109,6 +102,7 @@ struct OtherProfileView: View {
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
                 .lineLimit(1)
+                .a11yHeader()
 
             Spacer()
 
@@ -173,6 +167,7 @@ struct OtherProfileView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 28, height: 28)
+                    .a11yDecorative()
 
                 if let intro = viewModel.profile?.introduction, !intro.isEmpty {
                     Text(intro)
@@ -229,6 +224,7 @@ struct OtherProfileView: View {
                         .stroke(Color("grey200"), lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 8))
+                .accessibilityLabel(A11yLabel.bookCountOf(viewModel.userBooks.count, 7))
 
             Spacer(minLength: 0)
         }
@@ -246,6 +242,7 @@ struct OtherProfileView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
 
                     HStack(spacing: 0) {
                         Text("\(viewModel.bookReviewCount)")
@@ -255,6 +252,7 @@ struct OtherProfileView: View {
                             .pretendardText(size: 16, weight: .regular)
                             .foregroundColor(Color("grey700"))
                     }
+                    .accessibilityElement(children: .combine)
                 }
             }
 
@@ -280,6 +278,7 @@ struct OtherProfileView: View {
                         .resizable()
                         .scaledToFit()
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
 
                     receivedSummaryText
                 }
@@ -316,6 +315,7 @@ struct OtherProfileView: View {
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Shared Components
@@ -469,6 +469,7 @@ private struct OtherProfileWrittenReviewCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -511,6 +512,7 @@ private struct OtherProfileReceivedReviewCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -541,6 +543,7 @@ private struct OtherProfileReactionChip: View {
                 .scaledToFit()
                 .frame(width: 20, height: 20)
                 .foregroundColor(isBoomUp ? Color("main200") : Color("grey500"))
+                .a11yDecorative()
 
             Text(isBoomUp ? "좋았어요" : "별로였어요")
                 .pretendardText(size: 14, weight: .medium)
@@ -571,6 +574,8 @@ private struct OtherProfileStarRatingView: View {
                     .foregroundColor(Color("sub200"))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

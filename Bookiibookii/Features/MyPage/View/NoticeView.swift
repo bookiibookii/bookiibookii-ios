@@ -36,6 +36,7 @@ struct NoticeView: View {
                                         noticeCard(notice)
                                     }
                                     .buttonStyle(.plain)
+                                    .accessibilityValue(notice.isNew ? A11yLabel.newPost : "")
                                 }
                             }
                         }
@@ -55,20 +56,14 @@ struct NoticeView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("공지사항")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -129,6 +124,7 @@ struct NoticeView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
             }
 
             Text(notice.summary)
@@ -164,6 +160,7 @@ struct NoticeView: View {
             Text("·")
                 .pretendardText(size: 14, weight: .regular)
                 .foregroundColor(Color("grey500"))
+                .a11yDecorative()
 
             Text(notice.listDateText)
                 .pretendardText(size: 14, weight: .regular)

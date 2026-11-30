@@ -52,6 +52,7 @@ struct AccountWithdrawalView: View {
                         guard !viewModel.isSubmitting else { return }
                         showConfirmPopup = false
                     }
+                    .a11yDecorative()
 
                 WithdrawPopupView(
                     onCancel: {
@@ -71,6 +72,7 @@ struct AccountWithdrawalView: View {
                     .onTapGesture {
                         viewModel.showActiveGroupRestriction = false
                     }
+                    .a11yDecorative()
 
                 WithdrawRestrictedPopupView {
                     viewModel.showActiveGroupRestriction = false
@@ -95,20 +97,14 @@ struct AccountWithdrawalView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("회원 탈퇴")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -181,6 +177,7 @@ struct AccountWithdrawalView: View {
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("main200"))
                 }
+                .a11yDecorative()
 
                 Text(reason.displayName)
                     .pretendardText(size: 15, weight: .regular)
@@ -200,6 +197,7 @@ struct AccountWithdrawalView: View {
             )
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     private var customReasonField: some View {
@@ -210,12 +208,14 @@ struct AccountWithdrawalView: View {
                     .foregroundColor(Color("grey500"))
                     .padding(.horizontal, 20)
                     .padding(.vertical, 20)
+                    .a11yDecorative()
             }
 
             TextField("", text: $viewModel.customReason, axis: .vertical)
                 .pretendardText(size: 16, weight: .medium)
                 .foregroundColor(Color("grey800"))
                 .lineLimit(4...8)
+                .accessibilityLabel(A11yLabel.withdrawReasonInput)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 20)
                 .onChange(of: viewModel.customReason) { _, newValue in

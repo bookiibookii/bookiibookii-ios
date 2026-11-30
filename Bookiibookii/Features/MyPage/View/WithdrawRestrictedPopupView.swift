@@ -9,20 +9,11 @@ struct WithdrawRestrictedPopupView: View {
                 Text("회원 탈퇴")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
 
                 Spacer()
 
-                Button(action: onDismiss) {
-                    Image("ic_x")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 20, height: 20)
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 32, height: 32)
-                        .background(Circle().fill(Color("grey100")))
-                }
-                .buttonStyle(.plain)
+                BookiiCloseButton(action: onDismiss)
             }
 
             Text("진행 중인 그룹이 모두 종료되어야 탈퇴 가능합니다.")
@@ -45,6 +36,7 @@ struct WithdrawRestrictedPopupView: View {
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: -3)
+        .a11yModal(onDismiss: onDismiss)
     }
 }
 
