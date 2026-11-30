@@ -48,12 +48,12 @@ struct GroupDetailBookInfo: View {
                 Text("독서 기간")
                     .pretendardText(size: 14)
                     .foregroundColor(Color("grey700"))
-                Text("\(detail.readingPeriod)")
-                    .pretendardText(size: 14)
-                    .foregroundColor(Color("grey800"))
-                Text("일")
-                    .pretendardText(size: 14)
-                    .foregroundColor(Color("grey700"))
+                // 숫자와 "일" 사이 띄어쓰기 없이 붙여 표기 (예: 3일)
+                (
+                    Text("\(detail.readingPeriod)").foregroundColor(Color("grey800"))
+                    + Text("일").foregroundColor(Color("grey700"))
+                )
+                .pretendardText(size: 14)
             }
             HStack(spacing: 4) {
                 ProfilePlaceholder(imageUrl: detail.hostProfileImageUrl, size: 20)

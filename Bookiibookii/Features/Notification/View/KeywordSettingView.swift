@@ -66,11 +66,9 @@ struct KeywordSettingView: View {
             inputRow
                 .padding(.horizontal, 16)
 
-            HStack(spacing: 4) {
-                Text("\(viewModel.items.count)")
-                    .pretendardText(size: 14, weight: .regular)
-                    .foregroundColor(Color("grey500"))
-                Text("/\(KeywordSettingViewModel.maxCount) 개")
+            HStack(spacing: 0) {
+                // 변수 뒤 띄어쓰기 없이 "3/10개"로 붙여 표기
+                Text("\(viewModel.items.count)/\(KeywordSettingViewModel.maxCount)개")
                     .pretendardText(size: 14, weight: .regular)
                     .foregroundColor(Color("grey500"))
                 Spacer()
