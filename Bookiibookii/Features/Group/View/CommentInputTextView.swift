@@ -19,7 +19,8 @@ struct CommentInputTextView: UIViewRepresentable {
         tv.delegate = context.coordinator
         tv.font = UIFont(name: "Pretendard Variable", size: 16) ?? .systemFont(ofSize: 16)
         tv.backgroundColor = .clear
-        tv.textContainerInset = UIEdgeInsets(top: 12, left: 8, bottom: 12, right: 8)
+        // 한 줄일 때 높이 40 → 입력줄(48) 안에서 좌측 잠금칩·우측 업로드칩의 상하·좌우 여백이 4로 동일
+        tv.textContainerInset = UIEdgeInsets(top: 10, left: 8, bottom: 10, right: 8)
         tv.textContainer.lineFragmentPadding = 0
         tv.tintColor = UIColor(named: "main200")
         tv.isScrollEnabled = false
@@ -80,7 +81,7 @@ struct CommentInputTextView: UIViewRepresentable {
             tv.addSubview(placeholderLabel)
             NSLayoutConstraint.activate([
                 placeholderLabel.leadingAnchor.constraint(equalTo: tv.leadingAnchor, constant: 8),
-                placeholderLabel.topAnchor.constraint(equalTo: tv.topAnchor, constant: 12),
+                placeholderLabel.topAnchor.constraint(equalTo: tv.topAnchor, constant: 10),
             ])
         }
 
