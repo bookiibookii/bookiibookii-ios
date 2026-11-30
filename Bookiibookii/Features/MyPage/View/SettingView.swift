@@ -123,7 +123,7 @@ struct SettingView: View {
 
             settingCard(verticalPadding: 12) {
                 HStack(spacing: 12) {
-                    settingIcon("ic_alert_32")
+                    settingIcon("ic_setting_bell")
 
                     VStack(alignment: .leading, spacing: 2) {
                         Text("푸시 알림 설정")
@@ -164,7 +164,7 @@ struct SettingView: View {
                 container.navigationRouter.push(to: .notice)
             } label: {
                 navigationRow(
-                    iconName: "ic_alert_32",
+                    iconName: "ic_setting_bell",
                     title: "공지사항",
                     subtitle: "부키부키의 새로운 소식을 확인하세요!"
                 )
@@ -175,7 +175,7 @@ struct SettingView: View {
                 container.navigationRouter.push(to: .faq)
             } label: {
                 navigationRow(
-                    iconName: "ic_info",
+                    iconName: "ic_setting_info",
                     title: "자주 묻는 질문 / 신고하기",
                     subtitle: "문의 또는 불편사항이 있으신가요?"
                 )
@@ -273,10 +273,13 @@ struct SettingView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
     }
 
+    // 피그마: 설정 아이콘 컬러 main200(#FF7618), stroke 1.2 (24pt 기준)
     private func settingIcon(_ name: String) -> some View {
         Image(name)
+            .renderingMode(.template)
             .resizable()
             .scaledToFit()
+            .foregroundColor(Color("main200"))
             .frame(width: 24, height: 24)
     }
 
