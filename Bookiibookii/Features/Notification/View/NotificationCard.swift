@@ -32,6 +32,8 @@ struct NotificationCard: View {
         )
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .a11yButton(action: onTap)
+        .accessibilityValue(isUnread ? A11yLabel.unread : "")
     }
 
     private var icon: some View {
@@ -45,6 +47,7 @@ struct NotificationCard: View {
             .background(
                 Circle().fill(isUnread ? Color("main100") : Color("grey200"))
             )
+            .a11yDecorative()
     }
 
     private var titleRow: some View {

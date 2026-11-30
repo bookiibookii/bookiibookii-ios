@@ -32,20 +32,14 @@ struct KeywordSettingView: View {
 
     private var navBar: some View {
         HStack(alignment: .center, spacing: 0) {
-            Button { dismiss() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { dismiss() }
 
             Spacer()
 
             Text("키워드 알림 설정")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -75,6 +69,8 @@ struct KeywordSettingView: View {
                     .foregroundColor(Color("grey500"))
                 Spacer()
             }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(A11yLabel.keywordCountOf(viewModel.items.count, KeywordSettingViewModel.maxCount))
             .padding(.horizontal, 16)
             .padding(.vertical, 12)
         }
@@ -111,6 +107,7 @@ struct KeywordSettingView: View {
                     .background(Circle().fill(Color("grey100")))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.addKeyword)
             .disabled(!isAddEnabled || viewModel.isAdding)
         }
         .padding(.leading, 20)
@@ -201,6 +198,7 @@ struct KeywordSettingView: View {
                         .frame(width: 18, height: 18)
                         .foregroundColor(Color("main200"))
                         .frame(width: 24, height: 24)
+                        .a11yDecorative()
                 }
 
                 Text(message)
@@ -252,6 +250,7 @@ private struct KeywordRow: View {
                     .foregroundColor(Color("grey500"))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.deleteOf(item.content))
         }
         .padding(.horizontal, 16)
         .padding(.vertical, 24)

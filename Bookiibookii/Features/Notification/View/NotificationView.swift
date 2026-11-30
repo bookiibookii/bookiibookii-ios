@@ -54,20 +54,14 @@ struct NotificationView: View {
 
     private var navBar: some View {
         HStack(alignment: .center, spacing: 0) {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("알림")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -79,6 +73,7 @@ struct NotificationView: View {
                     .frame(width: 40, height: 40)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.keywordNotificationSettings)
         }
         .padding(.horizontal, 16)
         .frame(height: 68)
@@ -120,6 +115,7 @@ struct NotificationView: View {
                 )
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     // MARK: - 탭 처리
