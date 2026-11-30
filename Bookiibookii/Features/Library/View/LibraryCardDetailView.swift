@@ -122,15 +122,19 @@ struct LibraryCardDetailView: View {
             }
 
             if isActionMenuPresented {
-                Color.black.opacity(0.001)
-                    .ignoresSafeArea()
-                    .onTapGesture {
-                        isActionMenuPresented = false
-                    }
+                ZStack(alignment: .topTrailing) {
+                    Color.black.opacity(0.001)
+                        .ignoresSafeArea()
+                        .onTapGesture {
+                            isActionMenuPresented = false
+                        }
+                        .a11yButton(A11yLabel.close, action: { isActionMenuPresented = false })
 
-                cardActionMenu
-                    .padding(.top, 68)
-                    .padding(.trailing, 16)
+                    cardActionMenu
+                        .padding(.top, 68)
+                        .padding(.trailing, 16)
+                }
+                .a11yModal(onDismiss: { isActionMenuPresented = false })
             }
 
             if isShareSheetPresented, let detail = viewModel.detail {
@@ -222,16 +226,9 @@ struct LibraryCardDetailView: View {
     private var header: some View {
         HStack(spacing: 0) {
             HStack {
-                Button {
+                BookiiBackButton(iconSize: 24) {
                     container.navigationRouter.pop()
-                } label: {
-                    Image("ic_back")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.plain)
                 Spacer(minLength: 0)
             }
             .frame(width: 88)
@@ -241,6 +238,7 @@ struct LibraryCardDetailView: View {
             Text("독서카드")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer(minLength: 0)
 
@@ -262,6 +260,7 @@ struct LibraryCardDetailView: View {
                         .frame(width: 40, height: 40)
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.share)
                 .disabled(viewModel.detail == nil)
                 .coachMarkTargetFrame(
                     .libraryShare,
@@ -280,6 +279,7 @@ struct LibraryCardDetailView: View {
                                 .frame(width: 40, height: 40)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(A11yLabel.moreMenu)
                     } else {
                         Button {
                             requestHideCard()
@@ -291,6 +291,7 @@ struct LibraryCardDetailView: View {
                                 .frame(width: 40, height: 40)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(A11yLabel.hide)
                     }
                 }
             }
@@ -350,6 +351,7 @@ struct LibraryCardDetailView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
@@ -450,6 +452,7 @@ struct LibraryCardDetailView: View {
                     }
                 }
                 .allowsHitTesting(false)
+                .a11yDecorative()
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -513,6 +516,7 @@ struct LibraryCardDetailView: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(card.isBookmarked ? A11yLabel.unbookmark : A11yLabel.bookmark)
                     .disabled(!card.isBookmarkable)
                     .coachMarkTargetFrame(
                         .libraryBookmark,
@@ -605,11 +609,13 @@ struct LibraryCardDetailView: View {
         HStack(spacing: 12) {
             cardLayoutOptionButton(
                 imageName: "ic_overlay",
+                label: A11yLabel.layoutOverlay,
                 isSelected: imageLayout == .overlay,
                 action: { imageLayout = .overlay }
             )
             cardLayoutOptionButton(
                 imageName: "ic_split",
+                label: A11yLabel.layoutSplit,
                 isSelected: imageLayout == .split,
                 action: { imageLayout = .split }
             )
@@ -621,11 +627,13 @@ struct LibraryCardDetailView: View {
         HStack(spacing: 12) {
             cardLayoutOptionButton(
                 imageName: "ic_t1",
+                label: A11yLabel.themeLight,
                 isSelected: textTheme == .t1,
                 action: { textTheme = .t1 }
             )
             cardLayoutOptionButton(
                 imageName: "ic_t2",
+                label: A11yLabel.themeDark,
                 isSelected: textTheme == .t2,
                 action: { textTheme = .t2 }
             )
@@ -636,6 +644,7 @@ struct LibraryCardDetailView: View {
     /// Figma·안드로이드 `CardVersionDot`과 동일: 32pt 미리보기 + 선택 링(진한/연한 테두리), 46pt 터치 영역.
     private func cardLayoutOptionButton(
         imageName: String,
+        label: String,
         isSelected: Bool,
         action: @escaping () -> Void
     ) -> some View {
@@ -656,6 +665,7 @@ struct LibraryCardDetailView: View {
                 .frame(width: 46, height: 46)
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(label)
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 
@@ -675,6 +685,7 @@ struct LibraryCardDetailView: View {
                             .foregroundColor(textTheme == .t1 ? Color("main100") : .white.opacity(0.85))
                             .frame(width: 28, height: 28)
                             .padding(.top, 4)
+                            .a11yDecorative()
 
                         Text(displayQuotation(detail.quotation ?? detail.memo))
                             .font(.custom("MaruBuri-Bold", size: 20))
@@ -713,6 +724,7 @@ struct LibraryCardDetailView: View {
                 .scaledToFit()
                 .foregroundColor(.white)
                 .frame(width: 16, height: 16)
+                .a11yDecorative()
 
             Text(title)
                 .pretendardText(size: 16, weight: .medium)
@@ -796,6 +808,7 @@ struct LibraryCardDetailView: View {
                         Capsule()
                             .stroke(active ? Color("main200") : Color.clear, lineWidth: 2)
                     }
+                    .a11yDecorative()
 
                 Text(reaction.title)
                     .pretendardText(size: 14, weight: .medium)
@@ -805,6 +818,7 @@ struct LibraryCardDetailView: View {
             }
         }
         .buttonStyle(.plain)
+        .a11ySelected(active)
         .frame(maxWidth: .infinity)
     }
 

@@ -26,6 +26,7 @@ struct LibraryCardShareSheet: View {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture { onClose() }
+                .a11yButton(A11yLabel.close, action: onClose)
 
             VStack(spacing: 0) {
                 Capsule()
@@ -37,6 +38,7 @@ struct LibraryCardShareSheet: View {
                 Text("공유하기")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                     .frame(maxWidth: .infinity, alignment: .leading)
                     .padding(.horizontal, 24)
                     .padding(.vertical, 16)
@@ -125,6 +127,7 @@ struct LibraryCardShareSheet: View {
             }
             .safeAreaPadding(.bottom)
         }
+        .a11yModal(onDismiss: onClose)
         .alert("안내", isPresented: Binding(
             get: { alertMessage != nil },
             set: { if !$0 { alertMessage = nil } }
@@ -154,6 +157,7 @@ struct LibraryCardShareSheet: View {
                             .frame(width: 56, height: 56)
                     }
                 }
+                .a11yDecorative()
 
                 Text(label)
                     .pretendardText(size: 12, weight: .regular)

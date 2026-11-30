@@ -14,6 +14,7 @@ struct LibraryReadingCardItem: View {
 
             cardContent
                 .frame(height: 128)
+                .accessibilityHidden(true)
         }
         .frame(maxWidth: .infinity)
         .frame(height: 275)
@@ -23,17 +24,26 @@ struct LibraryReadingCardItem: View {
         .onTapGesture {
             onTap?()
         }
+        // 카드 정보는 배경 요소 하나로 읽히고, 북마크·반응 버튼은 따로 누를 수 있게 남긴다.
+        .background {
+            Color.clear
+                .a11yButton(A11yLabel.readingCardOf(card.creatorName), action: { onTap?() })
+                .accessibilityValue(card.memo)
+        }
+        .accessibilityElement(children: .contain)
     }
 
     private var cardSummary: some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 profileImage
+                    .accessibilityHidden(true)
 
                 Text(card.creatorName)
                     .pretendardText(size: 14, weight: .medium)
                     .foregroundColor(Color("grey800"))
                     .lineLimit(1)
+                    .accessibilityHidden(true)
 
                 Spacer(minLength: 0)
 
@@ -56,6 +66,7 @@ struct LibraryReadingCardItem: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(A11yLabel.unbookmark)
                 }
             }
 
@@ -64,6 +75,7 @@ struct LibraryReadingCardItem: View {
                 .foregroundColor(Color("grey800"))
                 .lineLimit(3)
                 .frame(maxWidth: .infinity, minHeight: 59, alignment: .topLeading)
+                .accessibilityHidden(true)
 
             HStack {
                 if let reaction = card.displayedReaction {
@@ -76,12 +88,15 @@ struct LibraryReadingCardItem: View {
                             .frame(width: 20, height: 20)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(reaction.a11yLabel)
+                    .a11ySelected(card.activeReactions.contains(reaction))
                 }
 
                 Spacer()
                 Text("p.\(card.page)")
                     .pretendardText(size: 14)
                     .foregroundColor(Color("grey400"))
+                    .accessibilityHidden(true)
             }
         }
     }
@@ -124,6 +139,18 @@ struct LibraryReadingCardItem: View {
                 }
                 .padding(8)
             }
+        }
+    }
+}
+
+private extension LibraryCardReaction {
+    var a11yLabel: String {
+        switch self {
+        case .empathy: return A11yLabel.reactionEmpathy
+        case .good: return A11yLabel.reactionLike
+        case .fun: return A11yLabel.reactionFun
+        case .sad: return A11yLabel.reactionSad
+        case .angry: return A11yLabel.reactionAngry
         }
     }
 }

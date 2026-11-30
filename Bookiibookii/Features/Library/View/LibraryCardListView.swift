@@ -101,16 +101,9 @@ struct LibraryCardListView: View {
 
     private var header: some View {
         HStack {
-            Button {
+            BookiiBackButton(iconSize: 24) {
                 container.navigationRouter.pop()
-            } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
-                    .frame(width: 40, height: 40)
             }
-            .buttonStyle(.plain)
 
             Spacer()
 
@@ -118,6 +111,7 @@ struct LibraryCardListView: View {
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
                 .lineLimit(1)
+                .a11yHeader()
 
             Spacer()
 
@@ -134,6 +128,7 @@ struct LibraryCardListView: View {
                     .frame(width: 40, height: 40)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.moreMenu)
         }
         .padding(.horizontal, 16)
         .frame(height: 68)
@@ -216,6 +211,7 @@ struct LibraryCardListView: View {
                                 .resizable()
                                 .foregroundColor(Color("white"))
                                 .frame(width: 16, height: 16)
+                                .a11yDecorative()
                         }
                     }
                     .frame(width: 20, height: 20)
@@ -226,6 +222,7 @@ struct LibraryCardListView: View {
                 }
             }
             .buttonStyle(.plain)
+            .a11ySelected(viewModel.showOnlyMine)
 
             Spacer()
 
@@ -233,6 +230,7 @@ struct LibraryCardListView: View {
                 sortButton(title: "최신순", type: .latest)
                 Text("|")
                     .foregroundColor(Color("grey500"))
+                    .a11yDecorative()
                 sortButton(title: "페이지순", type: .page)
             }
             .pretendardText(size: 14)
@@ -320,7 +318,7 @@ struct LibraryCardListView: View {
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(isAddMenuExpanded ? "독서카드 추가 메뉴 닫기" : "독서카드 추가")
+            .accessibilityLabel(isAddMenuExpanded ? A11yLabel.close : A11yLabel.addReadingCard)
         }
     }
 
@@ -429,6 +427,7 @@ struct LibraryCardListView: View {
                     .scaledToFit()
                     .foregroundColor(Color("white"))
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
                 Text(title)
                     .pretendardText(size: 14, weight: .medium)
             }
@@ -470,6 +469,7 @@ struct LibraryCardListView: View {
                 )
         }
         .buttonStyle(.plain)
+        .a11ySelected(viewModel.sortType == type)
     }
 
     private func navigateToCardAdd(type: LibraryCardType) {

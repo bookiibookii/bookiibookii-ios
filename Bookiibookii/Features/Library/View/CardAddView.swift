@@ -80,18 +80,22 @@ struct CardAddView: View {
             }
 
             if isPreviewPresented {
-                Color.black.opacity(0.45)
-                    .ignoresSafeArea()
-                    .onTapGesture {
-                        isPreviewPresented = false
-                    }
+                ZStack(alignment: .bottom) {
+                    Color.black.opacity(0.45)
+                        .ignoresSafeArea()
+                        .onTapGesture {
+                            isPreviewPresented = false
+                        }
+                        .a11yButton(A11yLabel.close, action: { isPreviewPresented = false })
 
-                cardPreview
-                    .frame(
-                        maxWidth: .infinity,
-                        maxHeight: .infinity,
-                        alignment: .center
-                    )
+                    cardPreview
+                        .frame(
+                            maxWidth: .infinity,
+                            maxHeight: .infinity,
+                            alignment: .center
+                        )
+                }
+                .a11yModal(onDismiss: { isPreviewPresented = false })
             }
         }
         .sheet(isPresented: $showImageSourceSheet, onDismiss: restoreReplaceBackupIfSheetCancelled) {
@@ -185,16 +189,9 @@ struct CardAddView: View {
     private var header: some View {
         HStack(spacing: 0) {
             HStack {
-                Button {
+                BookiiBackButton(iconSize: 24) {
                     container.navigationRouter.pop()
-                } label: {
-                    Image("ic_back")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.plain)
                 Spacer(minLength: 0)
             }
             .frame(width: 88)
@@ -204,6 +201,7 @@ struct CardAddView: View {
             Text(viewModel.navigationTitle)
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer(minLength: 0)
 
@@ -253,6 +251,7 @@ struct CardAddView: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(A11yLabel.changePhoto)
                     .padding(16)
                 }
                 .aspectRatio(Self.photoPreviewAspectRatio, contentMode: .fit)
@@ -271,6 +270,7 @@ struct CardAddView: View {
                             .resizable()
                             .scaledToFit()
                             .frame(width: 48, height: 48)
+                            .a11yDecorative()
 
                         Text("사진 업로드")
                             .pretendardText(size: 16)
@@ -300,6 +300,7 @@ struct CardAddView: View {
 
             multilineField(
                 text: $viewModel.quotation,
+                label: A11yLabel.quoteInput,
                 placeholder: "인상 깊은 문장을 작성해주세요",
                 height: viewModel.quotation.isEmpty ? 52 : 140
             )
@@ -325,6 +326,7 @@ struct CardAddView: View {
                     .foregroundColor(Color("grey500"))
             )
             .keyboardType(.numberPad)
+            .accessibilityLabel(A11yLabel.pageInput)
             .pretendardText(size: 15)
             .foregroundColor(Color("grey800"))
             .padding(.horizontal, 16)
@@ -347,6 +349,7 @@ struct CardAddView: View {
 
             multilineField(
                 text: $viewModel.memo,
+                label: A11yLabel.memoInput,
                 placeholder: "어떤 책을 읽어볼까요?",
                 height: viewModel.memo.isEmpty ? 52 : 120
             )
@@ -362,10 +365,12 @@ struct CardAddView: View {
             HStack(spacing: 4) {
                 Text(title)
                     .foregroundColor(Color("grey900"))
+                    .accessibilityValue(required ? A11yLabel.required : "")
 
                 if required {
                     Text("*")
                         .foregroundColor(Color("main200"))
+                        .a11yDecorative()
                 }
             }
             .pretendardText(size: 16, weight: .medium)
@@ -383,6 +388,7 @@ struct CardAddView: View {
 
     private func multilineField(
         text: Binding<String>,
+        label: String,
         placeholder: String,
         height: CGFloat
     ) -> some View {
@@ -393,9 +399,11 @@ struct CardAddView: View {
                     .foregroundColor(Color("grey500"))
                     .padding(.horizontal, 16)
                     .padding(.vertical, 15)
+                    .a11yDecorative()
             }
 
             TextEditor(text: text)
+                .accessibilityLabel(label)
                 .pretendardText(size: 16)
                 .foregroundColor(Color("grey800"))
                 .scrollContentBackground(.hidden)
@@ -506,6 +514,7 @@ struct CardAddView: View {
                             .foregroundColor(Color("white"))
                             .frame(width: 28, height: 28)
                             .padding(.top, 12)
+                            .a11yDecorative()
 
                         Text("\"\(viewModel.quotation)\"")
                             .font(.custom("MaruBuri-Bold", size: 20, relativeTo: .title3))
@@ -555,6 +564,7 @@ struct CardAddView: View {
                 .scaledToFit()
                 .foregroundColor(Color("white"))
                 .frame(width: 16, height: 16)
+                .a11yDecorative()
 
             Text(viewModel.bookTitle)
                 .pretendardText(size: 16, weight: .medium)
