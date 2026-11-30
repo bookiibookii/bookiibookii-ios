@@ -69,11 +69,9 @@ struct LibraryCardListView: View {
         .onReceive(NotificationCenter.default.publisher(for: .libraryCardEngagementChanged)) { _ in
             Task { await viewModel.load() }
         }
-        .sheet(isPresented: $isBookActionsPresented) {
+        // 피그마: 화면 좌우·하단에 붙는 바텀시트, 높이는 콘텐츠에 맞춤
+        .bookiiBottomSheet(isPresented: $isBookActionsPresented) {
             bookActionsSheet
-                .presentationDetents([.height(295)])
-                .presentationDragIndicator(.hidden)
-                .presentationCornerRadius(20)
         }
         .toolbar(.hidden, for: .navigationBar)
         .navigationBarBackButtonHidden(true)
@@ -405,9 +403,10 @@ struct LibraryCardListView: View {
             }
         }
         .padding(.horizontal, 16)
-        .padding(.vertical, 24)
+        .padding(.top, 24)
+        // 하단 안전영역(홈 인디케이터) 위 여백 — 안전영역은 시트 배경이 채움
+        .padding(.bottom, 8)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(Color("white"))
     }
 
     private var bookAuthorDescription: String {
