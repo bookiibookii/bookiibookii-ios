@@ -345,21 +345,25 @@ struct ProfileChangeView: View {
 
     // MARK: - Save
 
+    private var isSaveEnabled: Bool {
+        viewModel.canSubmit && viewModel.hasChanges && !viewModel.isSaving
+    }
+
+    // 비활성도 투명도 대신 불투명 비활성 컬러로 표시 (키보드 위로 올라와도 뒤 콘텐츠가 비치지 않게)
     private var saveButton: some View {
         Button {
             Task { await viewModel.saveChanges() }
         } label: {
             Text("수정")
                 .pretendardText(size: 18, weight: .medium)
-                .foregroundColor(Color("white"))
+                .foregroundColor(isSaveEnabled ? Color("white") : Color("grey500"))
                 .frame(maxWidth: .infinity)
                 .frame(height: 72)
-                .background(Color("grey900"))
+                .background(isSaveEnabled ? Color("grey900") : Color("grey200"))
                 .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
-        .disabled(!viewModel.canSubmit || !viewModel.hasChanges || viewModel.isSaving)
-        .opacity(viewModel.canSubmit && viewModel.hasChanges && !viewModel.isSaving ? 1 : 0.45)
+        .disabled(!isSaveEnabled)
         .padding(16)
         .background(Color("grey100").ignoresSafeArea(edges: .bottom))
     }
