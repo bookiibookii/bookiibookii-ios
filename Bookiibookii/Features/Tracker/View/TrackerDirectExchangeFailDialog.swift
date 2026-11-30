@@ -28,22 +28,14 @@ struct TrackerDirectExchangeFailDialog: View {
             Text("책을 교환하지 못했나요?")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
             closeButton
         }
     }
 
     private var closeButton: some View {
-        Button(action: onDismiss) {
-            Image("ic_x")
-                .renderingMode(.template)
-                .resizable()
-                .frame(width: 20, height: 20)
-                .foregroundColor(Color("grey900"))
-                .frame(width: 32, height: 32)
-                .background(Circle().fill(Color("grey100")))
-        }
-        .buttonStyle(.plain)
+        BookiiCloseButton(action: onDismiss)
     }
 
     // MARK: - 버튼

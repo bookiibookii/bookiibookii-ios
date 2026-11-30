@@ -122,6 +122,8 @@ struct TrackerCommentView: View {
                 }
                 .padding(12)
             }
+            // 아래→위 당김 새로고침을 VoiceOver 동작으로도 제공
+            .accessibilityAction(named: A11yLabel.refresh) { viewModel.refresh() }
             // 하단 오버스크롤량 추적.
             // 콘텐츠가 화면보다 짧으면 contentSize < containerSize라 가만히 있어도 값이 양수가 되므로,
             // 스크롤 가능 높이를 컨테이너 높이로 하한 처리한다.
@@ -193,6 +195,7 @@ struct TrackerCommentView: View {
                 .foregroundColor(Color("grey400"))
                 .rotationEffect(.degrees(rotation))
                 .frame(height: gap)
+                .a11yDecorative()
         }
     }
 
@@ -210,7 +213,9 @@ struct TrackerCommentView: View {
     private var scrollChips: some View {
         VStack(spacing: 8) {
             ScrollChip(rotation: 90) { scrollCommand = .top }
+                .accessibilityLabel(A11yLabel.scrollToTop)
             ScrollChip(rotation: -90) { scrollCommand = .bottom }
+                .accessibilityLabel(A11yLabel.scrollToBottom)
         }
         .padding(.trailing, 16)
         .padding(.bottom, 16)
@@ -227,12 +232,14 @@ struct TrackerCommentView: View {
                     Text("메시지를 남겨주세요")
                         .pretendardText(size: 15)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
                 TextField("", text: draftBinding, axis: .vertical)
                     .lineLimit(1...4)
                     .pretendardText(size: 15)
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.messageInput)
             }
             .padding(.leading, 12)
 

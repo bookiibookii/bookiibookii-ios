@@ -28,17 +28,9 @@ struct TrackerDeliveryShippingConfirmDialog: View {
             Text("운송장 정보 확인")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -65,6 +57,7 @@ private struct ReadOnlyField: View {
                 Text("*")
                     .pretendardText(size: 14)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
             Text(value)
                 .pretendardText(size: 16, weight: .medium)
@@ -79,6 +72,7 @@ private struct ReadOnlyField: View {
                 .clipShape(RoundedRectangle(cornerRadius: 20))
                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color("grey200"), lineWidth: 1))
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

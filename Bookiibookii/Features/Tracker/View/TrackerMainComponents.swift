@@ -67,6 +67,7 @@ private struct TrackerCountColumn: View {
                 .pretendardText(size: 24)
                 .foregroundColor(count == 0 ? Color("grey300") : Color("grey900"))
         }
+        .accessibilityElement(children: .combine)
     }
 }
 

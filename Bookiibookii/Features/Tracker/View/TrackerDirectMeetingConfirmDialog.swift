@@ -31,21 +31,14 @@ struct TrackerDirectMeetingConfirmDialog: View {
         HStack(alignment: .center) {
             HStack(spacing: 8) {
                 StepChip(text: "3/3")
+                    .accessibilityLabel(A11yLabel.stepPositionOf(3, 3, A11yLabel.stepMeetingConfirm))
                 Text("약속을 확인해주세요!")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -99,6 +92,7 @@ private struct ReadOnlyField: View {
                 .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 

@@ -30,6 +30,7 @@ struct TrackerMoreMenuDropdown: View {
                 Spacer(minLength: 16)
                 Image(icon).renderingMode(.template).resizable().scaledToFit()
                     .frame(width: 24, height: 24).foregroundColor(Color("grey700"))
+                    .a11yDecorative()
             }
             .padding(.horizontal, 16).padding(.vertical, 8)
             .contentShape(Rectangle())

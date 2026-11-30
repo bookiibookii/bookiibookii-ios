@@ -56,21 +56,14 @@ struct TrackerDirectMeetingPlaceDialog: View {
         HStack(alignment: .center) {
             HStack(spacing: 8) {
                 StepChip(text: "2/3")
+                    .accessibilityLabel(A11yLabel.stepPositionOf(2, 3, A11yLabel.stepMeetingPlace))
                 Text("어디서 만날까요?")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -84,6 +77,7 @@ struct TrackerDirectMeetingPlaceDialog: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundColor(Color("grey500"))
+                    .a11yDecorative()
                 Text("지번, 도로명, 건물명으로 검색")
                     .pretendardText(size: 16)
                     .foregroundColor(Color("grey300"))
@@ -130,6 +124,7 @@ struct TrackerDirectMeetingPlaceDialog: View {
         )
         .font(.pretendard(size: 16, weight: .medium))
         .foregroundColor(Color("grey900"))
+        .accessibilityLabel(A11yLabel.addressDetailInput)
         .padding(.leading, 16)
         .padding(.trailing, 12)
         .frame(height: 48)

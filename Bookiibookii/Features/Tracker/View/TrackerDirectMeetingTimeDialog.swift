@@ -63,21 +63,14 @@ struct TrackerDirectMeetingTimeDialog: View {
         HStack(alignment: .center) {
             HStack(spacing: 8) {
                 StepChip(text: "1/3")
+                    .accessibilityLabel(A11yLabel.stepPositionOf(1, 3, A11yLabel.stepMeetingTime))
                 Text("언제 만날까요?")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -94,6 +87,7 @@ struct TrackerDirectMeetingTimeDialog: View {
             }
             .buttonStyle(.plain)
             .frame(width: 32, height: 32)
+            .accessibilityLabel(A11yLabel.previousMonth)
 
             Text(monthLabel)
                 .pretendardText(size: 20, weight: .semibold)
@@ -109,6 +103,7 @@ struct TrackerDirectMeetingTimeDialog: View {
             }
             .buttonStyle(.plain)
             .frame(width: 32, height: 32)
+            .accessibilityLabel(A11yLabel.nextMonth)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -163,6 +158,7 @@ struct TrackerDirectMeetingTimeDialog: View {
                     onNextClick(buildScheduledAt(date: selectedDate, isAm: isAm, hour12: hour, minute: minute))
                 }
             )
+            .disabled(selectedDate == nil)
         }
     }
 }
@@ -274,7 +270,8 @@ private struct DayCellView: View {
     }
 
     var body: some View {
-        Button(action: { onClick(cell.date) }) {
+        // VoiceOver 활성화는 hit testing 을 거치지 않으므로 선택 불가 날짜는 액션에서도 막는다
+        Button(action: { if isSelectable { onClick(cell.date) } }) {
             Text("\(kstCalendar.component(.day, from: cell.date))")
                 .pretendardText(size: 15, weight: .medium)
                 .foregroundColor(textColor)
@@ -292,6 +289,13 @@ private struct DayCellView: View {
         .buttonStyle(.plain)
         // 지난 날짜는 선택만 막고 글자색(검정)은 유지 — .disabled의 흐림 처리 방지
         .allowsHitTesting(isSelectable)
+        .accessibilityLabel(A11yLabel.dateOf(
+            month: kstCalendar.component(.month, from: cell.date),
+            day: kstCalendar.component(.day, from: cell.date)
+        ))
+        .accessibilityValue(isToday ? A11yLabel.today : "")
+        .a11ySelected(isSelected)
+        .accessibilityRemoveTraits(isSelectable ? [] : .isButton)
     }
 }
 
@@ -311,9 +315,11 @@ private struct TimePickerRow: View {
             HStack {
                 AmPmToggle(isAm: $isAm)
                 Spacer()
-                TimeBox(value: hour, suffix: "시", options: hourOptions, onSelect: { hour = $0 })
+                TimeBox(value: hour, suffix: "시", options: hourOptions, onSelect: { hour = $0 },
+                        a11yLabel: A11yLabel.selectHour, a11yValueOf: A11yLabel.hourOf)
                 Spacer()
-                TimeBox(value: minute, suffix: "분", options: minuteOptions, onSelect: { minute = $0 })
+                TimeBox(value: minute, suffix: "분", options: minuteOptions, onSelect: { minute = $0 },
+                        a11yLabel: A11yLabel.selectMinute, a11yValueOf: A11yLabel.minuteOf)
             }
             .padding(.vertical, 14)
             Rectangle().fill(Color("uiBg")).frame(height: 1)
@@ -345,6 +351,7 @@ private struct AmPmToggle: View {
                 .clipShape(RoundedRectangle(cornerRadius: 10))
         }
         .buttonStyle(.plain)
+        .a11ySelected(selected)
     }
 }
 
@@ -353,6 +360,8 @@ private struct TimeBox: View {
     let suffix: String
     let options: [Int]
     let onSelect: (Int) -> Void
+    let a11yLabel: String
+    let a11yValueOf: (Int) -> String
 
     @State private var expanded = false
 
@@ -367,6 +376,8 @@ private struct TimeBox: View {
                     .overlay(RoundedRectangle(cornerRadius: 12).stroke(Color("grey200"), lineWidth: 1))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(a11yLabel)
+            .accessibilityValue("\(a11yValueOf(value)), \(expanded ? A11yLabel.expanded : A11yLabel.collapsed)")
             // 드롭다운은 레이아웃에 영향 주지 않는 overlay로 띄운다(다이얼로그가 커지지 않도록)
             .overlay(alignment: .top) {
                 if expanded {
@@ -379,6 +390,7 @@ private struct TimeBox: View {
                 .pretendardText(size: 14)
                 .foregroundColor(Color("grey900"))
                 .fixedSize()
+                .a11yDecorative()
         }
     }
 
@@ -397,6 +409,8 @@ private struct TimeBox: View {
                             .padding(.vertical, 8)
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(a11yValueOf(option))
+                    .a11ySelected(option == value)
                 }
             }
         }

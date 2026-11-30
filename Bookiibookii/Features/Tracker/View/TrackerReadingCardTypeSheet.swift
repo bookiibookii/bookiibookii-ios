@@ -41,6 +41,7 @@ struct TrackerReadingCardTypeSheet: View {
                     .scaledToFit()
                     .foregroundColor(Color("grey800"))
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
                 Text(title)
                     .pretendardText(size: 18)
                     .foregroundColor(Color("grey800"))

@@ -37,17 +37,9 @@ struct TrackerDeliveryTrackingNumberDialog: View {
             Text("운송장 등록")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -77,9 +69,11 @@ private struct RequiredLabel: View {
             Text(text)
                 .pretendardText(size: 16)
                 .foregroundColor(Color("grey900"))
+                .accessibilityValue(A11yLabel.required)
             Text("*")
                 .pretendardText(size: 14)
                 .foregroundColor(Color("main200"))
+                .a11yDecorative()
         }
     }
 }
@@ -116,6 +110,12 @@ private struct DeliveryCompanyField: View {
                 .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color("grey200"), lineWidth: 1))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.selectDeliveryCompany)
+            .accessibilityValue(
+                [selected?.label, expanded ? A11yLabel.expanded : A11yLabel.collapsed]
+                    .compactMap { $0 }
+                    .joined(separator: ", ")
+            )
             // 드롭다운은 레이아웃에 영향 주지 않는 overlay로 띄운다(다이얼로그가 커지지 않도록).
             .overlay(alignment: .top) {
                 if expanded {
@@ -170,12 +170,14 @@ private struct TrackingNumberField: View {
                     Text("숫자만 입력해주세요")
                         .pretendardText(size: 16, weight: .medium)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
                 TextField("", text: $value)
                     .keyboardType(.numberPad)
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.trackingNumberInput)
                     .onChange(of: value) { _, newValue in onChange(newValue) }
             }
             .padding(.leading, 16)

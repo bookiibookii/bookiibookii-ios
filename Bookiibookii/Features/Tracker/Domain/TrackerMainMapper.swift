@@ -5,6 +5,13 @@ func ellipsizeTitle(_ title: String, maxChars: Int) -> String {
     title.count > maxChars ? String(title.prefix(maxChars)) + "..." : title
 }
 
+// D-day 칩 글자("D-3" / "D-Day" / "진행 중")를 읽기 좋은 문구로 바꾼다.
+func trackerDDayA11yLabel(_ chip: String) -> String {
+    if chip.caseInsensitiveCompare("D-Day") == .orderedSame { return A11yLabel.today }
+    guard chip.hasPrefix("D-"), let days = Int(chip.dropFirst(2)) else { return chip }
+    return days == 0 ? A11yLabel.today : A11yLabel.dDayOf(days)
+}
+
 extension TrackerTopBannerResDTO {
     // 상단 배너(topBanners) → 알림 표시 아이템
     func toNotificationItem() -> TrackerNotificationItem {

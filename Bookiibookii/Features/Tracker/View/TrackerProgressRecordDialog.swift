@@ -30,17 +30,9 @@ struct TrackerProgressRecordDialog: View {
             Text("진행률 기록")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -52,9 +44,11 @@ struct TrackerProgressRecordDialog: View {
                 Text("몇 페이지까지 읽었나요?")
                     .pretendardText(size: 16)
                     .foregroundColor(Color("grey900"))
+                    .accessibilityValue(A11yLabel.required)
                 Text("*")
                     .pretendardText(size: 14)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
 
             HStack {
@@ -63,12 +57,14 @@ struct TrackerProgressRecordDialog: View {
                         Text("숫자만 입력해주세요")
                             .pretendardText(size: 16, weight: .medium)
                             .foregroundColor(Color("grey500"))
+                            .a11yDecorative()
                     }
                     TextField("", text: $pageInput)
                         .keyboardType(.numberPad)
                         .pretendardText(size: 16, weight: .medium)
                         .foregroundColor(Color("grey900"))
                         .tint(Color("main200"))
+                        .accessibilityLabel(A11yLabel.readPageInput)
                         .onChange(of: pageInput) { _, newValue in
                             let digits = newValue.filter { $0.isNumber }
                             let asInt = Int(digits)

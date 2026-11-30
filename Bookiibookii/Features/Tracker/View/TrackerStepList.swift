@@ -21,6 +21,7 @@ struct TrackerStepList: View {
                             .foregroundColor(Color("grey500"))
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
+                    .accessibilityElement(children: .combine)
                     if index < steps.count - 1 {
                         Rectangle().fill(Color("grey100")).frame(height: 1).padding(.top, 16)
                     }
@@ -48,6 +49,7 @@ struct TrackerStepList: View {
                 .padding(.horizontal, 8).padding(.vertical, 4)
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color("white")))
                 .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous).stroke(Color("main105"), lineWidth: 1))
+                .accessibilityLabel(trackerDDayA11yLabel(chipText))
         case .completed:
             Text("완료")
                 .pretendardText(size: 11)
