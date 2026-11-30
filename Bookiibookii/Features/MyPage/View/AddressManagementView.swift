@@ -44,7 +44,7 @@ struct AddressManagementView: View {
                 onSave: { Task { await viewModel.saveDeliveryForm() } },
                 onSelectAddress: { viewModel.applyPostcode($0) }
             )
-            .presentationDetents([.large])
+            .presentationFitContentHeight()
             .presentationDragIndicator(.hidden)
             .presentationCornerRadius(20)
         }
@@ -58,7 +58,7 @@ struct AddressManagementView: View {
                 onSave: { Task { await viewModel.saveExchangeForm() } },
                 onSelectPlace: { viewModel.applyExchangePlace($0) }
             )
-            .presentationDetents([.large])
+            .presentationFitContentHeight()
             .presentationDragIndicator(.hidden)
             .presentationCornerRadius(20)
         }
