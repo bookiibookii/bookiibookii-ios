@@ -231,8 +231,10 @@ struct MyPageView: View {
     private var introductionDisplayCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image("ic_quote")
+                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
+                .foregroundColor(Color("main200"))
                 .frame(width: 28, height: 28)
 
             if let intro = viewModel.profile?.introduction, !intro.isEmpty {
