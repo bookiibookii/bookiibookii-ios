@@ -22,13 +22,14 @@ struct HomeRecommendContent: View {
     }
 
     var body: some View {
+        // 탭바 ↔ 첫 섹션, 섹션 ↔ 섹션 간격 모두 8 (피그마). 배경 grey100이 간격으로 보임.
         VStack(spacing: 8) {
-            Color("grey100").frame(height: 8)
             ForEach(Array(visibleSections.enumerated()), id: \.offset) { _, section in
                 sectionView(section)
             }
             Color.clear.frame(height: 80)
         }
+        .padding(.top, 8)
     }
 
     @ViewBuilder
@@ -77,6 +78,7 @@ private struct HomeGroupCarouselSection: View {
     private let horizontalInset: CGFloat = 16
     private let cardSpacing: CGFloat = 12
     private let cardWidth: CGFloat = 334
+    private let shadowInset: CGFloat = 12
 
     private var cards: [HomeGroupCardData] { section.items.compactMap { $0.homeGroupCardData } }
 
@@ -94,12 +96,16 @@ private struct HomeGroupCarouselSection: View {
                     }
                 }
                 .scrollTargetLayout()
+                // 카드(196) 위아래 그림자가 스크롤 영역 경계에서 잘리지 않도록 여유 공간 확보
+                .padding(.vertical, shadowInset)
             }
             .contentMargins(.horizontal, horizontalInset, for: .scrollContent)
             .scrollTargetBehavior(.viewAligned)
             .scrollPosition(id: $scrolledIndex, anchor: .leading)
             .scrollClipDisabled()
-            .frame(height: 200)
+            .frame(height: 200 + shadowInset * 2)
+            // 늘린 만큼 바깥 레이아웃은 그대로 유지
+            .padding(.vertical, -shadowInset)
 
             if cards.count > 1 {
                 HStack(spacing: 6) {

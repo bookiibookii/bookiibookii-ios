@@ -67,12 +67,11 @@ struct ExploreGroupCard: View {
                 Text("예상 독서 기간")
                     .pretendardText(size: 14)
                     .foregroundColor(Color("grey700"))
-                Text("\(item.readingPeriod ?? 0)")
-                    .pretendardText(size: 14)
-                    .foregroundColor(Color("grey800"))
-                Text("일")
-                    .pretendardText(size: 14)
-                    .foregroundColor(Color("grey700"))
+                (
+                    Text("\(item.readingPeriod ?? 0)").foregroundColor(Color("grey800"))
+                    + Text("일").foregroundColor(Color("grey700"))
+                )
+                .pretendardText(size: 14)
             }
             HStack(spacing: 4) {
                 ProfilePlaceholder(imageUrl: item.hostProfileImageUrl, size: 20)
