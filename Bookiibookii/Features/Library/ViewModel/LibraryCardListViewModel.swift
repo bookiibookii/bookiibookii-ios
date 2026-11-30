@@ -164,7 +164,15 @@ final class LibraryCardListViewModel: ObservableObject {
         guard generation == loadGeneration, !Task.isCancelled else {
             throw CancellationError()
         }
-        cards = result.cards
+        // 교환독서 그룹은 서버가 두 책의 카드를 함께 내려주므로, 현재 책의 카드만 남긴다.
+        // (bookTitle이 없는 카드는 판별할 수 없어 그대로 노출)
+        cards = result.cards.filter(belongsToCurrentBook)
+    }
+
+    private func belongsToCurrentBook(_ card: LibraryCard) -> Bool {
+        guard let cardBookTitle = card.bookTitle?.trimmingCharacters(in: .whitespacesAndNewlines),
+              !cardBookTitle.isEmpty else { return true }
+        return cardBookTitle == bookTitle.trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     private func refreshBookRatingFromLibrary() async {
