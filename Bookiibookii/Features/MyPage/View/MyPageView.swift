@@ -22,12 +22,14 @@ struct MyPageView: View {
 
                 ScrollView(showsIndicators: false) {
                     VStack(spacing: 16) {
+                        // 피그마: 프로필 컨테이너는 화면 좌우·상단에 붙음 (바깥 패딩 없음)
                         profileCard
-                        writtenReviewsSection
-                        receivedReviewsSection
+                        Group {
+                            writtenReviewsSection
+                            receivedReviewsSection
+                        }
+                        .padding(.horizontal, 16)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.top, 16)
                     .padding(.bottom, 32)
                 }
             }
@@ -229,8 +231,10 @@ struct MyPageView: View {
     private var introductionDisplayCard: some View {
         VStack(alignment: .leading, spacing: 8) {
             Image("ic_quote")
+                .renderingMode(.template)
                 .resizable()
                 .scaledToFit()
+                .foregroundColor(Color("main200"))
                 .frame(width: 28, height: 28)
 
             if let intro = viewModel.profile?.introduction, !intro.isEmpty {
