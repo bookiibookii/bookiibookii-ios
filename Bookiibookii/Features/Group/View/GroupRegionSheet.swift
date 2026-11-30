@@ -29,6 +29,7 @@ struct GroupRegionSheet: View {
                 Text("지역")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Text(headSummary)
                     .pretendardText(size: 16)
                     .foregroundColor(Color("main200"))
@@ -110,6 +111,7 @@ struct GroupRegionSheet: View {
                 }
         }
         .buttonStyle(NoEffectButtonStyle())
+        .a11ySelected(selected)
     }
 
     // 안드 headSummary

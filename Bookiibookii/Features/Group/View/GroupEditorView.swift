@@ -143,18 +143,13 @@ private struct GroupEditorHeader: View {
         VStack(spacing: 0) {
             ZStack {
                 HStack {
-                    Button(action: onBack) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(Color("black"))
-                            .frame(width: 40, height: 40)
-                    }
-                    .buttonStyle(.plain)
+                    BookiiBackButton(icon: .sfChevronLeft, iconSize: 18, tint: Color("black"), action: onBack)
                     Spacer()
                 }
                 Text(title)
                     .pretendardText(size: 20, weight: .medium)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             .padding(.horizontal, 16)
             .frame(height: 68)

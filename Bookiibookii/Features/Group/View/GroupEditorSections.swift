@@ -13,10 +13,12 @@ struct FieldLabel: View {
             Text(text)
                 .pretendardText(size: 16, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .accessibilityValue(required ? A11yLabel.required : "")
             if required {
                 Text("*")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
         }
         .padding(.bottom, 8)
@@ -52,6 +54,7 @@ struct BookSearchSection: View {
                             .foregroundColor(Color("grey500"))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(A11yLabel.search)
 
                     TextField("", text: Binding(
                         get: { query },
@@ -65,6 +68,7 @@ struct BookSearchSection: View {
                         .allowsHitTesting(!bookSelected)
                         .submitLabel(.search)
                         .onSubmit(onSearchClick)
+                        .accessibilityLabel(A11yLabel.bookSearchInput)
 
                     Button(action: onClearClick) {
                         Image("ic_x")
@@ -74,6 +78,7 @@ struct BookSearchSection: View {
                             .foregroundColor(Color("black"))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(A11yLabel.clearSearch)
                 }
                 .padding(16)
                 .background(
@@ -165,6 +170,7 @@ private struct GroupEditorBookSearchRow: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .a11yButton(action: onTap)
     }
 }
 
@@ -181,6 +187,7 @@ struct GroupNameSection: View {
                     .pretendardText(size: 16)
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.groupNameInput)
 
                 Button(action: { value = "" }) {
                     Image("ic_x")
@@ -190,6 +197,7 @@ struct GroupNameSection: View {
                         .foregroundColor(Color("black"))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.clearText)
             }
             .padding(16)
             .background(RoundedRectangle(cornerRadius: 16).fill(Color("white")))
@@ -250,6 +258,7 @@ private struct ExchangeTypeCard: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(selected ? Color("main105") : Color("grey200"), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .a11ySelected(selected)
     }
 }
 
@@ -281,6 +290,7 @@ struct AddressSection: View {
                 .foregroundColor(Color("grey400"))
                 .underline()
                 .onTapGesture { onManageAddress(tradeType) }
+                .a11yButton { onManageAddress(tradeType) }
         }
     }
 
@@ -303,6 +313,7 @@ struct AddressSection: View {
                 .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color("grey300"), lineWidth: 1))
                 .contentShape(Rectangle())
                 .onTapGesture { onManageAddress(tradeType) }
+                .a11yButton { onManageAddress(tradeType) }
         }
         .frame(maxWidth: .infinity)
     }
@@ -340,6 +351,7 @@ struct AddressSelectButton: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundColor(selected ? Color("main200") : Color("grey500"))
+                    .a11yDecorative()
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title)
@@ -358,6 +370,7 @@ struct AddressSelectButton: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(selected ? Color("main105") : Color("grey200"), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .a11ySelected(selected)
     }
 }
 
@@ -384,6 +397,7 @@ struct ReadingPeriodSection: View {
 
             VStack(spacing: 8) {
                 ReadingPeriodTrack(count: periods.count, selectedIndex: selectedIndex, onSelect: onSelect)
+                    .a11yDecorative()
 
                 HStack(spacing: 0) {
                     ForEach(Array(periods.enumerated()), id: \.offset) { index, days in
@@ -395,6 +409,8 @@ struct ReadingPeriodSection: View {
                             .frame(maxWidth: .infinity)
                             .contentShape(Rectangle())
                             .onTapGesture { onSelect(index) }
+                            .a11yButton(A11yLabel.readingPeriodOf(days)) { onSelect(index) }
+                            .a11ySelected(isSelected)
                     }
                 }
             }
@@ -490,6 +506,7 @@ struct GroupRuleSection: View {
                             .frame(width: 24, height: 24)
                             .foregroundColor(Color("grey500"))
                             .rotationEffect(.degrees(expanded ? 90 : -90))
+                            .a11yDecorative()
                     }
                     .padding(.leading, 20)
                     .padding(.trailing, 12)
@@ -498,6 +515,7 @@ struct GroupRuleSection: View {
                     .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color("grey200"), lineWidth: 1))
                 }
                 .buttonStyle(.plain)
+                .accessibilityValue(expanded ? A11yLabel.expanded : A11yLabel.collapsed)
 
                 if expanded {
                     ruleDropdownList
@@ -524,6 +542,7 @@ struct GroupRuleSection: View {
                             .resizable()
                             .frame(width: 20, height: 20)
                             .foregroundColor(Color("grey600"))
+                            .a11yDecorative()
                         Text("규칙 추가")
                             .pretendardText(size: 16)
                             .foregroundColor(Color("grey600"))
@@ -560,6 +579,7 @@ struct GroupRuleSection: View {
                                 .frame(width: 20, height: 20)
                                 .foregroundColor(Color("main200"))
                         }
+                        .a11yDecorative()
                         Text(style.label)
                             .pretendardText(size: 14)
                             .foregroundColor(Color("grey900"))
@@ -595,6 +615,7 @@ struct CustomRuleRow: View {
                 .pretendardText(size: 16)
                 .foregroundColor(Color("grey900"))
                 .tint(Color("main200"))
+                .accessibilityLabel(A11yLabel.ruleInput)
 
             Button(action: onRemove) {
                 Image("ic_x")
@@ -604,6 +625,7 @@ struct CustomRuleRow: View {
                     .foregroundColor(Color("grey500"))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.deleteRule)
         }
         .padding(.leading, 20)
         .padding(.trailing, 12)
@@ -630,11 +652,13 @@ struct GroupIntroSection: View {
                         .padding(.top, 8)
                         .padding(.leading, 5)
                         .allowsHitTesting(false)
+                        .a11yDecorative()
                 }
                 TextEditor(text: $value)
                     .pretendardText(size: 16)
                     .foregroundColor(Color("grey900"))
                     .scrollContentBackground(.hidden)
+                    .accessibilityLabel(A11yLabel.groupIntroductionInput)
             }
             .padding(20)
             .frame(height: 128)

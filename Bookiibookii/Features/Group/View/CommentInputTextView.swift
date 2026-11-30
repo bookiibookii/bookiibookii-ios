@@ -24,6 +24,7 @@ struct CommentInputTextView: UIViewRepresentable {
         tv.tintColor = UIColor(named: "main200")
         tv.isScrollEnabled = false
         tv.returnKeyType = .send
+        tv.accessibilityLabel = A11yLabel.commentInput
         context.coordinator.placeholderLabel.text = "텍스트 입력 전"
         context.coordinator.attach(to: tv)
         return tv

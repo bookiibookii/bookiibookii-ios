@@ -31,6 +31,7 @@ struct SearchInputField: View {
                     )
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.search)
         }
         .padding(.vertical, 6)
         .padding(.trailing, 6)

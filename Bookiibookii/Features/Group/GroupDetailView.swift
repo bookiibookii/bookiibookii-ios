@@ -321,7 +321,7 @@ struct GroupDetailView: View {
     @ViewBuilder
     private func dialogBackdrop<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         ZStack {
-            Color.black.opacity(0.45).ignoresSafeArea()
+            Color.black.opacity(0.45).ignoresSafeArea().a11yDecorative()
             content()
         }
     }

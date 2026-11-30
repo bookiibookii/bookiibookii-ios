@@ -22,6 +22,7 @@ struct GroupDetailBookInfo: View {
             .frame(height: 100)
             .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var topBlock: some View {
@@ -63,6 +64,7 @@ struct GroupDetailBookInfo: View {
                 Text("·")
                     .pretendardText(size: 15)
                     .foregroundColor(Color("grey700"))
+                    .a11yDecorative()
                 Text(detail.groupName)
                     .pretendardText(size: 15)
                     .foregroundColor(Color("grey500"))
@@ -158,6 +160,7 @@ struct GroupDetailDescriptionCard: View {
                                 .foregroundColor(Color("grey600"))
                                 .underline()
                                 .onTapGesture { openInKakaoMap(exchangePlaceName) }
+                                .a11yButton(A11yLabel.viewMapOf(exchangePlaceName)) { openInKakaoMap(exchangePlaceName) }
                             if let exchangePlaceAddress {
                                 Text(exchangePlaceAddress)
                                     .pretendardText(size: 12)
@@ -222,6 +225,7 @@ struct GroupDetailMembersCard: View {
                     Text("\(matchedCount)/\(maxCapacity) 명")
                         .pretendardText(size: 14)
                         .foregroundColor(Color("main200"))
+                        .accessibilityLabel(A11yLabel.memberCountOf(matchedCount, maxCapacity))
                 }
                 .padding(.bottom, 12)
                 Rectangle()

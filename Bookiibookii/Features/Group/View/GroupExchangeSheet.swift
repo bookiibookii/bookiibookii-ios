@@ -25,6 +25,7 @@ struct GroupExchangeSheet: View {
                 Text("교환 방식")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Text(options[selected])
                     .pretendardText(size: 16)
                     .foregroundColor(Color("main200"))
@@ -83,6 +84,7 @@ struct BottomSheetChip: View {
                 .overlay(Capsule().stroke(selected ? Color.clear : Color("grey200"), lineWidth: 1))
         }
         .buttonStyle(NoEffectButtonStyle())
+        .a11ySelected(selected)
     }
 }
 
@@ -104,6 +106,7 @@ struct BottomSheetSubChip: View {
                 .overlay(Capsule().stroke(selected ? Color("main105") : Color("grey200"), lineWidth: 1))
         }
         .buttonStyle(NoEffectButtonStyle())
+        .a11ySelected(selected)
     }
 }
 

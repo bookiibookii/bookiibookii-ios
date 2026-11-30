@@ -15,6 +15,8 @@ struct CommentSheetHeader: View {
                 .foregroundColor(count > 0 ? Color("main200") : Color("grey500"))
             Spacer()
         }
+        .accessibilityElement(children: .combine)
+        .a11yHeader()
         .padding(.bottom, 12)
     }
 }
@@ -92,6 +94,7 @@ struct CommentItemRow: View {
                 ProfilePlaceholder(imageUrl: comment.writer.profileImage, size: profileSize)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.userProfileOf(comment.writer.name))
 
             CommentMetaAndBody(
                 nickname: comment.writer.name,
@@ -99,7 +102,12 @@ struct CommentItemRow: View {
                 createdAt: comment.createdAt,
                 secret: comment.secret,
                 content: comment.content,
-                onNicknameTap: onProfileTap
+                onNicknameTap: onProfileTap,
+                onReply: {
+                    onDismissDelete()
+                    if !isDeleteOpen { onTap() }
+                },
+                onDelete: isMine ? { onDismissDelete(); onDelete() } : nil
             )
             Spacer(minLength: 0)
         }
@@ -128,6 +136,7 @@ struct CommentItemRow: View {
                 .offset(x: -8)
             }
         }
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -139,6 +148,9 @@ struct CommentMetaAndBody: View {
     let secret: Bool
     let content: String
     var onNicknameTap: (() -> Void)?
+    // 접근성: 시간·본문을 묶은 요소의 기본 동작(답글)과 삭제 동작
+    var onReply: (() -> Void)? = nil
+    var onDelete: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -167,11 +179,28 @@ struct CommentMetaAndBody: View {
                             .foregroundColor(Color("grey500"))
                     }
                 }
+                .accessibilityHidden(true)
             }
             Text(content)
                 .pretendardText(size: 15)
                 .foregroundColor(Color("grey700"))
+                .a11yButton(infoLabel, action: onReply)
+                .accessibilityActions {
+                    if let onReply {
+                        Button(A11yLabel.reply, action: onReply)
+                    }
+                    if let onDelete {
+                        Button(A11yLabel.delete, action: onDelete)
+                    }
+                }
         }
+    }
+
+    // 시간 · 비공개 여부 · 본문을 한 번에 읽는다
+    private var infoLabel: String {
+        [TimeAgoFormatter.format(createdAt), secret ? A11yLabel.privateComment : nil, content]
+            .compactMap { $0 }
+            .joined(separator: ", ")
     }
 }
 
@@ -190,6 +219,9 @@ struct CommentLockChip: View {
                 .background(RoundedRectangle(cornerRadius: 16).fill(active ? Color("sub100") : Color("grey200")))
         }
         .buttonStyle(.plain)
+        .accessibilityRepresentation {
+            Toggle(A11yLabel.privateComment, isOn: Binding(get: { active }, set: { _ in onClick() }))
+        }
     }
 }
 
@@ -209,6 +241,7 @@ struct CommentUploadChip: View {
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
+        .accessibilityLabel(A11yLabel.send)
     }
 }
 

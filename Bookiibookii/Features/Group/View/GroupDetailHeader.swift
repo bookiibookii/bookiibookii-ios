@@ -14,13 +14,7 @@ struct GroupDetailHeader: View {
         VStack(spacing: 0) {
             ZStack {
                 HStack(spacing: 0) {
-                    Button(action: onBack) {
-                        Image(systemName: "chevron.left")
-                            .font(.system(size: 18, weight: .medium))
-                            .foregroundColor(Color("black"))
-                            .frame(width: 40, height: 40)
-                    }
-                    .buttonStyle(.plain)
+                    BookiiBackButton(icon: .sfChevronLeft, iconSize: 18, tint: Color("black"), action: onBack)
 
                     Spacer()
 
@@ -34,12 +28,14 @@ struct GroupDetailHeader: View {
                                 .frame(width: 40, height: 40)
                         }
                         .buttonStyle(.plain)
+                        .accessibilityLabel(A11yLabel.moreMenu)
                     }
                 }
 
                 Text("그룹 상세")
                     .pretendardText(size: 20, weight: .medium)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             .padding(.horizontal, 16)
             .frame(height: 68)
@@ -56,6 +52,7 @@ struct GroupDetailHeader: View {
                     .ignoresSafeArea()
                     .contentShape(Rectangle())
                     .onTapGesture { expanded = false }
+                    .a11yButton(A11yLabel.close) { expanded = false }
                     .overlay(alignment: .topTrailing) {
                         GroupDetailMenuPopover(
                             onEdit: {
@@ -70,6 +67,7 @@ struct GroupDetailHeader: View {
                         .padding(.top, 56)
                         .padding(.trailing, 16)
                     }
+                    .a11yModal { expanded = false }
             }
         }
     }
@@ -118,6 +116,7 @@ private struct GroupDetailMenuItem: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundColor(Color("grey700"))
+                    .a11yDecorative()
             }
             .padding(.horizontal, 16)
             .padding(.vertical, 8)

@@ -46,15 +46,9 @@ struct GroupView: View {
     private var topBar: some View {
         VStack(spacing: 12) {
             HStack(spacing: 8) {
-                Button {
+                BookiiBackButton(icon: .sfChevronLeft, iconSize: 18, tint: Color("grey900")) {
                     container.navigationRouter.pop()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.plain)
 
                 SearchInputField(
                     text: Binding(get: { viewModel.searchText }, set: { viewModel.onQueryChange($0) }),
