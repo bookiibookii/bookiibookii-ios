@@ -133,6 +133,13 @@ struct CardAddView: View {
             guard wasShowing && !isShowing else { return }
             restoreReplaceBackupIfSheetCancelled()
         }
+        // 미리보기·이미지 선택 시트가 열릴 때 키보드가 남아 있으면 미리보기 카드가 가려지므로 내린다
+        .onChange(of: isPreviewPresented) { _, isPresented in
+            if isPresented { hideKeyboard() }
+        }
+        .onChange(of: showImageSourceSheet) { _, isPresented in
+            if isPresented { hideKeyboard() }
+        }
         .onChange(of: viewModel.pageText) { _, value in
             viewModel.sanitizePageText(value)
         }
@@ -456,6 +463,15 @@ struct CardAddView: View {
                 .background(Color("uiBg"))
             }
         }
+    }
+
+    private func hideKeyboard() {
+        UIApplication.shared.sendAction(
+            #selector(UIResponder.resignFirstResponder),
+            to: nil,
+            from: nil,
+            for: nil
+        )
     }
 
     private func submitCard() {
