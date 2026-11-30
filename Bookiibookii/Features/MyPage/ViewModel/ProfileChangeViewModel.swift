@@ -74,7 +74,8 @@ final class ProfileChangeViewModel: ObservableObject {
             selectedImage = nil
             nickname = profile.nickname
             originalNickname = profile.nickname
-            nicknameValidationState = .available
+            // 기존 닉네임은 중복확인 없이 저장 가능 → 안내 문구 없는 completed 상태로 시작
+            nicknameValidationState = .idle
             gender = Gender.from(server: profile.gender)
             birthDate = Self.parseBirthDate(profile.birthDate)
             originalSnapshot = currentSnapshot
@@ -170,11 +171,9 @@ final class ProfileChangeViewModel: ObservableObject {
     func onNicknameChanged(_ newValue: String) {
         let sanitized = String(newValue.filter { !$0.isWhitespace }.prefix(10))
         nickname = sanitized
-        if nickname.trimmed == originalNickname.trimmed {
-            nicknameValidationState = .available
-        } else {
-            nicknameValidationState = .idle
-        }
+        // 원래 닉네임으로 돌아와도 "사용 가능한 닉네임입니다" 안내는 띄우지 않는다
+        // (원래 닉네임은 isNicknameValidForSubmit에서 별도로 저장 가능 처리)
+        nicknameValidationState = .idle
     }
 
     func checkNicknameDuplicated() {
