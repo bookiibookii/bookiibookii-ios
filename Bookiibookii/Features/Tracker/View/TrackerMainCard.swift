@@ -10,6 +10,12 @@ struct TrackerMainCard: View {
     var body: some View {
         VStack(spacing: 16) {
             TrackerCardHeader(card: card)
+                .a11yButton(A11yLabel.trackerDetailOf(card.groupName), action: onCardClick)
+                .accessibilityValue(
+                    [card.displayBookTitle.stripBookSubtitle(), card.progressLabel, trackerDDayA11yLabel(card.dDay)]
+                        .filter { !$0.isEmpty }
+                        .joined(separator: ", ")
+                )
             HStack(spacing: 16) {
                 TrackerProfileColumn(profile: card.left, showProgress: card.showReadingProgress)
                 TrackerProfileColumn(profile: card.right, showProgress: card.showReadingProgress)
@@ -45,6 +51,7 @@ struct TrackerMainCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         .contentShape(Rectangle())
         .onTapGesture(perform: onCardClick)
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -65,6 +72,7 @@ private struct TrackerCardHeader: View {
                         Text("·")
                             .pretendardText(size: 14)
                             .foregroundColor(Color("grey500"))
+                            .a11yDecorative()
                         Text(card.progressLabel)
                             .pretendardText(size: 14)
                             .foregroundColor(Color("grey500"))
@@ -134,6 +142,15 @@ private struct TrackerProfileColumn: View {
             ProfilePlaceholder(imageUrl: profile.profileImageUrl, size: 44, innerStroke: true)
                 .offset(x: 17, y: 0)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            showProgress
+                ? A11yLabel.readingProgressOf(
+                    profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle(),
+                    profile.progressLabelOverride ?? "\(profile.progressPercent)%"
+                )
+                : A11yLabel.readingBookOf(profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle())
+        )
     }
 }
 

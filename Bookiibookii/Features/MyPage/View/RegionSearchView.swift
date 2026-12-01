@@ -60,11 +60,9 @@ struct RegionSearchView: View {
     private var topBar: some View {
         HStack {
             Text("지역 검색").pretendardText(size: 20, weight: .medium).foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button { onClose?(); dismiss() } label: {
-                Image(systemName: "xmark").foregroundColor(Color("grey500")).frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(style: .sfXmark(tapSize: 40, tint: Color("grey500"))) { onClose?(); dismiss() }
         }
         .padding(.horizontal, 24)
         .frame(height: 68)
@@ -91,6 +89,7 @@ struct RegionSearchView: View {
                         }
                     }
                     .buttonStyle(.plain)
+                    .a11ySelected(isSelected)
                 }
             }
             .padding(.top, 12)
@@ -117,6 +116,9 @@ struct RegionSearchView: View {
                             .overlay(Capsule().stroke(isSelected ? Color("main105") : Color("grey200"), lineWidth: 1))
                     }
                     .buttonStyle(.plain)
+                    .a11ySelected(isSelected)
+                    // 전국의 '전체' 칩은 늘 선택된 표시용이라 버튼으로 읽지 않는다
+                    .accessibilityRemoveTraits(currentCity == "전국" ? .isButton : [])
                 }
             }
         }

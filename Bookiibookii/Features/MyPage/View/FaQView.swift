@@ -20,7 +20,7 @@ struct FaQView: View {
 
                 if viewModel.isLoading && viewModel.items.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -59,14 +59,7 @@ struct FaQView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
@@ -75,6 +68,7 @@ struct FaQView: View {
                 .foregroundColor(Color("grey900"))
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
+                .a11yHeader()
 
             Spacer()
 
@@ -117,6 +111,7 @@ struct FaQView: View {
                         .scaledToFit()
                         .frame(width: 24, height: 24)
                         .rotationEffect(.degrees(isExpanded ? -90 : 90))
+                        .a11yDecorative()
                 }
 
                 if isExpanded {
@@ -133,6 +128,7 @@ struct FaQView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
+        .accessibilityValue(isExpanded ? A11yLabel.expanded : A11yLabel.collapsed)
     }
 
     private func questionLabel(_ text: String) -> some View {

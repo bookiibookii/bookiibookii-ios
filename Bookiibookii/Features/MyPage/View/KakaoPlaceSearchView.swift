@@ -17,7 +17,7 @@ struct KakaoPlaceSearchView: View {
 
             Group {
                 if viewModel.isLoading {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let message = viewModel.errorMessage {
                     Text(message)
@@ -74,6 +74,7 @@ struct KakaoPlaceSearchView: View {
                     .foregroundColor(Color("grey500"))
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.search)
 
             TextField("", text: $viewModel.query, prompt: Text("키워드로 장소 검색")
                 .font(.pretendard(size: 15))
@@ -81,6 +82,7 @@ struct KakaoPlaceSearchView: View {
             .font(.pretendard(size: 15))
             .foregroundColor(Color("grey900"))
             .submitLabel(.search)
+            .accessibilityLabel(A11yLabel.placeSearchInput)
             .onSubmit { Task { await viewModel.search() } }
 
             if !viewModel.query.isEmpty {
@@ -97,6 +99,7 @@ struct KakaoPlaceSearchView: View {
                         .foregroundColor(Color("grey500"))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.clearSearch)
             }
         }
         .padding(16)

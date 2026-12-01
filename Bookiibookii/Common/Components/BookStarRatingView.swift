@@ -15,6 +15,8 @@ struct BookStarRatingView: View {
                 starIcon(starValue: min(max(rating - Double(index), 0), 1))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     @ViewBuilder

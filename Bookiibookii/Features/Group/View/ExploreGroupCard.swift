@@ -23,6 +23,7 @@ struct ExploreGroupCard: View {
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .a11yButton(A11yLabel.groupCardOf(item.groupName ?? "", strippedTitle, item.readingPeriod ?? 0), action: onTap)
     }
 
     private var cover: some View {

@@ -41,6 +41,7 @@ struct GroupApplicantView: View {
                 Color.black.opacity(0.45)
                     .ignoresSafeArea()
                     .onTapGesture {}
+                    .a11yDecorative()
                 confirmDialog(action)
                     .transition(.opacity.combined(with: .scale(scale: 0.96)))
             }
@@ -54,12 +55,7 @@ struct GroupApplicantView: View {
         VStack(spacing: 0) {
             ZStack {
                 HStack {
-                    Button { dismiss() } label: {
-                        Image("ic_back")
-                            .resizable()
-                            .frame(width: 40, height: 40)
-                    }
-                    .buttonStyle(.plain)
+                    BookiiBackButton(iconSize: 40) { dismiss() }
                     Spacer()
                 }
                 .padding(.horizontal, 16)
@@ -67,6 +63,7 @@ struct GroupApplicantView: View {
                 Text("참여 요청 관리 (\(viewModel.applicants.count))")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
             }
             .frame(height: 68)
 
@@ -120,6 +117,7 @@ struct GroupApplicantView: View {
                         .foregroundColor(Color("grey600"))
                 }
             }
+            .accessibilityElement(children: .combine)
 
             HStack(spacing: 12) {
                 BottomSheetTwoBtnShort(
@@ -133,6 +131,7 @@ struct GroupApplicantView: View {
                         )
                     }
                 )
+                .accessibilityLabel(A11yLabel.rejectRequestOf(item.name ?? ""))
                 BottomSheetTwoBtnShort(
                     text: "수락",
                     style: .orange,
@@ -144,6 +143,7 @@ struct GroupApplicantView: View {
                         )
                     }
                 )
+                .accessibilityLabel(A11yLabel.acceptRequestOf(item.name ?? ""))
             }
         }
         .padding(20)
@@ -165,17 +165,9 @@ struct GroupApplicantView: View {
                 Text(isAccept ? "참여 요청 수락" : "참여 요청 거절")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Spacer()
-                Button { pendingAction = nil } label: {
-                    Image("ic_x")
-                        .renderingMode(.template)
-                        .resizable()
-                        .frame(width: 20, height: 20)
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 32, height: 32)
-                        .background(Circle().fill(Color("grey100")))
-                }
-                .buttonStyle(.plain)
+                BookiiCloseButton { pendingAction = nil }
             }
 
             Text(contentMsg)
@@ -207,5 +199,6 @@ struct GroupApplicantView: View {
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 24))
         .padding(.horizontal, 24)
+        .a11yModal { pendingAction = nil }
     }
 }

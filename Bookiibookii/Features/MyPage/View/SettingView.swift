@@ -43,6 +43,7 @@ struct SettingView: View {
                         guard !isProcessingLogout else { return }
                         showLogoutPopup = false
                     }
+                    .a11yDecorative()
 
                 LogoutPopupView(
                     onCancel: {
@@ -58,7 +59,7 @@ struct SettingView: View {
 
             if isProcessingLogout {
                 Color.black.opacity(0.15).ignoresSafeArea()
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
             }
         }
         .alert("안내", isPresented: Binding(
@@ -88,20 +89,14 @@ struct SettingView: View {
 
     private var header: some View {
         HStack {
-            Button { container.navigationRouter.pop() } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton { container.navigationRouter.pop() }
 
             Spacer()
 
             Text("설정")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -136,7 +131,7 @@ struct SettingView: View {
 
                     Spacer(minLength: 8)
 
-                    Toggle("", isOn: $isPushNotificationEnabled)
+                    Toggle(A11yLabel.pushNotification, isOn: $isPushNotificationEnabled)
                         .labelsHidden()
                         .tint(Color("main200"))
                         .onChange(of: isPushNotificationEnabled) { _, enabled in
@@ -278,6 +273,7 @@ struct SettingView: View {
             .resizable()
             .scaledToFit()
             .frame(width: 24, height: 24)
+            .a11yDecorative()
     }
 
     private func navigationRow(iconName: String, title: String, subtitle: String) -> some View {
@@ -300,6 +296,7 @@ struct SettingView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
             }
         }
     }
@@ -317,6 +314,7 @@ struct SettingView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(width: 24, height: 24)
+                    .a11yDecorative()
             }
         }
     }

@@ -23,6 +23,7 @@ struct GroupAddressRequiredDialog: View {
         .padding(20)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        .a11yModal(onDismiss: onDismiss)
     }
 }
 
@@ -39,17 +40,9 @@ struct GroupDeleteDialog: View {
                 Text("그룹 삭제")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Spacer()
-                Button(action: onDismiss) {
-                    Image("ic_x")
-                        .renderingMode(.template)
-                        .resizable()
-                        .frame(width: 20, height: 20)
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 32, height: 32)
-                        .background(Circle().fill(Color("grey100")))
-                }
-                .buttonStyle(.plain)
+                BookiiCloseButton(action: onDismiss)
             }
 
             Text("그룹을 삭제하시겠습니까? 삭제하면 그룹 정보가 즉시 사라지며, 이후 되돌릴 수 없습니다.")
@@ -66,5 +59,6 @@ struct GroupDeleteDialog: View {
         .padding(20)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        .a11yModal(onDismiss: onDismiss)
     }
 }

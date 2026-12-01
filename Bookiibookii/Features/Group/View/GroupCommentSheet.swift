@@ -15,6 +15,8 @@ struct CommentSheetHeader: View {
                 .foregroundColor(count > 0 ? Color("main200") : Color("grey500"))
             Spacer()
         }
+        .accessibilityElement(children: .combine)
+        .a11yHeader()
         .padding(.bottom, 12)
     }
 }
@@ -25,7 +27,8 @@ struct CommentRow: View {
     let currentUserId: Int?
     let onStartReply: (_ parentId: Int, _ nickname: String) -> Void
     let onDelete: (_ commentId: Int) -> Void
-    let onProfileTap: (_ nickname: String) -> Void
+    /// nil 이면 프로필을 눌러도 이동하지 않는 화면(트래커). 접근성에서 버튼으로 읽지 않는다.
+    let onProfileTap: ((_ nickname: String) -> Void)?
     let openDeleteId: Int?
     let onLongPress: (_ commentId: Int) -> Void
     let onDismissDelete: () -> Void
@@ -39,7 +42,7 @@ struct CommentRow: View {
                 indentStart: 0,
                 isDeleteOpen: openDeleteId == comment.id,
                 onTap: { onStartReply(comment.id, comment.writer.name) },
-                onProfileTap: { onProfileTap(comment.writer.name) },
+                onProfileTap: onProfileTap.map { tap in { tap(comment.writer.name) } },
                 onDelete: { onDelete(comment.id) },
                 onLongPress: { onLongPress(comment.id) },
                 onDismissDelete: onDismissDelete
@@ -55,7 +58,7 @@ struct CommentRow: View {
                     isDeleteOpen: openDeleteId == reply.id,
                     // 답글 탭도 부모에 답글 (멘션은 탭한 대상 닉네임)
                     onTap: { onStartReply(comment.id, reply.writer.name) },
-                    onProfileTap: { onProfileTap(reply.writer.name) },
+                    onProfileTap: onProfileTap.map { tap in { tap(reply.writer.name) } },
                     onDelete: { onDelete(reply.id) },
                     onLongPress: { onLongPress(reply.id) },
                     onDismissDelete: onDismissDelete
@@ -78,7 +81,7 @@ struct CommentItemRow: View {
     let indentStart: CGFloat
     let isDeleteOpen: Bool
     let onTap: () -> Void
-    let onProfileTap: () -> Void
+    let onProfileTap: (() -> Void)?
     let onDelete: () -> Void
     let onLongPress: () -> Void
     let onDismissDelete: () -> Void
@@ -88,10 +91,13 @@ struct CommentItemRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Button(action: onProfileTap) {
+            Button(action: { onProfileTap?() }) {
                 ProfilePlaceholder(imageUrl: comment.writer.profileImage, size: profileSize)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.userProfileOf(comment.writer.name))
+            .accessibilityRemoveTraits(onProfileTap == nil ? .isButton : [])
+            .accessibilityAddTraits(onProfileTap == nil ? .isImage : [])
 
             CommentMetaAndBody(
                 nickname: comment.writer.name,
@@ -99,7 +105,12 @@ struct CommentItemRow: View {
                 createdAt: comment.createdAt,
                 secret: comment.secret,
                 content: comment.content,
-                onNicknameTap: onProfileTap
+                onNicknameTap: onProfileTap,
+                onReply: {
+                    onDismissDelete()
+                    if !isDeleteOpen { onTap() }
+                },
+                onDelete: isMine ? { onDismissDelete(); onDelete() } : nil
             )
             Spacer(minLength: 0)
         }
@@ -128,6 +139,7 @@ struct CommentItemRow: View {
                 .offset(x: -8)
             }
         }
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -139,6 +151,9 @@ struct CommentMetaAndBody: View {
     let secret: Bool
     let content: String
     var onNicknameTap: (() -> Void)?
+    // 접근성: 시간·본문을 묶은 요소의 기본 동작(답글)과 삭제 동작
+    var onReply: (() -> Void)? = nil
+    var onDelete: (() -> Void)? = nil
 
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
@@ -167,11 +182,28 @@ struct CommentMetaAndBody: View {
                             .foregroundColor(Color("grey500"))
                     }
                 }
+                .accessibilityHidden(true)
             }
             Text(content)
                 .pretendardText(size: 15)
                 .foregroundColor(Color("grey700"))
+                .a11yButton(infoLabel, action: onReply)
+                .accessibilityActions {
+                    if let onReply {
+                        Button(A11yLabel.reply, action: onReply)
+                    }
+                    if let onDelete {
+                        Button(A11yLabel.delete, action: onDelete)
+                    }
+                }
         }
+    }
+
+    // 시간 · 비공개 여부 · 본문을 한 번에 읽는다
+    private var infoLabel: String {
+        [TimeAgoFormatter.format(createdAt), secret ? A11yLabel.privateComment : nil, content]
+            .compactMap { $0 }
+            .joined(separator: ", ")
     }
 }
 
@@ -190,6 +222,9 @@ struct CommentLockChip: View {
                 .background(RoundedRectangle(cornerRadius: 16).fill(active ? Color("sub100") : Color("grey200")))
         }
         .buttonStyle(.plain)
+        .accessibilityRepresentation {
+            Toggle(A11yLabel.privateComment, isOn: Binding(get: { active }, set: { _ in onClick() }))
+        }
     }
 }
 
@@ -209,6 +244,7 @@ struct CommentUploadChip: View {
         }
         .buttonStyle(.plain)
         .disabled(!enabled)
+        .accessibilityLabel(A11yLabel.send)
     }
 }
 

@@ -22,7 +22,7 @@ struct LibraryGroupReviewView: View {
                 header
 
                 if viewModel.isLoading {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let errorMessage = viewModel.errorMessage {
                     VStack(spacing: 16) {
@@ -54,22 +54,16 @@ struct LibraryGroupReviewView: View {
 
     private var header: some View {
         HStack {
-            Button {
+            BookiiBackButton(iconSize: 24) {
                 container.navigationRouter.pop()
-            } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 24, height: 24)
-                    .frame(width: 40, height: 40)
             }
-            .buttonStyle(.plain)
 
             Spacer()
 
             Text("후기")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -83,6 +77,7 @@ struct LibraryGroupReviewView: View {
                     .frame(width: 40, height: 40)
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.edit)
         }
         .padding(.horizontal, 16)
         .frame(height: 68)
@@ -199,6 +194,7 @@ private struct LibraryMemberReviewRow: View {
                         lineWidth: 0.5
                     )
             }
+            .accessibilityLabel(isPositive ? A11yLabel.partnerGood : A11yLabel.partnerBad)
     }
 }
 
@@ -321,6 +317,8 @@ private struct LibraryReviewStars: View {
                     .foregroundColor(Color("sub200"))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starName(at index: Int) -> String {

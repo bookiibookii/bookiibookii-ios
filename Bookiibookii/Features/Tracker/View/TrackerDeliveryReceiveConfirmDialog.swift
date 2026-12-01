@@ -18,6 +18,7 @@ struct TrackerDeliveryReceiveConfirmDialog: View {
                 fontSize: 15,
                 action: { if isChecked { onConfirmClick() } }
             )
+            .disabled(!isChecked)
         }
         .padding(20)
         .background(Color("white"))
@@ -31,17 +32,9 @@ struct TrackerDeliveryReceiveConfirmDialog: View {
             Text("책을 받았나요?")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -50,6 +43,7 @@ struct TrackerDeliveryReceiveConfirmDialog: View {
     private var checkRow: some View {
         HStack(alignment: .top, spacing: 8) {
             CheckBox(checked: isChecked, onToggle: { isChecked.toggle() })
+                .a11yDecorative()
             VStack(alignment: .leading, spacing: 4) {
                 Text("책의 상태를 확인했습니다")
                     .pretendardText(size: 15)
@@ -61,6 +55,9 @@ struct TrackerDeliveryReceiveConfirmDialog: View {
                     .foregroundColor(Color("grey600"))
             }
         }
+        // 체크박스와 문구를 하나의 체크 요소로 읽는다
+        .a11yButton(action: { isChecked.toggle() })
+        .a11ySelected(isChecked)
     }
 }
 

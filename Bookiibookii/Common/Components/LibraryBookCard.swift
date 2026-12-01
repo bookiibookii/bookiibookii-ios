@@ -50,6 +50,7 @@ struct LibraryBookCard: View {
         .onTapGesture {
             onTap?()
         }
+        .a11yButton(action: { onTap?() })
     }
 }
 
@@ -65,5 +66,7 @@ private struct StarRow: View {
                     .foregroundColor(Color("main100"))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 }

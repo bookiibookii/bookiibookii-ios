@@ -100,6 +100,17 @@ struct TrackerBookReviewView: View {
                     StarItem(state: starStateFor(score: rating, index: i)) {
                         rating = nextScoreAfterClick(score: rating, index: i)
                     }
+                    .accessibilityLabel(A11yLabel.rateStarOf(i + 1))
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(A11yLabel.rating)
+            .accessibilityValue(A11yLabel.ratingOf(Double(rating) / 2.0))
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment: rating = min(rating + 1, 10)
+                case .decrement: rating = max(rating - 1, 0)
+                @unknown default: break
                 }
             }
             .padding(.bottom, 8)
@@ -111,6 +122,7 @@ struct TrackerBookReviewView: View {
                         .foregroundColor(Color("grey500"))
                         .padding(.top, 8)
                         .padding(.leading, 4)
+                        .a11yDecorative()
                 }
                 TextEditor(text: $commentInput)
                     .pretendardText(size: 16, weight: .medium)
@@ -119,6 +131,7 @@ struct TrackerBookReviewView: View {
                     .background(Color.clear)
                     .tint(Color("main200"))
                     .focused($isCommentFocused)
+                    .accessibilityLabel(A11yLabel.reviewInput)
                     .onChange(of: commentInput) { value in
                         if value.count > 500 { commentInput = String(value.prefix(500)) }
                     }

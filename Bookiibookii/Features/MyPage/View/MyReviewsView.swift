@@ -27,7 +27,7 @@ struct MyReviewsView: View {
 
                 if viewModel.isLoading && currentReviewsEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -41,7 +41,7 @@ struct MyReviewsView: View {
                             }
 
                             if viewModel.isLoadingMore {
-                                ProgressView()
+                                ProgressView().accessibilityLabel(A11yLabel.loading)
                                     .padding(.vertical, 16)
                             }
                         }
@@ -76,26 +76,20 @@ struct MyReviewsView: View {
 
     private var header: some View {
         HStack {
-            Button {
+            BookiiBackButton {
                 if let onClose {
                     onClose()
                 } else {
                     container.navigationRouter.pop()
                 }
-            } label: {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
             }
-            .buttonStyle(.plain)
 
             Spacer()
 
             Text("후기")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
@@ -142,6 +136,7 @@ struct MyReviewsView: View {
                 )
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     // MARK: - Summary
@@ -162,6 +157,7 @@ struct MyReviewsView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 24, height: 24)
+                .a11yDecorative()
 
             HStack(spacing: 0) {
                 Text("\(viewModel.writtenTotalCount)")
@@ -171,6 +167,7 @@ struct MyReviewsView: View {
                     .pretendardText(size: 16, weight: .regular)
                     .foregroundColor(Color("grey700"))
             }
+            .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -184,6 +181,7 @@ struct MyReviewsView: View {
                 .resizable()
                 .scaledToFit()
                 .frame(width: 24, height: 24)
+                .a11yDecorative()
 
             HStack(spacing: 0) {
                 Text("\(viewModel.receivedPositiveCount)")
@@ -201,6 +199,7 @@ struct MyReviewsView: View {
             }
             .lineLimit(1)
             .minimumScaleFactor(0.8)
+            .accessibilityElement(children: .combine)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
@@ -309,6 +308,7 @@ private struct MyReviewsWrittenCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -352,6 +352,7 @@ private struct MyReviewsReceivedCard: View {
         .padding(16)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .contain)
     }
 }
 
@@ -374,6 +375,7 @@ private struct MyReviewsReactionChip: View {
                 .scaledToFit()
                 .frame(width: 20, height: 20)
                 .foregroundColor(isBoomUp ? Color("main200") : Color("grey500"))
+                .a11yDecorative()
 
             Text(displayLabel)
                 .pretendardText(size: 14, weight: .medium)
@@ -404,6 +406,8 @@ private struct MyReviewsStarRating: View {
                     .foregroundColor(Color("sub200"))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

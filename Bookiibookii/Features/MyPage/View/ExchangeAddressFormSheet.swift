@@ -40,6 +40,7 @@ struct ExchangeAddressFormSheet: View {
             Text(mode.title)
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 20)
@@ -49,6 +50,7 @@ struct ExchangeAddressFormSheet: View {
                 VStack(spacing: 16) {
                     optionalField(
                         title: "별명",
+                        a11yLabel: A11yLabel.placeNameInput,
                         placeholder: "예) 학교 앞 카페, 집 근처 역",
                         text: $formState.placeName
                     )
@@ -57,6 +59,7 @@ struct ExchangeAddressFormSheet: View {
 
                     optionalField(
                         title: "상세 안내",
+                        a11yLabel: A11yLabel.placeDetailInput,
                         placeholder: "예) 정문 앞, 주차장 입구",
                         text: $formState.addressDetail
                     )
@@ -65,8 +68,12 @@ struct ExchangeAddressFormSheet: View {
                         Text("대표 희망 교환 장소로 설정")
                             .pretendardText(size: 16, weight: .medium)
                             .foregroundColor(Color("grey900"))
+                            .a11yDecorative()
                         Spacer()
                         ExchangeMainToggle(isOn: $formState.isDefault)
+                            .accessibilityRepresentation {
+                                Toggle(A11yLabel.setDefaultExchangePlace, isOn: $formState.isDefault)
+                            }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -127,7 +134,10 @@ struct ExchangeAddressFormSheet: View {
                 Text("*")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityValue(A11yLabel.required)
 
             Button { isSearchPresented = true } label: {
                 HStack(spacing: 8) {
@@ -137,6 +147,7 @@ struct ExchangeAddressFormSheet: View {
                         .scaledToFit()
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
 
                     Text(
                         formState.searchDisplayText.isEmpty
@@ -161,7 +172,7 @@ struct ExchangeAddressFormSheet: View {
         }
     }
 
-    private func optionalField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func optionalField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 4) {
                 Text(title)
@@ -177,6 +188,7 @@ struct ExchangeAddressFormSheet: View {
                 .foregroundColor(Color("grey500")))
             .font(.pretendard(size: 15))
             .foregroundColor(Color("grey900"))
+            .accessibilityLabel(a11yLabel)
             .padding(16)
             .background(Color("white"))
             .overlay(

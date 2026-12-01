@@ -48,6 +48,7 @@ struct LibraryCardSharePreview: View {
                         .foregroundColor(isLightTextTheme ? Color("main100") : Color.white.opacity(0.85))
                         .frame(width: 28, height: 28)
                         .padding(.top, 12)
+                        .a11yDecorative()
 
                     Text(displayQuotation)
                         .font(.custom("MaruBuri-Bold", size: 20))
@@ -104,6 +105,7 @@ struct LibraryCardSharePreview: View {
                 .scaledToFit()
                 .foregroundColor(.white)
                 .frame(width: 16, height: 16)
+                .a11yDecorative()
 
             Text(detail.bookTitle ?? "")
                 .pretendardText(size: 16, weight: .medium)
@@ -157,6 +159,7 @@ struct LibraryCardSharePreview: View {
                             .scaledToFit()
                             .foregroundColor(Color("main200"))
                             .frame(width: 18, height: 16)
+                            .a11yDecorative()
                         Text(detail.bookTitle ?? "")
                             .pretendardText(size: 13, weight: .medium)
                             .foregroundColor(Color("main200"))
@@ -223,6 +226,7 @@ struct LibraryCardSharePreview: View {
                         .scaledToFit()
                         .foregroundColor(.white.opacity(0.85))
                         .frame(width: 22, height: 22)
+                        .a11yDecorative()
                 }
             }
             .padding(20)

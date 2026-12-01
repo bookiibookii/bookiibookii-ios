@@ -44,12 +44,17 @@ struct FooterButton: View {
             .background(containerColor)
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
         }
+        .accessibilityLabel(text)
         .disabled(!enabled || isLoading)
+        // 비활성 탭 안내가 있으면 VoiceOver 도 아래 overlay 를 눌러 같은 안내를 듣는다
+        .accessibilityHidden(!enabled && !isLoading && onDisabledTap != nil)
         .overlay {
             if !enabled, !isLoading, let onDisabledTap {
                 Color.clear
                     .contentShape(Rectangle())
                     .onTapGesture(perform: onDisabledTap)
+                    .a11yButton(text, action: onDisabledTap)
+                    .accessibilityValue(A11yLabel.disabled)
             }
         }
     }

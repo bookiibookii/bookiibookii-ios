@@ -378,6 +378,7 @@ private struct LibraryCoachReactionStep<Message: View>: View {
                             .scaleEffect(iconScales[index])
                     }
                 }
+                .a11yDecorative()
             }
         }
         .task {
@@ -418,6 +419,7 @@ private struct LibraryCoachHighlightStep<Highlight: View, Message: View>: View {
                     highlight
                 }
                 .frame(width: size, height: size)
+                .a11yDecorative()
                 .offset(x: targetFrame.minX - origin.x, y: targetFrame.minY - origin.y)
 
                 message
@@ -450,6 +452,7 @@ private struct LibraryCoachSwipeStep<Message: View>: View {
                         .offset(x: handOffsetX)
                 }
                 .frame(width: 72, height: 72)
+                .a11yDecorative()
                 message
             }
         }
@@ -527,6 +530,7 @@ private struct TrackerCoachTapLongPressStep<TapMessage: View, LongPressMessage: 
                 .offset(y: handOffsetY)
         }
         .frame(width: 72, height: 72)
+        .a11yDecorative()
     }
 
     private func animate() async throws {
@@ -607,6 +611,7 @@ private struct TrackerCoachScrollButtonStep<UpMessage: View, DownMessage: View>:
             .frame(width: 44, height: 44)
             .background(Circle().fill(Color.white))
             .overlay(Circle().stroke(Color("grey200"), lineWidth: 1))
+            .a11yDecorative()
     }
 }
 
@@ -626,6 +631,7 @@ private struct TrackerCoachPullUpStep<Message: View>: View {
                     .padding(.horizontal, 16)
                     .frame(width: screen.width)
                     .offset(x: -origin.x, y: safeTop + 68 - origin.y + cardOffsetY)
+                    .a11yDecorative()
             }
 
             CoachScreenAligned(bottomPadding: 140) {
@@ -638,6 +644,7 @@ private struct TrackerCoachPullUpStep<Message: View>: View {
                             .offset(y: handOffsetY)
                     }
                     .frame(width: 72, height: 72)
+                    .a11yDecorative()
                     message
                 }
             }

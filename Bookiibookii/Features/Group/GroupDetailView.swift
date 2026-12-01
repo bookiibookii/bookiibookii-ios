@@ -55,7 +55,7 @@ struct GroupDetailView: View {
             ZStack {
                 switch viewModel.phase {
                 case .idle, .loading:
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .tint(Color("main200"))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .failed:
@@ -321,7 +321,7 @@ struct GroupDetailView: View {
     @ViewBuilder
     private func dialogBackdrop<Content: View>(@ViewBuilder content: () -> Content) -> some View {
         ZStack {
-            Color.black.opacity(0.45).ignoresSafeArea()
+            Color.black.opacity(0.45).ignoresSafeArea().a11yDecorative()
             content()
         }
     }

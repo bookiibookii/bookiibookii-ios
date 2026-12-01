@@ -70,17 +70,9 @@ struct TrackerDeliveryAddressEditDialog: View {
             Text("배송 정보 수정")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -175,6 +167,7 @@ private struct AddressButton: View {
                     .resizable()
                     .frame(width: 24, height: 24)
                     .foregroundColor(selected ? Color("main200") : Color("grey500"))
+                    .a11yDecorative()
                 VStack(alignment: .leading, spacing: 0) {
                     Text(title)
                         .pretendardText(size: 16, weight: .medium)
@@ -192,6 +185,7 @@ private struct AddressButton: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(selected ? Color("main105") : Color("grey200"), lineWidth: 1))
         }
         .buttonStyle(.plain)
+        .a11ySelected(selected)
     }
 }
 
@@ -227,11 +221,13 @@ private struct AddressDetailInputBox: View {
                 Text(placeholder)
                     .pretendardText(size: 16)
                     .foregroundColor(Color("grey500"))
+                    .a11yDecorative()
             }
             TextField("", text: $value)
                 .font(.pretendard(size: 16))
                 .foregroundColor(Color("grey900"))
                 .tint(Color("main200"))
+                .accessibilityLabel(A11yLabel.addressDetailInput)
                 .onChange(of: value) { _, _ in onChange() }
         }
         .padding(16)

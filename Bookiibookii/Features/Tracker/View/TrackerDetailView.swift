@@ -51,6 +51,8 @@ struct TrackerDetailScreen: View {
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .contentShape(Rectangle())
                     .onTapGesture { showMenu = false }
+                    // 드롭다운 안에 닫기 수단이 없어 스크림을 닫기 버튼으로 남긴다
+                    .a11yButton(A11yLabel.close, action: { showMenu = false })
                     .ignoresSafeArea()
                 TrackerMoreMenuDropdown(
                     isHost: state.isHost,
@@ -60,6 +62,7 @@ struct TrackerDetailScreen: View {
                 )
                 .padding(.trailing, 16).padding(.top, 56)
             }
+            .a11yModal(onDismiss: { showMenu = false })
         }
     }
 
@@ -77,6 +80,7 @@ struct TrackerDetailScreen: View {
                             .foregroundColor(Color("grey700"))
                             .padding(.horizontal, 8).padding(.vertical, 4)
                             .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(Color("grey100")))
+                            .accessibilityLabel(trackerDDayA11yLabel(state.dDay))
                         Text(state.statusLabel)
                             .pretendardText(size: 16)
                             .foregroundColor(Color("grey800"))
@@ -88,6 +92,7 @@ struct TrackerDetailScreen: View {
                         position: state.currentStepPosition
                     )
                 }
+                .accessibilityElement(children: .combine)
                 .padding(.bottom, 16)
                 Rectangle().fill(Color("grey100")).frame(height: 0.8)
             }
@@ -136,22 +141,21 @@ private struct TrackerDetailHeader: View {
                 Text("교환 현황")
                     .pretendardText(size: 20, weight: .medium)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 HStack(spacing: 0) {
-                    Button(action: onBack) {
-                        Image("ic_chevron").renderingMode(.template).resizable().scaledToFit()
-                            .frame(width: 28, height: 28).foregroundColor(Color("grey900"))
-                            .frame(width: 40, height: 40).contentShape(Rectangle())
-                    }.buttonStyle(.plain)
+                    BookiiBackButton(icon: .chevron, iconSize: 28, tint: Color("grey900"), action: onBack)
                     Spacer()
                     HStack(spacing: 8) {
                         Button(action: onMessage) {
                             Image("ic_message").resizable().scaledToFit()
                                 .frame(width: 32, height: 32).frame(width: 40, height: 40).contentShape(Rectangle())
                         }.buttonStyle(.plain)
+                        .accessibilityLabel(A11yLabel.message)
                         Button { showMenu = true } label: {
                             Image("ic_meetball").resizable().scaledToFit()
                                 .frame(width: 32, height: 32).frame(width: 40, height: 40).contentShape(Rectangle())
                         }.buttonStyle(.plain)
+                        .accessibilityLabel(A11yLabel.moreMenu)
                     }
                 }
             }
@@ -182,6 +186,8 @@ private struct StatusProgressBar: View {
                 .background(RoundedRectangle(cornerRadius: 8, style: .continuous).fill(bg))
             ForEach(0..<(4 - safePos), id: \.self) { _ in dot }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.stepPositionOf(safePos, 4, label))
     }
 
     private var dot: some View {
@@ -223,6 +229,15 @@ private struct DetailProfileColumn: View {
             ProfilePlaceholder(imageUrl: profile.profileImageUrl, size: 44, innerStroke: true)
                 .offset(x: 27, y: 0)
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(
+            showProgress
+                ? A11yLabel.readingProgressOf(
+                    profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle(),
+                    profile.progressLabelOverride ?? "\(profile.progressPercent)%"
+                )
+                : A11yLabel.readingBookOf(profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle())
+        )
     }
 }
 

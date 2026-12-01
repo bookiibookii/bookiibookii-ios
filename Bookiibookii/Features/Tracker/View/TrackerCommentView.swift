@@ -42,7 +42,7 @@ struct TrackerCommentView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                CustomNavigationBar(title: title, onBack: { container.navigationRouter.pop() })
+                CustomNavigationBar(title: title, onBack: { container.navigationRouter.pop() }, onRefresh: { viewModel.refresh() })
                 Rectangle().fill(Color("grey200")).frame(height: 1)
 
                 if viewModel.state.comments.isEmpty {
@@ -101,7 +101,7 @@ struct TrackerCommentView: View {
                             currentUserId: viewModel.currentUserId,
                             onStartReply: viewModel.startReply,
                             onDelete: { viewModel.delete(commentId: $0) },
-                            onProfileTap: { _ in },             // 프로필 이동 없음
+                            onProfileTap: nil,                  // 프로필 이동 없음
                             openDeleteId: openDeleteId,
                             onLongPress: { openDeleteId = $0 },
                             onDismissDelete: { openDeleteId = nil }
@@ -193,6 +193,7 @@ struct TrackerCommentView: View {
                 .foregroundColor(Color("grey400"))
                 .rotationEffect(.degrees(rotation))
                 .frame(height: gap)
+                .a11yDecorative()
         }
     }
 
@@ -210,7 +211,9 @@ struct TrackerCommentView: View {
     private var scrollChips: some View {
         VStack(spacing: 8) {
             ScrollChip(rotation: 90) { scrollCommand = .top }
+                .accessibilityLabel(A11yLabel.scrollToTop)
             ScrollChip(rotation: -90) { scrollCommand = .bottom }
+                .accessibilityLabel(A11yLabel.scrollToBottom)
         }
         .padding(.trailing, 16)
         .padding(.bottom, 16)
@@ -227,12 +230,14 @@ struct TrackerCommentView: View {
                     Text("메시지를 남겨주세요")
                         .pretendardText(size: 15)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
                 TextField("", text: draftBinding, axis: .vertical)
                     .lineLimit(1...4)
                     .pretendardText(size: 15)
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.messageInput)
             }
             .padding(.leading, 12)
 

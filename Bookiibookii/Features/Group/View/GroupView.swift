@@ -46,15 +46,9 @@ struct GroupView: View {
     private var topBar: some View {
         VStack(spacing: 12) {
             HStack(spacing: 8) {
-                Button {
+                BookiiBackButton(icon: .sfChevronLeft, iconSize: 18, tint: Color("grey900")) {
                     container.navigationRouter.pop()
-                } label: {
-                    Image(systemName: "chevron.left")
-                        .font(.system(size: 18, weight: .medium))
-                        .foregroundColor(Color("grey900"))
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.plain)
 
                 SearchInputField(
                     text: Binding(get: { viewModel.searchText }, set: { viewModel.onQueryChange($0) }),
@@ -110,7 +104,7 @@ struct GroupView: View {
     @ViewBuilder private var listSection: some View {
         switch viewModel.loadPhase {
         case .loading where viewModel.items.isEmpty:
-            centered { ProgressView().tint(Color("main200")) }
+            centered { ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200")) }
         case .failed where viewModel.items.isEmpty:
             centered {
                 VStack(spacing: 8) {
@@ -139,7 +133,7 @@ struct GroupView: View {
                                 }
                         }
                         if viewModel.loadingMore {
-                            ProgressView().tint(Color("main200")).padding(.vertical, 8)
+                            ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200")).padding(.vertical, 8)
                         }
                     }
                     .padding(.horizontal, 16)

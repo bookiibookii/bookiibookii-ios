@@ -33,6 +33,7 @@ struct GroupApplyDialog: View {
         .padding(20)
         .background(Color("white"))
         .clipShape(RoundedRectangle(cornerRadius: 24))
+        .a11yModal { if !submitting { onDismiss() } }
     }
 
     // MARK: - 헤더
@@ -42,17 +43,9 @@ struct GroupApplyDialog: View {
             Text("그룹 참여 신청")
                 .pretendardText(size: 24, weight: .bold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
             Spacer()
-            Button(action: onDismiss) {
-                Image("ic_x")
-                    .renderingMode(.template)
-                    .resizable()
-                    .frame(width: 20, height: 20)
-                    .foregroundColor(Color("grey900"))
-                    .frame(width: 32, height: 32)
-                    .background(Circle().fill(Color("grey100")))
-            }
-            .buttonStyle(.plain)
+            BookiiCloseButton(action: onDismiss)
         }
     }
 
@@ -69,6 +62,7 @@ struct GroupApplyDialog: View {
                         .foregroundColor(Color("grey500"))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.search)
 
                 TextField("", text: $query, prompt: Text("어떤 책을 읽어볼까요?").foregroundColor(Color("grey500")))
                     .pretendardText(size: 16)
@@ -79,6 +73,7 @@ struct GroupApplyDialog: View {
                     .allowsHitTesting(!bookSelected)
                     .submitLabel(.search)
                     .onSubmit(onSearch)
+                    .accessibilityLabel(A11yLabel.bookSearchInput)
 
                 Button(action: onClear) {
                     Image("ic_x")
@@ -88,6 +83,7 @@ struct GroupApplyDialog: View {
                         .foregroundColor(Color("black"))
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.clearSearch)
             }
             .padding(.horizontal, 12)
             .frame(height: 48)
@@ -95,7 +91,7 @@ struct GroupApplyDialog: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color("grey200"), lineWidth: 1))
 
             if loading {
-                ProgressView().padding(.top, 8)
+                ProgressView().accessibilityLabel(A11yLabel.loading).padding(.top, 8)
             } else if let searchError {
                 Text(searchError)
                     .pretendardText(size: 14)
@@ -131,11 +127,13 @@ struct GroupApplyDialog: View {
                             .foregroundColor(Color("grey300"))
                             .padding(.top, 8)
                             .allowsHitTesting(false)
+                            .a11yDecorative()
                     }
                     TextEditor(text: $applyMsg)
                         .pretendardText(size: 16, weight: .medium)
                         .foregroundColor(Color("grey900"))
                         .scrollContentBackground(.hidden)
+                        .accessibilityLabel(A11yLabel.applyMessageInput)
                         .onChange(of: applyMsg) { value in
                             if value.count > applyMsgMax {
                                 applyMsg = String(value.prefix(applyMsgMax))
@@ -147,6 +145,7 @@ struct GroupApplyDialog: View {
                 Text("\(applyMsg.count)/\(applyMsgMax)")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("grey300"))
+                    .accessibilityLabel(A11yLabel.characterCountOf(applyMsg.count, applyMsgMax))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(.leading, 16)
@@ -231,5 +230,6 @@ private struct BookSearchResultRow: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .a11yButton(action: onTap)
     }
 }

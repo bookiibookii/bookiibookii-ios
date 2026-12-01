@@ -21,7 +21,9 @@ struct TrackerDialogHost: ViewModifier {
             ZStack {
                 Color.black.opacity(0.45).ignoresSafeArea()
                     .onTapGesture { coordinator.dismiss() }
+                    .a11yDecorative()
                 dialogCard(route)
+                    .a11yModal(onDismiss: { coordinator.dismiss() })
                     .padding(.horizontal, 24)
             }
         }

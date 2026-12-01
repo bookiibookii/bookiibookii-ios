@@ -22,7 +22,7 @@ struct OtherUserBookShelfView: View {
 
                 if viewModel.isLoading && viewModel.representativeBooks.isEmpty && viewModel.favoriteBooks.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -68,14 +68,7 @@ struct OtherUserBookShelfView: View {
 
     private var header: some View {
         HStack {
-            Button(action: close) {
-                Image("ic_back")
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 32, height: 32)
-                    .frame(width: 40, height: 40)
-            }
-            .buttonStyle(.plain)
+            BookiiBackButton(action: close)
 
             Spacer()
 
@@ -83,6 +76,7 @@ struct OtherUserBookShelfView: View {
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
                 .lineLimit(1)
+                .a11yHeader()
 
             Spacer()
 
@@ -106,6 +100,7 @@ struct OtherUserBookShelfView: View {
                     .foregroundColor(Color("grey900"))
 
                 countBadge(viewModel.representativeCountText)
+                    .accessibilityLabel(A11yLabel.bookCountOf(viewModel.representativeBooks.count, OtherUserBookShelfViewModel.maxRepresentativeCount))
             }
 
             if viewModel.representativeBooks.isEmpty {
@@ -141,6 +136,7 @@ struct OtherUserBookShelfView: View {
                     .foregroundColor(Color("grey900"))
 
                 countBadge(viewModel.favoriteCountText)
+                    .accessibilityLabel(A11yLabel.bookCountOf(viewModel.favoriteBooks.count, OtherUserBookShelfViewModel.maxFavoriteCount))
             }
 
             HStack(alignment: .top, spacing: 12) {
@@ -175,6 +171,7 @@ struct OtherUserBookShelfView: View {
             }
         }
         .frame(width: 119, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 
     private var favoriteEmptySlot: some View {
@@ -225,6 +222,8 @@ struct OtherUserBookShelfView: View {
                 }
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(viewModel.isGridView ? A11yLabel.viewAsList : A11yLabel.viewAsAlbum)
+            .accessibilityValue(A11yLabel.bookTotalOf(viewModel.completedBooks.count))
 
             Spacer(minLength: 8)
 
@@ -242,6 +241,7 @@ struct OtherUserBookShelfView: View {
                     Text("|")
                         .pretendardText(size: 14, weight: .regular)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
 
                 Button {
@@ -252,6 +252,7 @@ struct OtherUserBookShelfView: View {
                         .foregroundColor(viewModel.sort == option ? Color("main200") : Color("grey500"))
                 }
                 .buttonStyle(.plain)
+                .a11ySelected(viewModel.sort == option)
             }
         }
     }
@@ -316,6 +317,7 @@ struct OtherUserBookShelfView: View {
                 }
             }
         }
+        .accessibilityElement(children: .combine)
     }
 
     private var completedListView: some View {
@@ -381,6 +383,7 @@ struct OtherUserBookShelfView: View {
                 .stroke(Color("grey100"), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 20))
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: - Shared
@@ -417,6 +420,7 @@ struct OtherUserBookShelfView: View {
             .frame(maxWidth: .infinity)
             .frame(height: height)
             .clipShape(RoundedRectangle(cornerRadius: 10))
+            .a11yDecorative()
     }
 }
 
@@ -508,6 +512,8 @@ private struct OtherUserBookshelfStarRating: View {
                     .foregroundColor(starColor(for: index))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

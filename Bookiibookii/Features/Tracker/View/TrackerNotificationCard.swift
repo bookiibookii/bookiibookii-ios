@@ -30,6 +30,8 @@ struct TrackerNotificationCard: View {
 
                 if notifications.count > 1 {
                     TrackerCarouselIndicator(total: notifications.count, current: currentIndex ?? 0)
+                        .accessibilityElement(children: .ignore)
+                        .accessibilityLabel(A11yLabel.pagePositionOf((currentIndex ?? 0) + 1, notifications.count))
                         .padding(.top, 24)
                         .padding(.trailing, 24)
                 }
@@ -54,6 +56,15 @@ private struct TrackerNotificationPage: View {
 
     private var hasTimer: Bool { item.template.contains("{remainingTime}") }
 
+    private var a11yLabel: String {
+        let body = trackerBannerA11yText(
+            template: item.template, nickname: item.nickname, bookTitle: item.bookTitle, seconds: seconds
+        )
+        return [trackerDDayA11yLabel(item.dDay), body, item.subText]
+            .filter { !$0.isEmpty }
+            .joined(separator: ", ")
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(item.dDay)
@@ -75,6 +86,7 @@ private struct TrackerNotificationPage: View {
         .padding(.vertical, 16)
         .contentShape(Rectangle())
         .onTapGesture(perform: onTap)
+        .a11yButton(a11yLabel, action: onTap)
         .task(id: item.groupId) {
             guard hasTimer else { return }
             while seconds > 0 {
@@ -116,6 +128,16 @@ func formatRemainingTime(_ totalSeconds: Int) -> String {
         return "\(days)일"
     }
     return String(format: "%02d:%02d:%02d", s / 3600, (s % 3600) / 60, s % 60)
+}
+
+// 읽기용 남은 시간: 24시간 미만이면 초를 빼고 분 단위(올림)로 읽는다
+private func remainingTimeA11yText(_ totalSeconds: Int) -> String {
+    let s = max(totalSeconds, 0)
+    if s >= secondsPerDay { return formatRemainingTime(s) }
+    let minutes = (s + 59) / 60
+    return minutes >= 60
+        ? A11yLabel.remainingTimeOf(hours: minutes / 60, minutes: minutes % 60)
+        : A11yLabel.remainingMinutesOf(minutes)
 }
 
 // 조사 첫 글자 → (받침 있을 때 form, 받침 없을 때 form)
@@ -169,6 +191,33 @@ func trackerBannerBody(template: String, nickname: String, bookTitle: String, se
     if lastIndex < template.endIndex {
         let literal = correctJosa(String(template[lastIndex...]), prevValue: prevValue)
         result = result + Text(literal).foregroundColor(normal)
+    }
+    return result
+}
+
+// trackerBannerBody 와 같은 치환을 VoiceOver 라벨용 문자열로 만든다(카운트다운은 초 없이).
+func trackerBannerA11yText(template: String, nickname: String, bookTitle: String, seconds: Int) -> String {
+    var result = ""
+    var lastIndex = template.startIndex
+    var prevValue: String?
+
+    for match in template.matches(of: bannerTokenRegex) {
+        if match.range.lowerBound > lastIndex {
+            result += correctJosa(String(template[lastIndex..<match.range.lowerBound]), prevValue: prevValue)
+            prevValue = nil
+        }
+        let value: String
+        switch String(match.output.1) {
+        case "nickname":  value = nickname
+        case "bookTitle": value = bookTitle
+        default:          value = remainingTimeA11yText(seconds)
+        }
+        result += value
+        prevValue = value
+        lastIndex = match.range.upperBound
+    }
+    if lastIndex < template.endIndex {
+        result += correctJosa(String(template[lastIndex...]), prevValue: prevValue)
     }
     return result
 }

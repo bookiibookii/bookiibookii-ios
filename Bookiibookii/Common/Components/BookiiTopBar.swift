@@ -14,6 +14,7 @@ struct BookiiTopBar<Trailing: View>: View {
             Text(title)
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             HStack(spacing: 0) {
                 Button(action: onProfileTap) {
@@ -27,6 +28,7 @@ struct BookiiTopBar<Trailing: View>: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
+                .accessibilityLabel(A11yLabel.profile)
 
                 Spacer()
 
@@ -70,6 +72,8 @@ struct NotificationBellButton: View {
                 .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(A11yLabel.notification)
+        .accessibilityValue(hasBadge ? A11yLabel.hasNewNotification : "")
     }
 }
 

@@ -39,11 +39,9 @@ struct TrackerReadingPeriodEditDialog: View {
                 Text("예상 독서 기간 수정")
                     .pretendardText(size: 24, weight: .bold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Spacer()
-                Button(action: onDismiss) {
-                    Image("ic_x").resizable().scaledToFit().frame(width: 24, height: 24)
-                }
-                .buttonStyle(.plain)
+                BookiiCloseButton(style: .plain(iconSize: 24, tapSize: 24, tint: nil), action: onDismiss)
             }
 
             Text("파트너와 협의 후 예상 독서 기간을 수정해주세요.")
@@ -76,6 +74,7 @@ struct TrackerReadingPeriodEditDialog: View {
                 Image("ic_chevron").renderingMode(.template).resizable().scaledToFit()
                     .frame(width: 28, height: 28).foregroundColor(Color("black"))
             }.buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.previousMonth)
             let comps = calendar.dateComponents([.year, .month], from: displayMonth)
             Text("\(String(comps.year ?? 0))년 \(comps.month ?? 0)월")
                 .pretendardText(size: 20, weight: .medium)
@@ -85,6 +84,7 @@ struct TrackerReadingPeriodEditDialog: View {
                     .frame(width: 28, height: 28).foregroundColor(Color("black"))
                     .rotationEffect(.degrees(180))
             }.buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.nextMonth)
         }
     }
 
@@ -143,6 +143,17 @@ struct TrackerReadingPeriodEditDialog: View {
             guard isSelectable else { return }
             selectedDate = (selectedDate == date) ? nil : date
         }
+        .a11yButton(
+            A11yLabel.dateOf(month: calendar.component(.month, from: date), day: calendar.component(.day, from: date)),
+            action: { selectedDate = (selectedDate == date) ? nil : date }
+        )
+        .accessibilityValue(
+            [isToday ? A11yLabel.today : nil, isOriginal ? A11yLabel.originalEndDate : nil]
+                .compactMap { $0 }
+                .joined(separator: ", ")
+        )
+        .a11ySelected(isSelected)
+        .disabled(!isSelectable)
     }
 
     private var infoBox: some View {
@@ -150,12 +161,15 @@ struct TrackerReadingPeriodEditDialog: View {
             HStack(spacing: 4) {
                 Text("기존 예정 독서 종료일").pretendardText(size: 14).foregroundColor(Color("grey700"))
                 Text("|").pretendardText(size: 14).foregroundColor(Color("grey700"))
+                    .a11yDecorative()
                 Text(originalDay.map { "\(displayFormatter.string(from: $0))." } ?? "-")
                     .pretendardText(size: 14).foregroundColor(Color("grey700"))
             }
+            .accessibilityElement(children: .combine)
             HStack(spacing: 4) {
                 Text("수정 예정 독서 종료일").pretendardText(size: 14).foregroundColor(Color("grey700"))
                 Text("|").pretendardText(size: 14).foregroundColor(Color("grey700"))
+                    .a11yDecorative()
                 if let sel = selectedDate {
                     Text("\(displayFormatter.string(from: sel)).")
                         .pretendardText(size: 14, weight: .medium).foregroundColor(Color("main200"))
@@ -163,6 +177,7 @@ struct TrackerReadingPeriodEditDialog: View {
                     Text("-").pretendardText(size: 14).foregroundColor(Color("grey700"))
                 }
             }
+            .accessibilityElement(children: .combine)
         }
         .padding(12)
         .frame(maxWidth: .infinity, alignment: .leading)

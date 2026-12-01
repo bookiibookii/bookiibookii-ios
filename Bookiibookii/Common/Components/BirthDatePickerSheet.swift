@@ -66,6 +66,7 @@ struct BirthDatePickerSheet: View {
                 Text("생년월일")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Spacer()
                 Button(action: { if !isTodayOrFuture { onConfirm(composedDate) } }) {
                     Text("완료")
@@ -84,9 +85,9 @@ struct BirthDatePickerSheet: View {
                     .frame(height: 41)
 
                 HStack(spacing: 8) {
-                    WheelPickerColumn(items: years.map { "\($0)년" }, index: $yearIdx)
-                    WheelPickerColumn(items: months.map { "\($0)월" }, index: $monthIdx)
-                    WheelPickerColumn(items: days.map { "\($0)일" }, index: $dayIdx)
+                    WheelPickerColumn(items: years.map { "\($0)년" }, index: $yearIdx, label: A11yLabel.pickerYear)
+                    WheelPickerColumn(items: months.map { "\($0)월" }, index: $monthIdx, label: A11yLabel.pickerMonth)
+                    WheelPickerColumn(items: days.map { "\($0)일" }, index: $dayIdx, label: A11yLabel.pickerDay)
                 }
             }
             .padding(.horizontal, 16)
@@ -101,6 +102,7 @@ struct BirthDatePickerSheet: View {
 private struct WheelPickerColumn: View {
     let items: [String]
     @Binding var index: Int
+    let label: String
 
     private let itemHeight: CGFloat = 41
     private let spacing: CGFloat = 10
@@ -135,6 +137,20 @@ private struct WheelPickerColumn: View {
                 if i != index { index = i }
             }
             .frame(height: viewport)
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(label)
+            .accessibilityValue(items[index])
+            .accessibilityAdjustableAction { direction in
+                let next: Int
+                switch direction {
+                case .increment: next = min(index + 1, items.count - 1)
+                case .decrement: next = max(index - 1, 0)
+                @unknown default: return
+                }
+                guard next != index else { return }
+                index = next
+                proxy.scrollTo(next, anchor: .center)
+            }
             .onAppear {
                 guard !didInit else { return }
                 proxy.scrollTo(index, anchor: .center)

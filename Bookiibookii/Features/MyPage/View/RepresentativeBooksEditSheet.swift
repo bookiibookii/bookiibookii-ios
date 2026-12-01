@@ -13,6 +13,7 @@ struct RepresentativeBooksEditSheet: View {
                 Text("순서 변경")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
 
                 VStack(alignment: .leading, spacing: 0) {
                     Text("나를 잘 보여주는 책을 최대 7권까지 고를 수 있어요.")
@@ -65,6 +66,8 @@ struct RepresentativeBooksEditSheet: View {
 
     private func representativeRow(_ book: BookshelfRepresentativeBook) -> some View {
         let metadata = viewModel.metadata(for: book)
+        let books = viewModel.editingRepresentativeBooks
+        let index = books.firstIndex(where: { $0.userBookId == book.userBookId })
 
         return HStack(spacing: 12) {
             Image("ic_hamburger")
@@ -76,6 +79,7 @@ struct RepresentativeBooksEditSheet: View {
                     draggedBookId = book.userBookId
                     return NSItemProvider(object: String(book.userBookId) as NSString)
                 }
+                .a11yDecorative()
 
             HStack(alignment: .center, spacing: 8) {
                 VStack(alignment: .leading, spacing: 4) {
@@ -109,6 +113,15 @@ struct RepresentativeBooksEditSheet: View {
                     RepresentativeSheetStarRating(rating: rating)
                 }
             }
+            .accessibilityElement(children: .combine)
+            .accessibilityActions {
+                if let index, index > 0 {
+                    Button(A11yLabel.moveUp) { moveRepresentativeBook(book, over: books[index - 1]) }
+                }
+                if let index, index < books.count - 1 {
+                    Button(A11yLabel.moveDown) { moveRepresentativeBook(book, over: books[index + 1]) }
+                }
+            }
 
             Button {
                 Task { await viewModel.deleteEditingRepresentativeBook(userBookId: book.userBookId) }
@@ -126,6 +139,7 @@ struct RepresentativeBooksEditSheet: View {
             }
             .buttonStyle(.plain)
             .disabled(viewModel.isRepresentativeMutating)
+            .accessibilityLabel(A11yLabel.removeFromListOf(book.title.stripBookSubtitle()))
         }
         .padding(16)
         .background(Color("white"))
@@ -135,6 +149,13 @@ struct RepresentativeBooksEditSheet: View {
         )
         .clipShape(RoundedRectangle(cornerRadius: 20))
         .opacity(draggedBookId == book.userBookId ? 0.45 : 1)
+    }
+
+    /// VoiceOver 동작으로 한 칸 옮긴다. 드래그와 같은 순서 변경 로직을 쓴다.
+    private func moveRepresentativeBook(_ book: BookshelfRepresentativeBook, over target: BookshelfRepresentativeBook) {
+        guard !viewModel.isRepresentativeMutating else { return }
+        viewModel.applyLocalRepresentativeReorder(draggedBookId: book.userBookId, overBookId: target.userBookId)
+        Task { await viewModel.commitRepresentativeReorder(userBookId: book.userBookId) }
     }
 }
 
@@ -176,6 +197,8 @@ private struct RepresentativeSheetStarRating: View {
                     .foregroundColor(starColor(for: index))
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.ratingOf(rating))
     }
 
     private func starImage(for index: Int) -> Image {

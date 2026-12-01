@@ -18,6 +18,7 @@ struct CardImagePickerBottomSheet: View {
             Text("독서 카드 이미지 추가")
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer().frame(height: 16)
 
@@ -29,6 +30,7 @@ struct CardImagePickerBottomSheet: View {
                         .scaledToFit()
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("white"))
+                        .a11yDecorative()
                     Text("카메라로 촬영하기")
                         .pretendardText(size: 16, weight: .medium)
                         .foregroundColor(Color("white"))
@@ -50,6 +52,7 @@ struct CardImagePickerBottomSheet: View {
                         .scaledToFit()
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("grey900"))
+                        .a11yDecorative()
                     Text("앨범에서 선택하기")
                         .pretendardText(size: 16, weight: .medium)
                         .foregroundColor(Color("grey900"))

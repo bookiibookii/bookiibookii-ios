@@ -9,6 +9,7 @@ extension TrackerDetailResDTO {
 
         var myProfile = myBook.toProfile()
         myProfile.progressLabelOverride = progressTextOverride(displayStatus, isMine: true)
+        myProfile.isMe = true
         var partnerProfile = partnerBook.toProfile()
         partnerProfile.progressLabelOverride = progressTextOverride(displayStatus, isMine: false)
 

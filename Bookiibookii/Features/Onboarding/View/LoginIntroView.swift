@@ -50,6 +50,7 @@ struct LoginIntroView: View {
                         .frame(width: 204, height: 22)
                         .foregroundColor(Color("main200"))
                         .position(x: W / 2, y: logoY)
+                        .a11yDecorative()
 
                     // 2. 소개 문구 (중앙 → 위로 이동)
                     Text(descText)
@@ -133,6 +134,7 @@ struct LoginIntroView: View {
                     .opacity(0.4 + (1.0 - absPos) * 0.6)
                     .offset(x: dist * slotWidth)
                     .animation(.easeInOut(duration: 0.4), value: currentPage)
+                    .a11yDecorative()
             }
         }
         .frame(width: width, height: maxH)

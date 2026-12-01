@@ -109,6 +109,7 @@ struct TrackerPartnerReviewView: View {
                     ZStack(alignment: .bottomTrailing) {
                         BookCover(imageUrl: coverUrl)
                             .frame(width: 100, height: 132)
+                            .a11yDecorative()
                         if isMyBook {
                             Text("내 책")
                                 .pretendardText(size: 10, weight: .regular)
@@ -126,6 +127,7 @@ struct TrackerPartnerReviewView: View {
                 // 파트너 프로필 오버레이 (좌상단)
                 ProfilePlaceholder(imageUrl: profileUrl, size: 44, innerStroke: true)
                     .padding(.leading, 17)
+                    .a11yDecorative()
             }
             .frame(maxWidth: .infinity)
             .frame(height: 144)
@@ -141,6 +143,7 @@ struct TrackerPartnerReviewView: View {
                 .lineLimit(2, reservesSpace: true)
         }
         .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
     }
 
     // MARK: 리뷰 입력 카드
@@ -168,6 +171,7 @@ struct TrackerPartnerReviewView: View {
                         .foregroundColor(Color("grey500"))
                         .padding(.top, 8)
                         .padding(.leading, 4)
+                        .a11yDecorative()
                 }
                 TextEditor(text: $commentInput)
                     .pretendardText(size: 16, weight: .regular)
@@ -175,6 +179,7 @@ struct TrackerPartnerReviewView: View {
                     .scrollContentBackground(.hidden)
                     .background(Color.clear)
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.partnerReviewInput)
                     .onChange(of: commentInput) { value in
                         if value.count > partnerCommentMaxLength {
                             commentInput = String(value.prefix(partnerCommentMaxLength))
@@ -208,6 +213,7 @@ struct TrackerPartnerReviewView: View {
                     .scaledToFit()
                     .frame(width: 24, height: 24)
                     .foregroundColor(content)
+                    .a11yDecorative()
                 Text(text)
                     .pretendardText(size: 16, weight: .regular)
                     .foregroundColor(content)
@@ -219,6 +225,7 @@ struct TrackerPartnerReviewView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 }
 

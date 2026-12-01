@@ -69,7 +69,7 @@ struct LibraryGroupReviewEditView: View {
             CustomNavigationBar(title: "후기 수정", onBack: { container.navigationRouter.pop() })
 
             if viewModel.isLoading {
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let errorMessage = viewModel.errorMessage {
                 VStack(spacing: 16) {
@@ -178,6 +178,20 @@ struct LibraryGroupReviewEditView: View {
                             index: index
                         )
                     }
+                    .accessibilityLabel(A11yLabel.rateStarOf(index + 1))
+                }
+            }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(A11yLabel.rating)
+            .accessibilityValue(A11yLabel.ratingOf(Double(review.wrappedValue.ratingScore) / 2))
+            .accessibilityAdjustableAction { direction in
+                switch direction {
+                case .increment:
+                    review.wrappedValue.ratingScore = min(10, review.wrappedValue.ratingScore + 1)
+                case .decrement:
+                    review.wrappedValue.ratingScore = max(0, review.wrappedValue.ratingScore - 1)
+                @unknown default:
+                    break
                 }
             }
             .padding(.bottom, 8)
@@ -255,6 +269,7 @@ struct LibraryGroupReviewEditView: View {
                     .scaledToFit()
                     .frame(width: 24, height: 24)
                     .foregroundColor(content)
+                    .a11yDecorative()
                 Text(text)
                     .pretendardText(size: 16, weight: .regular)
                     .foregroundColor(content)
@@ -266,6 +281,7 @@ struct LibraryGroupReviewEditView: View {
             .clipShape(RoundedRectangle(cornerRadius: 20))
         }
         .buttonStyle(.plain)
+        .a11ySelected(isSelected)
     }
 
     private func reviewTextEditor(
@@ -281,8 +297,10 @@ struct LibraryGroupReviewEditView: View {
                     .foregroundColor(Color("grey500"))
                     .padding(.top, 8)
                     .padding(.leading, 4)
+                    .a11yDecorative()
             }
             TextEditor(text: text)
+                .accessibilityLabel(field == .partner ? A11yLabel.partnerReviewInput : A11yLabel.reviewInput)
                 .pretendardText(size: 16, weight: .medium)
                 .foregroundColor(Color("grey900"))
                 .scrollContentBackground(.hidden)

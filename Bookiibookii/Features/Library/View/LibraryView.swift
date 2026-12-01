@@ -17,7 +17,8 @@ struct LibraryView: View {
 
                 SearchInputField(
                     text: $viewModel.searchText,
-                    hint: "그룹명, 도서명, 저자명으로 검색"
+                    hint: "그룹명, 도서명, 저자명으로 검색",
+                    inputLabel: A11yLabel.bookSearchInput
                 ) {
                     Task { await viewModel.submitSearch() }
                 }
@@ -57,6 +58,7 @@ struct LibraryView: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
+            .accessibilityLabel(A11yLabel.bookmarkList)
         }
     }
 
@@ -76,7 +78,8 @@ struct LibraryView: View {
                 }
             }
             .buttonStyle(.plain)
-            .accessibilityLabel(viewModel.layoutStyle == .album ? "목록형으로 보기" : "앨범형으로 보기")
+            .accessibilityLabel(viewModel.layoutStyle == .album ? A11yLabel.viewAsList : A11yLabel.viewAsAlbum)
+            .accessibilityValue(viewModel.bookCountText)
 
             Spacer(minLength: 4)
 
@@ -85,6 +88,7 @@ struct LibraryView: View {
                     if index > 0 {
                         Text("|")
                             .foregroundColor(Color("grey500"))
+                            .a11yDecorative()
                     }
 
                     Button {
@@ -95,6 +99,7 @@ struct LibraryView: View {
                             .fontWeight(viewModel.sortOption == option ? .semibold : .regular)
                     }
                     .buttonStyle(.plain)
+                    .a11ySelected(viewModel.sortOption == option)
                 }
             }
             .pretendardText(size: 14)
@@ -106,7 +111,7 @@ struct LibraryView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isLoading && viewModel.books.isEmpty {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let errorMessage = viewModel.errorMessage, viewModel.books.isEmpty {
             LibraryMessageCard(

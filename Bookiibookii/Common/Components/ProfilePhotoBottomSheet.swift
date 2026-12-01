@@ -19,6 +19,7 @@ struct ProfilePhotoBottomSheet: View {
             Text("프로필 사진 변경")
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 8)
                 .padding(.bottom, 16)
@@ -79,6 +80,7 @@ struct ProfilePhotoBottomSheet: View {
                 .scaledToFit()
                 .frame(width: 24, height: 24)
                 .foregroundColor(Color("grey900"))
+                .a11yDecorative()
 
             Text(title)
                 .pretendardText(size: 16, weight: .regular)

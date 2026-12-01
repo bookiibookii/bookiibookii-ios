@@ -43,6 +43,8 @@ struct PublicCardViewerView: View {
                 .frame(height: 20)
                 .frame(maxWidth: .infinity)
                 .frame(height: 68)
+                .accessibilityLabel(A11yLabel.appName)
+                .a11yHeader()
 
             Rectangle()
                 .fill(Color("grey200"))
@@ -54,7 +56,7 @@ struct PublicCardViewerView: View {
     private var content: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .tint(Color("main200"))
         case .error:
             VStack(spacing: 8) {
@@ -71,6 +73,7 @@ struct PublicCardViewerView: View {
             GeometryReader { proxy in
                 ScrollView(showsIndicators: false) {
                     LibraryCardSharePreview(detail: detail, style: style, loadedImage: image)
+                        .accessibilityElement(children: .combine)
                         .background(Color("white"))
                         .clipShape(RoundedRectangle(cornerRadius: 20))
                         .shadow(color: Color("black").opacity(0.15), radius: 10, y: 4)

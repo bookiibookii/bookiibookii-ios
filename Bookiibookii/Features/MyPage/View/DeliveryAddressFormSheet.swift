@@ -41,6 +41,7 @@ struct DeliveryAddressFormSheet: View {
             Text(mode.title)
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.horizontal, 16)
                 .padding(.top, 20)
@@ -50,6 +51,7 @@ struct DeliveryAddressFormSheet: View {
                 VStack(spacing: 16) {
                     optionalField(
                         title: "별명",
+                        a11yLabel: A11yLabel.placeNameInput,
                         placeholder: "예) 집, 학교, 회사",
                         text: $formState.placeName
                     )
@@ -58,12 +60,14 @@ struct DeliveryAddressFormSheet: View {
 
                     optionalField(
                         title: "상세 주소",
+                        a11yLabel: A11yLabel.addressDetailInput,
                         placeholder: "상세 주소를 입력해주세요",
                         text: $formState.addressDetail
                     )
 
                     requiredField(
                         title: "수령인",
+                        a11yLabel: A11yLabel.receiverNameInput,
                         placeholder: "수령인을 입력해주세요",
                         text: $formState.receiverName
                     )
@@ -74,8 +78,12 @@ struct DeliveryAddressFormSheet: View {
                         Text("대표 배송지로 설정")
                             .pretendardText(size: 16, weight: .medium)
                             .foregroundColor(Color("grey900"))
+                            .a11yDecorative()
                         Spacer()
                         MainToggle(isOn: $formState.isDefault)
+                            .accessibilityRepresentation {
+                                Toggle(A11yLabel.setDefaultAddress, isOn: $formState.isDefault)
+                            }
                     }
                 }
                 .padding(.horizontal, 16)
@@ -139,6 +147,7 @@ struct DeliveryAddressFormSheet: View {
                         .scaledToFit()
                         .frame(width: 20, height: 20)
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
 
                     Text(
                         formState.address.isEmpty
@@ -163,7 +172,7 @@ struct DeliveryAddressFormSheet: View {
         }
     }
 
-    private func optionalField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func optionalField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 4) {
                 Text(title)
@@ -175,13 +184,15 @@ struct DeliveryAddressFormSheet: View {
             }
 
             textField(placeholder: placeholder, text: text)
+                .accessibilityLabel(a11yLabel)
         }
     }
 
-    private func requiredField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func requiredField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             requiredLabel(title)
             textField(placeholder: placeholder, text: text)
+                .accessibilityLabel(a11yLabel)
         }
     }
 
@@ -197,6 +208,7 @@ struct DeliveryAddressFormSheet: View {
             .font(.pretendard(size: 15))
             .foregroundColor(Color("grey900"))
             .keyboardType(.numberPad)
+            .accessibilityLabel(A11yLabel.phoneNumberInput)
             .padding(16)
             .background(Color("white"))
             .overlay(
@@ -215,7 +227,10 @@ struct DeliveryAddressFormSheet: View {
             Text("*")
                 .pretendardText(size: 16, weight: .medium)
                 .foregroundColor(Color("main200"))
+                .a11yDecorative()
         }
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(A11yLabel.required)
     }
 
     private func textField(placeholder: String, text: Binding<String>) -> some View {

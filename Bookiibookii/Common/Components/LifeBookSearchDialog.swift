@@ -15,6 +15,7 @@ struct LifeBookSearchDialog: View {
         ZStack {
             Color.black.opacity(0.45).ignoresSafeArea()
                 .onTapGesture { if !isSubmitting { onDismiss() } }
+                .a11yDecorative()
 
             VStack(spacing: 16) {
                 header
@@ -28,6 +29,7 @@ struct LifeBookSearchDialog: View {
             .background(Color("white"))
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
             .shadow(color: Color.black.opacity(0.05), radius: 5, x: 0, y: -3)
+            .a11yModal { if !isSubmitting { onDismiss() } }
             .padding(.horizontal, 20)
         }
     }
@@ -37,25 +39,12 @@ struct LifeBookSearchDialog: View {
             Text("나의 인생 책")
                 .pretendardText(size: 20, weight: .semibold)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer()
 
-            Button(action: onDismiss) {
-                ZStack {
-                    Circle()
-                        .fill(Color("grey100"))
-                        .frame(width: 32, height: 32)
-
-                    Image("ic_x")
-                        .renderingMode(.template)
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 16, height: 16)
-                        .foregroundColor(Color("grey700"))
-                }
-            }
-            .buttonStyle(.plain)
-            .disabled(isSubmitting)
+            BookiiCloseButton(style: .circle(iconSize: 16, tint: Color("grey700")), action: onDismiss)
+                .disabled(isSubmitting)
         }
     }
 
@@ -65,9 +54,11 @@ struct LifeBookSearchDialog: View {
                 Text("도서 검색")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("grey900"))
+                    .accessibilityValue(A11yLabel.required)
                 Text("*")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
             }
 
             HStack(spacing: 8) {
@@ -77,18 +68,21 @@ struct LifeBookSearchDialog: View {
                     .scaledToFit()
                     .frame(width: 20, height: 20)
                     .foregroundColor(Color("grey500"))
+                    .a11yDecorative()
 
                 ZStack(alignment: .leading) {
                     if searchQuery.isEmpty {
                         Text("도서명, 저자명 검색")
                             .pretendardText(size: 15, weight: .medium)
                             .foregroundColor(Color("grey500"))
+                            .a11yDecorative()
                     }
 
                     TextField("", text: $searchQuery)
                         .pretendardText(size: 15, weight: .medium)
                         .foregroundColor(Color("grey800"))
                         .tint(Color("main200"))
+                        .accessibilityLabel(A11yLabel.bookSearchInput)
                         .submitLabel(.search)
                         .onSubmit(onSearch)
                         .onChange(of: searchQuery) { _, _ in onSearch() }
@@ -107,6 +101,7 @@ struct LifeBookSearchDialog: View {
                             .foregroundColor(Color("grey500"))
                     }
                     .buttonStyle(.plain)
+                    .accessibilityLabel(A11yLabel.clearSearch)
                 }
             }
             .padding(16)
@@ -122,7 +117,7 @@ struct LifeBookSearchDialog: View {
     @ViewBuilder
     private var resultsSection: some View {
         if isSearching || isSubmitting {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .tint(Color("main200"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let searchError {

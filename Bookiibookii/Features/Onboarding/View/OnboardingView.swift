@@ -109,15 +109,10 @@ struct OnboardingView: View {
                     .scaledToFit()
                     .frame(width: 204, height: 22)
                     .foregroundColor(Color("main200"))
+                    .a11yDecorative()
 
                 HStack {
-                    Button(action: handleBack) {
-                        Image("ic_chevron")
-                            .resizable()
-                            .scaledToFit()
-                            .frame(width: 24, height: 24)
-                    }
-                    .frame(width: 40, height: 40)
+                    BookiiBackButton(icon: .chevron, iconSize: 24, action: handleBack)
                     Spacer()
                 }
             }
@@ -155,6 +150,8 @@ struct OnboardingView: View {
         }
         .frame(height: dot)
         .animation(.easeInOut(duration: 0.3), value: viewModel.currentStep)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.stepProgressOf(min(max(viewModel.currentStep, 1), OnboardingViewModel.totalSteps), OnboardingViewModel.totalSteps))
     }
 
     // MARK: - 서브헤드 카드 (안드로이드 OnbSubHeadCard 대응)
@@ -225,6 +222,7 @@ struct OnboardingView: View {
                 }
             }
         }
+        .accessibilityLabel(A11yLabel.changeProfilePhoto)
     }
 
     private var nicknameSection: some View {
@@ -237,11 +235,13 @@ struct OnboardingView: View {
                         Text("닉네임을 입력해주세요")
                             .font(.pretendard(size: 16))
                             .foregroundColor(Color("grey500"))
+                            .a11yDecorative()
                     }
                     TextField("", text: $viewModel.nickname)
                         .font(.pretendard(size: 16))
                         .foregroundColor(Color("grey900"))
                         .tint(Color("main200"))
+                        .accessibilityLabel(A11yLabel.nicknameInput)
                         .onChange(of: viewModel.nickname) { _, newValue in
                             if newValue.count > 10 { viewModel.nickname = String(newValue.prefix(10)) }
                             viewModel.onNicknameChanged()
@@ -323,6 +323,7 @@ struct OnboardingView: View {
                         .strokeBorder(isSelected ? Color("main105") : Color("grey300"), lineWidth: 1)
                 )
         }
+        .a11ySelected(isSelected)
     }
 
     private var birthSection: some View {
@@ -345,13 +346,17 @@ struct OnboardingView: View {
                         .strokeBorder(Color("grey300"), lineWidth: 1)
                 )
             }
+            .accessibilityLabel(A11yLabel.selectBirthdate)
+            .accessibilityValue(viewModel.birthDate == nil ? "" : birthDisplayText)
         }
     }
 
     private func requiredLabel(_ title: String) -> some View {
         HStack(spacing: 4) {
             Text(title).pretendardText(size: 16, weight: .medium).foregroundColor(Color("grey900"))
+                .accessibilityValue(A11yLabel.required)
             Text("*").pretendardText(size: 16, weight: .medium).foregroundColor(Color("main200"))
+                .a11yDecorative()
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }
@@ -384,6 +389,7 @@ struct OnboardingView: View {
                         KFImage(URL(string: book.image))
                             .resizable()
                             .scaledToFill()
+                            .a11yDecorative()
                     )
                     .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
                     .overlay(alignment: .topTrailing) {
@@ -397,6 +403,7 @@ struct OnboardingView: View {
                                     .frame(width: 16, height: 16).foregroundColor(Color("grey700"))
                             }
                         }
+                        .accessibilityLabel(isSingle ? A11yLabel.replace : A11yLabel.deleteOf(book.title.stripBookSubtitle()))
                         .padding(.trailing, 8)
                         .padding(.top, 8)
                     }
@@ -411,6 +418,7 @@ struct OnboardingView: View {
                         .foregroundColor(Color("grey700"))
                         .lineLimit(1)
                 }
+                .accessibilityElement(children: .combine)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
         } else {
@@ -427,6 +435,7 @@ struct OnboardingView: View {
                 .frame(maxWidth: .infinity)
                 .frame(height: 170)
             }
+            .accessibilityLabel(A11yLabel.addLifeBook)
         }
     }
 
@@ -465,6 +474,7 @@ struct OnboardingView: View {
                         .renderingMode(.template).resizable().scaledToFit()
                         .frame(width: 20, height: 20).foregroundColor(Color("main200"))
                 }
+                .a11yDecorative()
                 Text(title)
                     .pretendardText(size: 15)
                     .foregroundColor(selected ? Color("main200") : Color("grey900"))
@@ -482,6 +492,7 @@ struct OnboardingView: View {
                     .strokeBorder(selected ? Color("main105") : Color("grey200"), lineWidth: 1)
             )
         }
+        .a11ySelected(selected)
     }
 
     // MARK: - Step 4: 자기소개 (최대 50자, 선택)
@@ -493,11 +504,13 @@ struct OnboardingView: View {
                         .font(.pretendard(size: 15))
                         .foregroundColor(Color("grey500"))
                         .padding(16)
+                        .a11yDecorative()
                 }
                 TextField("", text: $viewModel.introduction, axis: .vertical)
                     .font(.pretendard(size: 15))
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.introductionInput)
                     .lineLimit(1...5)
                     .padding(16)
                     .onChange(of: viewModel.introduction) { _, newValue in
@@ -517,6 +530,7 @@ struct OnboardingView: View {
             Text("\(viewModel.introduction.count)/\(OnboardingViewModel.introMaxLength)")
                 .pretendardText(size: 12)
                 .foregroundColor(Color("grey500"))
+                .accessibilityLabel(A11yLabel.characterCountOf(viewModel.introduction.count, OnboardingViewModel.introMaxLength))
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.vertical, 8)
         }
@@ -528,6 +542,7 @@ struct OnboardingView: View {
             Color.black.opacity(0.45)
                 .ignoresSafeArea()
                 .onTapGesture { showPhotoSheet = false }
+                .a11yDecorative()
 
             ProfilePhotoBottomSheet(
                 onTakePhoto: {
@@ -548,6 +563,7 @@ struct OnboardingView: View {
                 },
                 onCancel: { showPhotoSheet = false }
             )
+            .a11yModal { showPhotoSheet = false }
             .padding(.horizontal, 16)
             .padding(.bottom, 16)
             .transition(.move(edge: .bottom).combined(with: .opacity))
@@ -570,26 +586,22 @@ struct OnboardingView: View {
         ZStack {
             Color.black.opacity(0.4).ignoresSafeArea()
                 .onTapGesture { showBookSearch = false }
+                .a11yDecorative()
 
             VStack(spacing: 16) {
                 HStack {
                     Text("나의 인생 책")
                         .pretendardText(size: 20, weight: .semibold)
                         .foregroundColor(Color("grey900"))
+                        .a11yHeader()
                     Spacer()
-                    Button(action: { showBookSearch = false }) {
-                        ZStack {
-                            Circle().fill(Color("grey100")).frame(width: 32, height: 32)
-                            Image("ic_x").renderingMode(.template).resizable().scaledToFit()
-                                .frame(width: 24, height: 24).foregroundColor(Color("grey900"))
-                        }
-                    }
+                    BookiiCloseButton(style: .circle(iconSize: 24)) { showBookSearch = false }
                 }
 
                 bookSearchInput
 
                 if viewModel.isSearching {
-                    ProgressView().tint(Color("main200"))
+                    ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200"))
                         .frame(maxWidth: .infinity).frame(height: 80)
                 } else if let searchError = viewModel.searchError {
                     Text(searchError)
@@ -625,6 +637,7 @@ struct OnboardingView: View {
             .padding(20)
             .background(Color("white"))
             .clipShape(RoundedRectangle(cornerRadius: 20, style: .continuous))
+            .a11yModal { showBookSearch = false }
             .padding(.horizontal, 20)
         }
     }
@@ -635,16 +648,19 @@ struct OnboardingView: View {
                 Image("ic_search").renderingMode(.template).resizable().scaledToFit()
                     .frame(width: 24, height: 24).foregroundColor(Color("grey500"))
             }
+            .accessibilityLabel(A11yLabel.search)
             ZStack(alignment: .leading) {
                 if viewModel.searchQuery.isEmpty {
                     Text("도서명, 저자명 검색")
                         .font(.pretendard(size: 16))
                         .foregroundColor(Color("grey500"))
+                        .a11yDecorative()
                 }
                 TextField("", text: $viewModel.searchQuery)
                     .font(.pretendard(size: 16))
                     .foregroundColor(Color("grey900"))
                     .tint(Color("main200"))
+                    .accessibilityLabel(A11yLabel.bookSearchInput)
                     .submitLabel(.search)
                     .onChange(of: viewModel.searchQuery) { _, _ in viewModel.onSearchQueryChanged() }
             }
@@ -653,6 +669,7 @@ struct OnboardingView: View {
                     Image("ic_x").renderingMode(.template).resizable().scaledToFit()
                         .frame(width: 16, height: 16).foregroundColor(Color("grey900"))
                 }
+                .accessibilityLabel(A11yLabel.clearSearch)
             }
         }
         .padding(16)

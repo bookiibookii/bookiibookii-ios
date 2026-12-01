@@ -82,6 +82,7 @@ struct HomeSearchCreateRow: View {
                             .foregroundColor(Color("white"))
                     }
                     .frame(width: 44, height: 44)
+                    .a11yDecorative()
                 }
                 .padding(.leading, 16)
                 .padding(.trailing, 6)
@@ -138,6 +139,7 @@ struct HomeTabRow: View {
                             }
                     }
                     .buttonStyle(.plain)
+                    .a11ySelected(isSelected)
                 }
                 Spacer(minLength: 0)
             }

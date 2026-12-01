@@ -45,6 +45,8 @@ struct PublicProfileViewerView: View {
                 .scaledToFit()
                 .foregroundColor(Color("main200"))
                 .frame(height: 20)
+                .accessibilityLabel(A11yLabel.appName)
+                .a11yHeader()
                 .frame(maxWidth: .infinity)
                 .frame(height: 68)
 
@@ -58,7 +60,7 @@ struct PublicProfileViewerView: View {
     private var content: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .tint(Color("main200"))
         case .error:
             VStack(spacing: 8) {

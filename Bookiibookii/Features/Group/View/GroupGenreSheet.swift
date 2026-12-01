@@ -84,6 +84,7 @@ struct GroupGenreSheet: View {
                 Text("장르")
                     .pretendardText(size: 20, weight: .semibold)
                     .foregroundColor(Color("grey900"))
+                    .a11yHeader()
                 Text(headSummary)
                     .pretendardText(size: 14)
                     .foregroundColor(Color("main200"))

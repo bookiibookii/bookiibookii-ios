@@ -18,7 +18,7 @@ struct LibraryBookmarkedCardsView: View {
                 header
 
                 if viewModel.isLoading && viewModel.cards.isEmpty {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if viewModel.cards.isEmpty {
                     emptyState
@@ -41,16 +41,9 @@ struct LibraryBookmarkedCardsView: View {
     private var header: some View {
         HStack(spacing: 0) {
             HStack {
-                Button {
+                BookiiBackButton(iconSize: 24) {
                     container.navigationRouter.pop()
-                } label: {
-                    Image("ic_back")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(width: 24, height: 24)
-                        .frame(width: 40, height: 40)
                 }
-                .buttonStyle(.plain)
                 Spacer(minLength: 0)
             }
             .frame(width: 88)
@@ -60,6 +53,7 @@ struct LibraryBookmarkedCardsView: View {
             Text("북마크")
                 .pretendardText(size: 20, weight: .medium)
                 .foregroundColor(Color("grey900"))
+                .a11yHeader()
 
             Spacer(minLength: 0)
 
@@ -100,6 +94,7 @@ struct LibraryBookmarkedCardsView: View {
             }
             .pretendardText(size: 16)
             .foregroundColor(Color("grey900"))
+            .accessibilityElement(children: .combine)
 
             Spacer()
 
@@ -113,6 +108,7 @@ struct LibraryBookmarkedCardsView: View {
 
                 Text("|")
                     .foregroundColor(Color("grey500"))
+                    .a11yDecorative()
 
                 sortButton(
                     title: "과거순",
@@ -195,5 +191,6 @@ struct LibraryBookmarkedCardsView: View {
                 .foregroundColor(selected ? Color("grey800") : Color("grey500"))
         }
         .buttonStyle(.plain)
+        .a11ySelected(selected)
     }
 }
