@@ -120,21 +120,20 @@ struct LibraryCardDetailView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 }
             }
+            .accessibilityHidden(isActionMenuPresented)
 
             if isActionMenuPresented {
-                ZStack(alignment: .topTrailing) {
-                    Color.black.opacity(0.001)
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            isActionMenuPresented = false
-                        }
-                        .a11yButton(A11yLabel.close, action: { isActionMenuPresented = false })
+                Color.black.opacity(0.001)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        isActionMenuPresented = false
+                    }
+                    .a11yButton(A11yLabel.close, action: { isActionMenuPresented = false })
 
-                    cardActionMenu
-                        .padding(.top, 68)
-                        .padding(.trailing, 16)
-                }
-                .a11yModal(onDismiss: { isActionMenuPresented = false })
+                cardActionMenu
+                    .accessibilityAction(.escape) { isActionMenuPresented = false }
+                    .padding(.top, 68)
+                    .padding(.trailing, 16)
             }
 
             if isShareSheetPresented, let detail = viewModel.detail {

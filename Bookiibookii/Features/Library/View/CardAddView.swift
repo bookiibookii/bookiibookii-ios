@@ -70,8 +70,10 @@ struct CardAddView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
+            .accessibilityHidden(isPreviewPresented)
 
             footer
+                .accessibilityHidden(isPreviewPresented)
 
             if viewModel.isUploading || viewModel.isSubmitting {
                 Color.black.opacity(0.12).ignoresSafeArea()
@@ -80,22 +82,20 @@ struct CardAddView: View {
             }
 
             if isPreviewPresented {
-                ZStack(alignment: .bottom) {
-                    Color.black.opacity(0.45)
-                        .ignoresSafeArea()
-                        .onTapGesture {
-                            isPreviewPresented = false
-                        }
-                        .a11yButton(A11yLabel.close, action: { isPreviewPresented = false })
+                Color.black.opacity(0.45)
+                    .ignoresSafeArea()
+                    .onTapGesture {
+                        isPreviewPresented = false
+                    }
+                    .a11yButton(A11yLabel.close, action: { isPreviewPresented = false })
 
-                    cardPreview
-                        .frame(
-                            maxWidth: .infinity,
-                            maxHeight: .infinity,
-                            alignment: .center
-                        )
-                }
-                .a11yModal(onDismiss: { isPreviewPresented = false })
+                cardPreview
+                    .accessibilityAction(.escape) { isPreviewPresented = false }
+                    .frame(
+                        maxWidth: .infinity,
+                        maxHeight: .infinity,
+                        alignment: .center
+                    )
             }
         }
         .sheet(isPresented: $showImageSourceSheet, onDismiss: restoreReplaceBackupIfSheetCancelled) {
