@@ -42,7 +42,7 @@ struct TrackerCommentView: View {
     var body: some View {
         ZStack {
             VStack(spacing: 0) {
-                CustomNavigationBar(title: title, onBack: { container.navigationRouter.pop() })
+                CustomNavigationBar(title: title, onBack: { container.navigationRouter.pop() }, onRefresh: { viewModel.refresh() })
                 Rectangle().fill(Color("grey200")).frame(height: 1)
 
                 if viewModel.state.comments.isEmpty {
@@ -101,7 +101,7 @@ struct TrackerCommentView: View {
                             currentUserId: viewModel.currentUserId,
                             onStartReply: viewModel.startReply,
                             onDelete: { viewModel.delete(commentId: $0) },
-                            onProfileTap: { _ in },             // 프로필 이동 없음
+                            onProfileTap: nil,                  // 프로필 이동 없음
                             openDeleteId: openDeleteId,
                             onLongPress: { openDeleteId = $0 },
                             onDismissDelete: { openDeleteId = nil }
@@ -122,8 +122,6 @@ struct TrackerCommentView: View {
                 }
                 .padding(12)
             }
-            // 아래→위 당김 새로고침을 VoiceOver 동작으로도 제공
-            .accessibilityAction(named: A11yLabel.refresh) { viewModel.refresh() }
             // 하단 오버스크롤량 추적.
             // 콘텐츠가 화면보다 짧으면 contentSize < containerSize라 가만히 있어도 값이 양수가 되므로,
             // 스크롤 가능 높이를 컨테이너 높이로 하한 처리한다.

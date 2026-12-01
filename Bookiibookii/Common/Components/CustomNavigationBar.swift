@@ -10,6 +10,8 @@ struct CustomNavigationBar: View {
     var title: String
     var onBack: () -> Void
     var rightButton: NavigationBarRightButton = .none
+    /// 당겨서 새로고침처럼 제스처로만 되는 동작을 VoiceOver 로도 쓰게 제목에 단다.
+    var onRefresh: (() -> Void)? = nil
 
     var body: some View {
         HStack(spacing: 0) {
@@ -21,6 +23,11 @@ struct CustomNavigationBar: View {
                 .pretendardText(size: 18, weight: .medium)
                 .foregroundStyle(Color("grey900"))
                 .a11yHeader()
+                .accessibilityActions {
+                    if let onRefresh {
+                        Button(A11yLabel.refresh, action: onRefresh)
+                    }
+                }
 
             Spacer()
 

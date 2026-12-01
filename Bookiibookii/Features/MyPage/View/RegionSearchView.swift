@@ -117,6 +117,8 @@ struct RegionSearchView: View {
                     }
                     .buttonStyle(.plain)
                     .a11ySelected(isSelected)
+                    // 전국의 '전체' 칩은 늘 선택된 표시용이라 버튼으로 읽지 않는다
+                    .accessibilityRemoveTraits(currentCity == "전국" ? .isButton : [])
                 }
             }
         }

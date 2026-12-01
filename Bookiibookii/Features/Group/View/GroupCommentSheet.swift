@@ -27,7 +27,8 @@ struct CommentRow: View {
     let currentUserId: Int?
     let onStartReply: (_ parentId: Int, _ nickname: String) -> Void
     let onDelete: (_ commentId: Int) -> Void
-    let onProfileTap: (_ nickname: String) -> Void
+    /// nil 이면 프로필을 눌러도 이동하지 않는 화면(트래커). 접근성에서 버튼으로 읽지 않는다.
+    let onProfileTap: ((_ nickname: String) -> Void)?
     let openDeleteId: Int?
     let onLongPress: (_ commentId: Int) -> Void
     let onDismissDelete: () -> Void
@@ -41,7 +42,7 @@ struct CommentRow: View {
                 indentStart: 0,
                 isDeleteOpen: openDeleteId == comment.id,
                 onTap: { onStartReply(comment.id, comment.writer.name) },
-                onProfileTap: { onProfileTap(comment.writer.name) },
+                onProfileTap: onProfileTap.map { tap in { tap(comment.writer.name) } },
                 onDelete: { onDelete(comment.id) },
                 onLongPress: { onLongPress(comment.id) },
                 onDismissDelete: onDismissDelete
@@ -57,7 +58,7 @@ struct CommentRow: View {
                     isDeleteOpen: openDeleteId == reply.id,
                     // 답글 탭도 부모에 답글 (멘션은 탭한 대상 닉네임)
                     onTap: { onStartReply(comment.id, reply.writer.name) },
-                    onProfileTap: { onProfileTap(reply.writer.name) },
+                    onProfileTap: onProfileTap.map { tap in { tap(reply.writer.name) } },
                     onDelete: { onDelete(reply.id) },
                     onLongPress: { onLongPress(reply.id) },
                     onDismissDelete: onDismissDelete
@@ -80,7 +81,7 @@ struct CommentItemRow: View {
     let indentStart: CGFloat
     let isDeleteOpen: Bool
     let onTap: () -> Void
-    let onProfileTap: () -> Void
+    let onProfileTap: (() -> Void)?
     let onDelete: () -> Void
     let onLongPress: () -> Void
     let onDismissDelete: () -> Void
@@ -90,11 +91,13 @@ struct CommentItemRow: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: 12) {
-            Button(action: onProfileTap) {
+            Button(action: { onProfileTap?() }) {
                 ProfilePlaceholder(imageUrl: comment.writer.profileImage, size: profileSize)
             }
             .buttonStyle(.plain)
             .accessibilityLabel(A11yLabel.userProfileOf(comment.writer.name))
+            .accessibilityRemoveTraits(onProfileTap == nil ? .isButton : [])
+            .accessibilityAddTraits(onProfileTap == nil ? .isImage : [])
 
             CommentMetaAndBody(
                 nickname: comment.writer.name,

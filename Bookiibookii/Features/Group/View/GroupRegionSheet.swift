@@ -68,6 +68,7 @@ struct GroupRegionSheet: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                     } else {
                         BottomSheetChip(text: GroupRegionData.nationwide, selected: true) {}
+                            .accessibilityRemoveTraits(.isButton)
                             .fixedSize()
                             .frame(maxWidth: .infinity, alignment: .leading)
                     }
