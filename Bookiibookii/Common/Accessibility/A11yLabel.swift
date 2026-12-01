@@ -88,6 +88,7 @@ enum A11yLabel {
     static let shareInstagram = "인스타그램으로 공유"
     static let shareX = "X로 공유"
     static let viewBookshelf = "책장 보기"
+    static let representativeBooks = "나를 대표하는 책"
     static let viewReceivedReviews = "받은 후기 전체 보기"
     static let viewWrittenReviews = "작성한 후기 전체 보기"
     static func viewMapOf(_ place: String) -> String { "\(place) 지도에서 보기" }
@@ -139,6 +140,8 @@ enum A11yLabel {
     static func characterCountOf(_ current: Int, _ max: Int) -> String { "\(max)자 중 \(current)자" }
     /// 0.5 단위 점수. 3.0 → "별점 3점", 3.5 → "별점 3.5점"
     static func ratingOf(_ score: Double) -> String { "별점 \(scoreText(score))점" }
+    /// 별점 입력의 별 하나. 묶음 요소 안에 있어 VoiceOver 는 따로 읽지 않는다.
+    static func starOf(_ count: Int) -> String { "별 \(count)개" }
     static func dateOf(month: Int, day: Int) -> String { "\(month)월 \(day)일" }
     static func hourOf(_ hour: Int) -> String { "\(hour)시" }
     static func minuteOf(_ minute: Int) -> String { "\(minute)분" }

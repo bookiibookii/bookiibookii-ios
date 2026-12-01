@@ -409,7 +409,8 @@ struct ProfileShareCardContent: View {
                 .scaledToFit()
                 .frame(width: 167, height: 24)
                 .padding(.top, 12)
-                .a11yDecorative()
+                .accessibilityLabel(A11yLabel.representativeBooks)
+                .a11yHeader()
 
             separatorBg.frame(height: 10)
 
@@ -587,6 +588,8 @@ struct ProfileShareCardRenderContent: View {
                 .scaledToFit()
                 .frame(width: 167, height: 24)
                 .padding(.top, 12)
+                .accessibilityLabel(A11yLabel.representativeBooks)
+                .a11yHeader()
 
             separatorBg.frame(height: 10)
 
