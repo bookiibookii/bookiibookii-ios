@@ -100,7 +100,7 @@ struct TrackerBookReviewView: View {
                     StarItem(state: starStateFor(score: rating, index: i)) {
                         rating = nextScoreAfterClick(score: rating, index: i)
                     }
-                    .accessibilityLabel(A11yLabel.starOf(i + 1))
+                    .accessibilityLabel(A11yLabel.rateStarOf(i + 1))
                 }
             }
             .accessibilityElement(children: .ignore)

@@ -178,7 +178,7 @@ struct LibraryGroupReviewEditView: View {
                             index: index
                         )
                     }
-                    .accessibilityLabel(A11yLabel.starOf(index + 1))
+                    .accessibilityLabel(A11yLabel.rateStarOf(index + 1))
                 }
             }
             .accessibilityElement(children: .ignore)

@@ -141,7 +141,7 @@ enum A11yLabel {
     /// 0.5 단위 점수. 3.0 → "별점 3점", 3.5 → "별점 3.5점"
     static func ratingOf(_ score: Double) -> String { "별점 \(scoreText(score))점" }
     /// 별점 입력의 별 하나. 묶음 요소 안에 있어 VoiceOver 는 따로 읽지 않는다.
-    static func starOf(_ count: Int) -> String { "별 \(count)개" }
+    static func rateStarOf(_ position: Int) -> String { "\(position)번째 별" }
     static func dateOf(month: Int, day: Int) -> String { "\(month)월 \(day)일" }
     static func hourOf(_ hour: Int) -> String { "\(hour)시" }
     static func minuteOf(_ minute: Int) -> String { "\(minute)분" }
