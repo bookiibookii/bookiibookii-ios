@@ -131,7 +131,7 @@ struct MyPageView: View {
             ProfilePlaceholder(imageUrl: viewModel.profile?.profileImageUrl, size: 52)
 
             if viewModel.isLoading {
-                ProgressView().scaleEffect(0.8)
+                ProgressView().accessibilityLabel(A11yLabel.loading).scaleEffect(0.8)
             } else {
                 Text(viewModel.profile?.nickname ?? "-")
                     .pretendardText(size: 20, weight: .semibold)
@@ -275,6 +275,7 @@ struct MyPageView: View {
                 Text("\(viewModel.introductionDraft.count)/\(MyPageViewModel.introMaxLength)")
                     .pretendardText(size: 12, weight: .regular)
                     .foregroundColor(Color("grey500"))
+                    .accessibilityLabel(A11yLabel.characterCountOf(viewModel.introductionDraft.count, MyPageViewModel.introMaxLength))
 
                 Spacer()
 

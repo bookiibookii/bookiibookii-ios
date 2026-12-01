@@ -82,6 +82,7 @@ struct KeywordSettingView: View {
                 .pretendardText(size: 16, weight: .regular)
                 .foregroundColor(Color("grey900"))
                 .focused($inputFocused)
+                .accessibilityLabel(A11yLabel.keywordInput)
                 .submitLabel(.done)
                 .disabled(isOverLimit || viewModel.isAdding)
                 .onSubmit { Task { await submit() } }
@@ -154,7 +155,7 @@ struct KeywordSettingView: View {
     @ViewBuilder
     private var keywordList: some View {
         if viewModel.isLoading && viewModel.items.isEmpty {
-            ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
+            ProgressView().accessibilityLabel(A11yLabel.loading).frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if viewModel.items.isEmpty {
             Text("등록된 키워드가 없어요.")
                 .pretendardText(size: 16, weight: .regular)

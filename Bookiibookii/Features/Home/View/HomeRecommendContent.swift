@@ -217,6 +217,8 @@ private struct HomeBookThumbnail: View {
             }
         }
         .buttonStyle(.plain)
+        .accessibilityLabel(A11yLabel.searchGroupByBookOf((book.title ?? "").stripBookSubtitle()))
+        .accessibilityValue((book.author ?? "").removingAuthorRole())
     }
 }
 

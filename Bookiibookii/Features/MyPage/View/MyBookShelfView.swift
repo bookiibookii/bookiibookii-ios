@@ -24,7 +24,7 @@ struct MyBookShelfView: View {
                             .pretendardText(size: 14)
                             .foregroundColor(Color("grey700"))
                         if viewModel.isLoading {
-                            ProgressView()
+                            ProgressView().accessibilityLabel(A11yLabel.loading)
                         } else {
                             Button("목록 다시 불러오기") { Task { await viewModel.load() } }
                                 .pretendardText(size: 14)
@@ -36,7 +36,7 @@ struct MyBookShelfView: View {
 
                 if viewModel.isLoading && viewModel.representativeBooks.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -328,7 +328,7 @@ struct MyBookShelfView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(viewModel.isGridView ? A11yLabel.viewAsList : A11yLabel.viewAsAlbum)
-            .accessibilityValue(A11yLabel.bookCountOf(viewModel.completedBooks.count))
+            .accessibilityValue(A11yLabel.bookTotalOf(viewModel.completedBooks.count))
 
             Spacer(minLength: 8)
 

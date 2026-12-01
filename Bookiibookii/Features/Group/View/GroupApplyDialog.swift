@@ -91,7 +91,7 @@ struct GroupApplyDialog: View {
             .overlay(RoundedRectangle(cornerRadius: 20).stroke(Color("grey200"), lineWidth: 1))
 
             if loading {
-                ProgressView().padding(.top, 8)
+                ProgressView().accessibilityLabel(A11yLabel.loading).padding(.top, 8)
             } else if let searchError {
                 Text(searchError)
                     .pretendardText(size: 14)
@@ -145,6 +145,7 @@ struct GroupApplyDialog: View {
                 Text("\(applyMsg.count)/\(applyMsgMax)")
                     .pretendardText(size: 16, weight: .medium)
                     .foregroundColor(Color("grey300"))
+                    .accessibilityLabel(A11yLabel.characterCountOf(applyMsg.count, applyMsgMax))
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
             .padding(.leading, 16)

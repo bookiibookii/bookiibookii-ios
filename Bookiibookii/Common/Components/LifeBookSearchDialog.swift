@@ -117,7 +117,7 @@ struct LifeBookSearchDialog: View {
     @ViewBuilder
     private var resultsSection: some View {
         if isSearching || isSubmitting {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .tint(Color("main200"))
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let searchError {

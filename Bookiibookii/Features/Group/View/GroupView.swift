@@ -104,7 +104,7 @@ struct GroupView: View {
     @ViewBuilder private var listSection: some View {
         switch viewModel.loadPhase {
         case .loading where viewModel.items.isEmpty:
-            centered { ProgressView().tint(Color("main200")) }
+            centered { ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200")) }
         case .failed where viewModel.items.isEmpty:
             centered {
                 VStack(spacing: 8) {
@@ -133,7 +133,7 @@ struct GroupView: View {
                                 }
                         }
                         if viewModel.loadingMore {
-                            ProgressView().tint(Color("main200")).padding(.vertical, 8)
+                            ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200")).padding(.vertical, 8)
                         }
                     }
                     .padding(.horizontal, 16)

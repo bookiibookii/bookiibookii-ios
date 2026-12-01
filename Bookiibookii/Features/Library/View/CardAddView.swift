@@ -57,7 +57,7 @@ struct CardAddView: View {
                 header
 
                 if viewModel.isLoadingEditState {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -75,7 +75,7 @@ struct CardAddView: View {
 
             if viewModel.isUploading || viewModel.isSubmitting {
                 Color.black.opacity(0.12).ignoresSafeArea()
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
                     .scaleEffect(1.2)
             }
 
@@ -295,7 +295,8 @@ struct CardAddView: View {
             fieldLabel(
                 "인용구",
                 required: true,
-                count: "\(viewModel.quotation.count)/140"
+                count: "\(viewModel.quotation.count)/140",
+                countA11yLabel: A11yLabel.characterCountOf(viewModel.quotation.count, 140)
             )
 
             multilineField(
@@ -344,7 +345,8 @@ struct CardAddView: View {
         VStack(alignment: .leading, spacing: 0) {
             fieldLabel(
                 "메모",
-                count: "\(viewModel.memo.count)/110"
+                count: "\(viewModel.memo.count)/110",
+                countA11yLabel: A11yLabel.characterCountOf(viewModel.memo.count, 110)
             )
 
             multilineField(
@@ -359,7 +361,8 @@ struct CardAddView: View {
     private func fieldLabel(
         _ title: String,
         required: Bool = false,
-        count: String? = nil
+        count: String? = nil,
+        countA11yLabel: String? = nil
     ) -> some View {
         HStack {
             HStack(spacing: 4) {
@@ -381,6 +384,7 @@ struct CardAddView: View {
                 Text(count)
                     .pretendardText(size: 12)
                     .foregroundColor(Color("grey500"))
+                    .accessibilityLabel(countA11yLabel ?? count)
             }
         }
         .padding(.bottom, 8)

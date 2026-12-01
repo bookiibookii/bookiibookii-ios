@@ -17,7 +17,8 @@ struct LibraryView: View {
 
                 SearchInputField(
                     text: $viewModel.searchText,
-                    hint: "그룹명, 도서명, 저자명으로 검색"
+                    hint: "그룹명, 도서명, 저자명으로 검색",
+                    inputLabel: A11yLabel.bookSearchInput
                 ) {
                     Task { await viewModel.submitSearch() }
                 }
@@ -110,7 +111,7 @@ struct LibraryView: View {
     @ViewBuilder
     private var content: some View {
         if viewModel.isLoading && viewModel.books.isEmpty {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if let errorMessage = viewModel.errorMessage, viewModel.books.isEmpty {
             LibraryMessageCard(

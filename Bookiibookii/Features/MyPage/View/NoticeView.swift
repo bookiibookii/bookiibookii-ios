@@ -17,7 +17,7 @@ struct NoticeView: View {
 
                 if viewModel.isLoading && viewModel.notices.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {

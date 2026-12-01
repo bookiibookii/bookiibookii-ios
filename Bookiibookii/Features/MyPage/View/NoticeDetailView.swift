@@ -19,7 +19,7 @@ struct NoticeDetailView: View {
 
                 if viewModel.isLoading && viewModel.detail == nil {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else if let detail = viewModel.detail {
                     ScrollView(showsIndicators: false) {

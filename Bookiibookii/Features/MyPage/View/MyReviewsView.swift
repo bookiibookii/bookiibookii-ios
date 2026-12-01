@@ -27,7 +27,7 @@ struct MyReviewsView: View {
 
                 if viewModel.isLoading && currentReviewsEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -41,7 +41,7 @@ struct MyReviewsView: View {
                             }
 
                             if viewModel.isLoadingMore {
-                                ProgressView()
+                                ProgressView().accessibilityLabel(A11yLabel.loading)
                                     .padding(.vertical, 16)
                             }
                         }

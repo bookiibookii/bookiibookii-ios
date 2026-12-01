@@ -140,7 +140,7 @@ struct OtherProfileView: View {
             ProfilePlaceholder(imageUrl: viewModel.profile?.profileImageUrl, size: 52)
 
             if viewModel.isLoading {
-                ProgressView().scaleEffect(0.8)
+                ProgressView().accessibilityLabel(A11yLabel.loading).scaleEffect(0.8)
             } else {
                 Text(viewModel.displayNickname)
                     .pretendardText(size: 20, weight: .semibold)

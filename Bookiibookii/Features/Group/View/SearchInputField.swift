@@ -4,6 +4,7 @@ import SwiftUI
 struct SearchInputField: View {
     @Binding var text: String
     var hint: String = "그룹명, 도서명, 저자로 검색"
+    var inputLabel: String = A11yLabel.groupSearchInput
     let onSubmit: () -> Void
 
     @FocusState private var focused: Bool
@@ -17,6 +18,7 @@ struct SearchInputField: View {
                 .submitLabel(.search)
                 .focused($focused)
                 .onSubmit(submit)
+                .accessibilityLabel(inputLabel)
                 .padding(.leading, 16)
 
             Button(action: submit) {

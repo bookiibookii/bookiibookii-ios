@@ -17,7 +17,7 @@ struct KakaoPlaceSearchView: View {
 
             Group {
                 if viewModel.isLoading {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let message = viewModel.errorMessage {
                     Text(message)

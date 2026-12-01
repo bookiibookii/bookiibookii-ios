@@ -51,6 +51,7 @@ struct DeliveryAddressFormSheet: View {
                 VStack(spacing: 16) {
                     optionalField(
                         title: "별명",
+                        a11yLabel: A11yLabel.placeNameInput,
                         placeholder: "예) 집, 학교, 회사",
                         text: $formState.placeName
                     )
@@ -59,12 +60,14 @@ struct DeliveryAddressFormSheet: View {
 
                     optionalField(
                         title: "상세 주소",
+                        a11yLabel: A11yLabel.addressDetailInput,
                         placeholder: "상세 주소를 입력해주세요",
                         text: $formState.addressDetail
                     )
 
                     requiredField(
                         title: "수령인",
+                        a11yLabel: A11yLabel.receiverNameInput,
                         placeholder: "수령인을 입력해주세요",
                         text: $formState.receiverName
                     )
@@ -169,7 +172,7 @@ struct DeliveryAddressFormSheet: View {
         }
     }
 
-    private func optionalField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func optionalField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 4) {
                 Text(title)
@@ -181,15 +184,15 @@ struct DeliveryAddressFormSheet: View {
             }
 
             textField(placeholder: placeholder, text: text)
-                .accessibilityLabel(title)
+                .accessibilityLabel(a11yLabel)
         }
     }
 
-    private func requiredField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func requiredField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             requiredLabel(title)
             textField(placeholder: placeholder, text: text)
-                .accessibilityLabel(title)
+                .accessibilityLabel(a11yLabel)
         }
     }
 

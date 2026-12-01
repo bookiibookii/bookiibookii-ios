@@ -22,7 +22,7 @@ struct OtherUserBookShelfView: View {
 
                 if viewModel.isLoading && viewModel.representativeBooks.isEmpty && viewModel.favoriteBooks.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {
@@ -223,7 +223,7 @@ struct OtherUserBookShelfView: View {
             }
             .buttonStyle(.plain)
             .accessibilityLabel(viewModel.isGridView ? A11yLabel.viewAsList : A11yLabel.viewAsAlbum)
-            .accessibilityValue(A11yLabel.bookCountOf(viewModel.completedBooks.count))
+            .accessibilityValue(A11yLabel.bookTotalOf(viewModel.completedBooks.count))
 
             Spacer(minLength: 8)
 

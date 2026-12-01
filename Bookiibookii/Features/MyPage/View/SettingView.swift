@@ -59,7 +59,7 @@ struct SettingView: View {
 
             if isProcessingLogout {
                 Color.black.opacity(0.15).ignoresSafeArea()
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
             }
         }
         .alert("안내", isPresented: Binding(

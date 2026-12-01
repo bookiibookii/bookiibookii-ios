@@ -69,7 +69,7 @@ struct LibraryGroupReviewEditView: View {
             CustomNavigationBar(title: "후기 수정", onBack: { container.navigationRouter.pop() })
 
             if viewModel.isLoading {
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if let errorMessage = viewModel.errorMessage {
                 VStack(spacing: 16) {

@@ -146,10 +146,10 @@ private struct TrackerProfileColumn: View {
         .accessibilityLabel(
             showProgress
                 ? A11yLabel.readingProgressOf(
-                    profile.nickname, profile.bookTitle.stripBookSubtitle(),
+                    profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle(),
                     profile.progressLabelOverride ?? "\(profile.progressPercent)%"
                 )
-                : A11yLabel.readingBookOf(profile.nickname, profile.bookTitle.stripBookSubtitle())
+                : A11yLabel.readingBookOf(profile.isMe ? A11yLabel.me : A11yLabel.personOf(profile.nickname), profile.bookTitle.stripBookSubtitle())
         )
     }
 }

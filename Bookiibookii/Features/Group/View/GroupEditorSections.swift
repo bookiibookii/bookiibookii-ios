@@ -615,7 +615,7 @@ struct CustomRuleRow: View {
                 .pretendardText(size: 16)
                 .foregroundColor(Color("grey900"))
                 .tint(Color("main200"))
-                .accessibilityLabel(A11yLabel.ruleInput)
+                .accessibilityLabel(A11yLabel.groupRuleInput)
 
             Button(action: onRemove) {
                 Image("ic_x")

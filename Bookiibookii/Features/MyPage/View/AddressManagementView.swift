@@ -144,7 +144,7 @@ struct AddressManagementView: View {
     @ViewBuilder
     private var deliveryContent: some View {
         if viewModel.isLoading && viewModel.deliveries.isEmpty {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 40)
         } else if viewModel.deliveries.isEmpty {
@@ -168,7 +168,7 @@ struct AddressManagementView: View {
     @ViewBuilder
     private var exchangeContent: some View {
         if viewModel.isLoading && viewModel.exchanges.isEmpty {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 40)
         } else if viewModel.exchanges.isEmpty {

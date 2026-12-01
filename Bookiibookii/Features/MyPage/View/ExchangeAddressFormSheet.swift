@@ -50,6 +50,7 @@ struct ExchangeAddressFormSheet: View {
                 VStack(spacing: 16) {
                     optionalField(
                         title: "별명",
+                        a11yLabel: A11yLabel.placeNameInput,
                         placeholder: "예) 학교 앞 카페, 집 근처 역",
                         text: $formState.placeName
                     )
@@ -58,6 +59,7 @@ struct ExchangeAddressFormSheet: View {
 
                     optionalField(
                         title: "상세 안내",
+                        a11yLabel: A11yLabel.placeDetailInput,
                         placeholder: "예) 정문 앞, 주차장 입구",
                         text: $formState.addressDetail
                     )
@@ -170,7 +172,7 @@ struct ExchangeAddressFormSheet: View {
         }
     }
 
-    private func optionalField(title: String, placeholder: String, text: Binding<String>) -> some View {
+    private func optionalField(title: String, a11yLabel: String, placeholder: String, text: Binding<String>) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 4) {
                 Text(title)
@@ -186,7 +188,7 @@ struct ExchangeAddressFormSheet: View {
                 .foregroundColor(Color("grey500")))
             .font(.pretendard(size: 15))
             .foregroundColor(Color("grey900"))
-            .accessibilityLabel(title)
+            .accessibilityLabel(a11yLabel)
             .padding(16)
             .background(Color("white"))
             .overlay(

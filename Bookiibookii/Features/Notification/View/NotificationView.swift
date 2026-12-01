@@ -138,7 +138,7 @@ struct NotificationView: View {
     private var contentArea: some View {
         let vm = selectedTab == .system ? systemVM : keywordVM
         if vm.phase == .loading && vm.items.isEmpty {
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         } else if vm.items.isEmpty {
             ScrollView {
@@ -161,7 +161,7 @@ struct NotificationView: View {
                         }
                     }
                     if vm.isLoadingMore {
-                        ProgressView().padding(.vertical, 12)
+                        ProgressView().accessibilityLabel(A11yLabel.loading).padding(.vertical, 12)
                     }
                 }
                 .padding(.horizontal, 16)

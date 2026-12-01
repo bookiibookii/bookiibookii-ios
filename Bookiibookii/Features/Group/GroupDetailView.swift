@@ -55,7 +55,7 @@ struct GroupDetailView: View {
             ZStack {
                 switch viewModel.phase {
                 case .idle, .loading:
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .tint(Color("main200"))
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 case .failed:

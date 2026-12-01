@@ -150,6 +150,8 @@ struct OnboardingView: View {
         }
         .frame(height: dot)
         .animation(.easeInOut(duration: 0.3), value: viewModel.currentStep)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(A11yLabel.stepProgressOf(min(max(viewModel.currentStep, 1), OnboardingViewModel.totalSteps), OnboardingViewModel.totalSteps))
     }
 
     // MARK: - 서브헤드 카드 (안드로이드 OnbSubHeadCard 대응)
@@ -528,6 +530,7 @@ struct OnboardingView: View {
             Text("\(viewModel.introduction.count)/\(OnboardingViewModel.introMaxLength)")
                 .pretendardText(size: 12)
                 .foregroundColor(Color("grey500"))
+                .accessibilityLabel(A11yLabel.characterCountOf(viewModel.introduction.count, OnboardingViewModel.introMaxLength))
                 .frame(maxWidth: .infinity, alignment: .trailing)
                 .padding(.vertical, 8)
         }
@@ -598,7 +601,7 @@ struct OnboardingView: View {
                 bookSearchInput
 
                 if viewModel.isSearching {
-                    ProgressView().tint(Color("main200"))
+                    ProgressView().accessibilityLabel(A11yLabel.loading).tint(Color("main200"))
                         .frame(maxWidth: .infinity).frame(height: 80)
                 } else if let searchError = viewModel.searchError {
                     Text(searchError)

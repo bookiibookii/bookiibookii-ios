@@ -37,7 +37,7 @@ struct LibraryCardListView: View {
                         groupInfoCard
 
                         if viewModel.isLoading && viewModel.cards.isEmpty {
-                            ProgressView()
+                            ProgressView().accessibilityLabel(A11yLabel.loading)
                                 .frame(maxWidth: .infinity)
                                 .padding(.top, 32)
                         } else if viewModel.cards.isEmpty {
@@ -368,7 +368,7 @@ struct LibraryCardListView: View {
                 } label: {
                     HStack {
                         if viewModel.isRepresentativeMutating || viewModel.isRepresentative == nil {
-                            ProgressView()
+                            ProgressView().accessibilityLabel(A11yLabel.loading)
                                 .controlSize(.small)
                         }
                         Text(

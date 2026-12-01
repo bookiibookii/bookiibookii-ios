@@ -131,6 +131,7 @@ struct GroupApplicantView: View {
                         )
                     }
                 )
+                .accessibilityLabel(A11yLabel.rejectRequestOf(item.name ?? ""))
                 BottomSheetTwoBtnShort(
                     text: "수락",
                     style: .orange,
@@ -142,6 +143,7 @@ struct GroupApplicantView: View {
                         )
                     }
                 )
+                .accessibilityLabel(A11yLabel.acceptRequestOf(item.name ?? ""))
             }
         }
         .padding(20)

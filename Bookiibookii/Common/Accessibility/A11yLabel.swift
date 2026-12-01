@@ -43,6 +43,7 @@ enum A11yLabel {
     static let refresh = "새로고침"
     static let copyLink = "링크 복사"
     static let saveImage = "이미지 저장"
+    static let loading = "불러오는 중"
 
     // MARK: - 상단바 · 탭 · 로그인 · 약관
 
@@ -117,6 +118,7 @@ enum A11yLabel {
     static let hasNewNotification = "새 알림 있음"
     static let required = "필수"
     static let today = "오늘"
+    static let disabled = "사용 중지됨"
     static let newPost = "새 글"
     static let expanded = "펼쳐짐"
     static let collapsed = "접힘"
@@ -126,12 +128,22 @@ enum A11yLabel {
     // MARK: - 형식 라벨
 
     static func userProfileOf(_ nickname: String) -> String { "\(nickname)님 프로필" }
+    /// 형식 라벨에 들어가는 본인 이름
+    static let me = "나"
+    /// 형식 라벨에 들어가는 다른 사람 이름. 본인이면 `me` 를 쓴다.
+    static func personOf(_ nickname: String) -> String { "\(nickname)님" }
+    static func acceptRequestOf(_ nickname: String) -> String { "\(nickname)님 요청 수락" }
+    static func rejectRequestOf(_ nickname: String) -> String { "\(nickname)님 요청 거절" }
+    static func searchGroupByBookOf(_ book: String) -> String { "\(book) 그룹 찾기" }
+    static func stepProgressOf(_ current: Int, _ total: Int) -> String { "\(total)단계 중 \(current)단계" }
+    static func characterCountOf(_ current: Int, _ max: Int) -> String { "\(max)자 중 \(current)자" }
     /// 0.5 단위 점수. 3.0 → "별점 3점", 3.5 → "별점 3.5점"
     static func ratingOf(_ score: Double) -> String { "별점 \(scoreText(score))점" }
     static func dateOf(month: Int, day: Int) -> String { "\(month)월 \(day)일" }
     static func hourOf(_ hour: Int) -> String { "\(hour)시" }
     static func minuteOf(_ minute: Int) -> String { "\(minute)분" }
     static func dDayOf(_ days: Int) -> String { "\(days)일 남음" }
+    static let dDayToday = "오늘 마감"
     static func readingPeriodOf(_ days: Int) -> String { "\(days)일" }
     static func countOf(_ name: String, _ count: Int) -> String { "\(name) \(count)개" }
     static func stepPositionOf(_ current: Int, _ total: Int, _ name: String) -> String { "\(total)단계 중 \(current)단계, \(name)" }
@@ -139,18 +151,17 @@ enum A11yLabel {
     static func memberCountOf(_ current: Int, _ total: Int) -> String { "\(total)명 중 \(current)명" }
     static func bookDetailOf(_ title: String) -> String { "\(title) 상세" }
     static func readingCardOf(_ nickname: String) -> String { "\(nickname)님의 독서카드" }
-    static func groupCardOf(_ group: String, _ book: String, _ days: Int) -> String { "\(group) 그룹, 책 \(book), 예상 독서 기간 \(days)일" }
-    static func readingProgressOf(_ nickname: String, _ book: String, _ progress: String) -> String { "\(nickname)님, \(book), 진행률 \(progress)" }
+    static func groupCardOf(_ group: String, _ book: String, _ days: Int) -> String { "\(group), 책 \(book), 예상 독서 기간 \(days)일" }
+    static func readingProgressOf(_ person: String, _ book: String, _ progress: String) -> String { "\(person), \(book), 진행률 \(progress)" }
     static func trackerDetailOf(_ name: String) -> String { "\(name) 교환 현황" }
     static func keywordCountOf(_ current: Int, _ max: Int) -> String { "키워드 \(max)개 중 \(current)개" }
-    static func bookCountOf(_ count: Int) -> String { "\(count)권" }
     static func bookCountOf(_ current: Int, _ total: Int) -> String { "\(total)권 중 \(current)권" }
+    static func bookTotalOf(_ count: Int) -> String { "\(count)권" }
     /// 진행률을 보여 주지 않는 단계의 프로필 열
-    static func readingBookOf(_ nickname: String, _ book: String) -> String { "\(nickname)님, \(book)" }
+    static func readingBookOf(_ person: String, _ book: String) -> String { "\(person), \(book)" }
     /// 1초마다 바뀌는 카운트다운을 초 없이 읽는다. "1시간 5분" / "5분"
-    static func remainingTimeOf(hours: Int, minutes: Int) -> String {
-        hours > 0 ? "\(hours)시간 \(minutes)분" : "\(minutes)분"
-    }
+    static func remainingTimeOf(hours: Int, minutes: Int) -> String { "\(hours)시간 \(minutes)분" }
+    static func remainingMinutesOf(_ minutes: Int) -> String { "\(minutes)분" }
 
     // MARK: - 단계 이름 (stepPositionOf 의 name)
 
@@ -180,9 +191,14 @@ enum A11yLabel {
     static let inquiryContentInput = "문의 내용"
     static let pageInput = "페이지"
     static let groupNameInput = "그룹명"
-    static let ruleInput = "독서 규칙"
+    static let groupRuleInput = "그룹 규칙"
     static let placeSearchInput = "장소 검색"
     static let phoneNumberInput = "전화번호"
+    static let groupSearchInput = "그룹 검색"
+    static let keywordInput = "알림 받을 키워드"
+    static let receiverNameInput = "수령인"
+    static let placeNameInput = "별명"
+    static let placeDetailInput = "상세 안내"
 
     private static func scoreText(_ score: Double) -> String {
         score.truncatingRemainder(dividingBy: 1) == 0 ? String(Int(score)) : String(format: "%.1f", score)

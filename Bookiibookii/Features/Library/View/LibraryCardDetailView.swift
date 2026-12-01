@@ -109,7 +109,7 @@ struct LibraryCardDetailView: View {
                 header
 
                 if viewModel.isLoading && viewModel.cards.isEmpty {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let card = viewModel.currentCard {
                     detailContent(card)

@@ -22,7 +22,7 @@ struct LibraryGroupReviewView: View {
                 header
 
                 if viewModel.isLoading {
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else if let errorMessage = viewModel.errorMessage {
                     VStack(spacing: 16) {

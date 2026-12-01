@@ -42,7 +42,7 @@ struct AccountWithdrawalView: View {
 
             if viewModel.isLoadingProfile || viewModel.isSubmitting {
                 Color.black.opacity(0.15).ignoresSafeArea()
-                ProgressView()
+                ProgressView().accessibilityLabel(A11yLabel.loading)
             }
 
             if showConfirmPopup {

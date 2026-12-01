@@ -20,7 +20,7 @@ struct FaQView: View {
 
                 if viewModel.isLoading && viewModel.items.isEmpty {
                     Spacer()
-                    ProgressView()
+                    ProgressView().accessibilityLabel(A11yLabel.loading)
                     Spacer()
                 } else {
                     ScrollView(showsIndicators: false) {

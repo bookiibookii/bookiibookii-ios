@@ -135,7 +135,9 @@ private func remainingTimeA11yText(_ totalSeconds: Int) -> String {
     let s = max(totalSeconds, 0)
     if s >= secondsPerDay { return formatRemainingTime(s) }
     let minutes = (s + 59) / 60
-    return A11yLabel.remainingTimeOf(hours: minutes / 60, minutes: minutes % 60)
+    return minutes >= 60
+        ? A11yLabel.remainingTimeOf(hours: minutes / 60, minutes: minutes % 60)
+        : A11yLabel.remainingMinutesOf(minutes)
 }
 
 // 조사 첫 글자 → (받침 있을 때 form, 받침 없을 때 form)

@@ -60,7 +60,7 @@ struct PublicProfileViewerView: View {
     private var content: some View {
         switch viewModel.state {
         case .loading:
-            ProgressView()
+            ProgressView().accessibilityLabel(A11yLabel.loading)
                 .tint(Color("main200"))
         case .error:
             VStack(spacing: 8) {
