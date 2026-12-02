@@ -1,7 +1,7 @@
 import SwiftUI
 import WebKit
 
-struct DaumPostcodeResult: Equatable {
+struct PostcodeResult: Equatable {
     let roadAddress: String
     let jibunAddress: String
     let zonecode: String
@@ -10,9 +10,9 @@ struct DaumPostcodeResult: Equatable {
     let y: Double?
 }
 
-/// 카카오(다음) 우편번호 서비스 WebView — [참고](https://nsios.tistory.com/158)
-struct DaumPostcodeView: UIViewRepresentable {
-    let onComplete: (DaumPostcodeResult) -> Void
+/// 카카오 우편번호 서비스 WebView — [참고](https://nsios.tistory.com/158)
+struct PostcodeView: UIViewRepresentable {
+    let onComplete: (PostcodeResult) -> Void
 
     func makeCoordinator() -> Coordinator {
         Coordinator(onComplete: onComplete)
@@ -30,16 +30,16 @@ struct DaumPostcodeView: UIViewRepresentable {
         webView.isOpaque = false
         webView.backgroundColor = .white
         webView.scrollView.backgroundColor = .white
-        webView.loadHTMLString(Self.html, baseURL: URL(string: "https://t1.daumcdn.net"))
+        webView.loadHTMLString(Self.html, baseURL: URL(string: "https://t1.kakaocdn.net"))
         return webView
     }
 
     func updateUIView(_ uiView: WKWebView, context: Context) {}
 
     final class Coordinator: NSObject, WKNavigationDelegate, WKScriptMessageHandler {
-        private let onComplete: (DaumPostcodeResult) -> Void
+        private let onComplete: (PostcodeResult) -> Void
 
-        init(onComplete: @escaping (DaumPostcodeResult) -> Void) {
+        init(onComplete: @escaping (PostcodeResult) -> Void) {
             self.onComplete = onComplete
         }
 
@@ -55,7 +55,7 @@ struct DaumPostcodeView: UIViewRepresentable {
             guard !road.isEmpty else { return }
 
             onComplete(
-                DaumPostcodeResult(
+                PostcodeResult(
                     roadAddress: road,
                     jibunAddress: body["jibunAddress"] as? String ?? "",
                     zonecode: zone,
@@ -83,7 +83,7 @@ struct DaumPostcodeView: UIViewRepresentable {
         html, body { margin: 0; padding: 0; width: 100%; height: 100%; background: #fff; }
         #layer { width: 100%; height: 100%; }
       </style>
-      <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
+      <script src="https://t1.kakaocdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js"></script>
     </head>
     <body>
       <div id="layer"></div>
@@ -95,13 +95,13 @@ struct DaumPostcodeView: UIViewRepresentable {
         }
 
         function initPostcode() {
-          if (typeof daum === 'undefined' || typeof daum.postcode === 'undefined') {
+          if (typeof kakao === 'undefined' || typeof kakao.postcode === 'undefined') {
             setTimeout(initPostcode, 120);
             return;
           }
 
-          daum.postcode.load(function() {
-            new daum.Postcode({
+          kakao.postcode.load(function() {
+            new kakao.Postcode({
               oncomplete: function(data) {
                 var jibunAddress = data.jibunAddress || data.autoJibunAddress || "";
                 var roadAddress = data.roadAddress || data.autoRoadAddress || jibunAddress;
