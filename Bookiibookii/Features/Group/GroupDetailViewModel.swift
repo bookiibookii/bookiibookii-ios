@@ -26,6 +26,7 @@ final class GroupDetailViewModel: ObservableObject {
     @Published var bookSearchQuery: String = ""
     @Published private(set) var bookSearchResults: [BookItem] = []
     @Published var bookSearchLoading = false
+    private var bookSearchTask: Task<Void, Never>?
     @Published private(set) var bookSearchError: String?
     // 마지막 검색이 성공했지만 0건
     @Published private(set) var bookSearchNoResult = false
@@ -154,8 +155,11 @@ final class GroupDetailViewModel: ObservableObject {
     // 검색 버튼/키보드 액션 — 즉시 검색
     func searchBooks() {
         let trimmed = bookSearchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !trimmed.isEmpty, !bookSearchLoading else { return }
-        Task { await performSearch(keyword: trimmed) }
+        guard !trimmed.isEmpty else { return }
+        // 검색 중에 검색어를 바꿔 다시 검색하면 이전 검색을 취소하고 새 검색어로 검색한다.
+        // (기존: 로딩 중이면 새 검색을 무시 → 이전 결과도 검색어가 달라 버려져 결과가 비어 보였음)
+        bookSearchTask?.cancel()
+        bookSearchTask = Task { await performSearch(keyword: trimmed) }
     }
 
     private func performSearch(keyword: String) async {
@@ -166,16 +170,20 @@ final class GroupDetailViewModel: ObservableObject {
         bookSearchNoResult = false
         do {
             let results = try await service.searchBooks(keyword: keyword, page: 1, size: 10)
+            guard !Task.isCancelled else { return }
             if selectedISBN == nil, bookSearchQuery.trimmingCharacters(in: .whitespacesAndNewlines) == keyword {
                 bookSearchResults = results
                 bookSearchNoResult = results.isEmpty
             }
         } catch {
+            guard !Task.isCancelled else { return }
             if selectedISBN == nil, bookSearchQuery.trimmingCharacters(in: .whitespacesAndNewlines) == keyword {
                 bookSearchResults = []
                 bookSearchError = error.localizedDescription
             }
         }
+        // 취소된(이전) 검색은 새 검색의 로딩 상태를 끄지 않는다.
+        guard !Task.isCancelled else { return }
         bookSearchLoading = false
     }
 
