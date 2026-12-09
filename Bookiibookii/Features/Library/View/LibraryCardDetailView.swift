@@ -442,6 +442,13 @@ struct LibraryCardDetailView: View {
                 textCard(card.asDetail)
             }
 
+            // 카드에 남겨진 반응(나+상대)을 카드 오른쪽 아래에 표시한다.
+            // 반응을 누르면 날아오르는 애니메이션도 이 위치에서 시작한다.
+            cardReactionBadge(card)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(16)
+                .allowsHitTesting(false)
+
             if card.id == viewModel.currentCard?.id {
                 GeometryReader { proxy in
                     ForEach(flyingReactions) { item in
@@ -765,6 +772,27 @@ struct LibraryCardDetailView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
+        }
+    }
+
+    @ViewBuilder
+    private func cardReactionBadge(_ card: LibraryCard) -> some View {
+        let reactions = LibraryCardReaction.allCases.filter {
+            card.activeReactions.contains($0) || (card.reactionCounts[$0] ?? 0) > 0
+        }
+        if !reactions.isEmpty {
+            HStack(spacing: 4) {
+                ForEach(reactions) { reaction in
+                    Image(reaction.iconName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(Capsule().fill(Color("white")))
+            .shadow(color: Color.black.opacity(0.08), radius: 4)
         }
     }
 
