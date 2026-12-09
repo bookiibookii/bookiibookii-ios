@@ -65,10 +65,41 @@ final class LibraryCardDetailViewModel: ObservableObject {
         isLoading = true
         defer { isLoading = false }
 
-        if let detail = try? await libraryService.fetchLibraryCardDetail(cardId: bootstrapCardId) {
+        guard let detail = try? await libraryService.fetchLibraryCardDetail(cardId: bootstrapCardId) else {
+            return
+        }
+
+        // 알림처럼 cardId만으로 진입해도 서재에서 들어온 것처럼 같은 책의 이전·이후 카드로 넘길 수 있도록
+        // 해당 책의 카드 목록을 불러와 현재 카드 위치에서 시작한다. 실패하면 단일 카드로 보여준다.
+        if let siblings = await siblingCards(of: detail),
+           let index = siblings.firstIndex(where: { $0.id == detail.cardId }) {
+            cards = siblings
+            currentIndex = index
+        } else {
             cards = [detail.asListCard]
             currentIndex = 0
         }
+    }
+
+    /// 서재 카드 목록과 같은 기준: 현재 책 카드만(교환독서는 두 책 카드가 함께 내려옴), 페이지순.
+    private func siblingCards(of detail: LibraryCardDetail) async -> [LibraryCard]? {
+        guard let memberBookId = detail.memberBookId,
+              let list = try? await libraryService.fetchLibraryCards(memberBookId: memberBookId) else {
+            return nil
+        }
+        let title = detail.bookTitle?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return list.cards
+            .filter { card in
+                guard !title.isEmpty,
+                      let cardTitle = card.bookTitle?.trimmingCharacters(in: .whitespacesAndNewlines),
+                      !cardTitle.isEmpty else { return true }
+                return cardTitle == title
+            }
+            .sorted {
+                $0.page == $1.page
+                    ? ($0.createdAt ?? "") > ($1.createdAt ?? "")
+                    : $0.page < $1.page
+            }
     }
 
     func selectIndex(_ index: Int) {
