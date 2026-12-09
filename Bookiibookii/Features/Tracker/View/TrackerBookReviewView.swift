@@ -1,6 +1,8 @@
 import SwiftUI
 
 // 별 인덱스(0~4)의 시각 상태.
+private let bookCommentMaxLength = 500
+
 private enum StarState { case empty, subPale, sub }
 
 // 별 인덱스의 현재 상태를 0~10 점수로부터 계산.
@@ -120,10 +122,17 @@ struct TrackerBookReviewView: View {
                     .tint(Color("main200"))
                     .focused($isCommentFocused)
                     .onChange(of: commentInput) { value in
-                        if value.count > 500 { commentInput = String(value.prefix(500)) }
+                        if value.count > bookCommentMaxLength { commentInput = String(value.prefix(bookCommentMaxLength)) }
                     }
             }
             .frame(height: 200)
+            // 최대 글자수를 미리 알 수 있도록 현재/최대 글자수 표기 (독서카드 추가 화면과 같은 스타일)
+            .overlay(alignment: .bottomTrailing) {
+                Text("\(commentInput.count)/\(bookCommentMaxLength)")
+                    .pretendardText(size: 12)
+                    .foregroundColor(Color("grey500"))
+                    .offset(y: 12)
+            }
             .padding(20)
             .background(Color("grey100"))
             .clipShape(RoundedRectangle(cornerRadius: 20))

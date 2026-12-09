@@ -296,6 +296,13 @@ struct LibraryGroupReviewEditView: View {
                 }
         }
         .frame(minHeight: 160)
+        // 최대 글자수를 미리 알 수 있도록 현재/최대 글자수 표기
+        .overlay(alignment: .bottomTrailing) {
+            Text("\(text.wrappedValue.count)/\(maxLength)")
+                .pretendardText(size: 12)
+                .foregroundColor(Color("grey500"))
+                .offset(y: 12)
+        }
         .padding(20)
         .background(Color("grey100"))
         .clipShape(RoundedRectangle(cornerRadius: 20))

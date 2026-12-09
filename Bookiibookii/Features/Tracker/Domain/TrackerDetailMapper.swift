@@ -91,10 +91,13 @@ private func trackerPhasePosition(_ status: String?) -> Int {
     }
 }
 
-// completed=true는 보여주고, 첫 pending 하나는 inProgress로. 나머지 false는 숨김.
-// 화면에는 최신 단계가 위로 오도록 역순 표시
+// completed=true는 보여주고, 첫 pending 하나는 inProgress, 그다음 pending 하나는 upcoming('예정')으로.
+// 나머지 false는 숨김. 화면에는 최신 단계가 위로 오도록 역순 표시
 private func trackerUiSteps(_ steps: [TrackerStepDTO], dDayChipText: String) -> [TrackerStep] {
     let firstPendingIdx = steps.firstIndex(where: { $0.completed != true })
+    let nextPendingIdx = firstPendingIdx.flatMap { first in
+        steps.indices.first(where: { $0 > first && steps[$0].completed != true })
+    }
     var result: [TrackerStep] = []
     for (index, step) in steps.enumerated() {
         if step.completed == true {
@@ -108,6 +111,12 @@ private func trackerUiSteps(_ steps: [TrackerStepDTO], dDayChipText: String) -> 
                 title: step.title ?? "",
                 description: step.description ?? "",
                 status: .inProgress(chipText: dDayChipText)
+            ))
+        } else if index == nextPendingIdx {
+            result.append(TrackerStep(
+                title: step.title ?? "",
+                description: step.description ?? "",
+                status: .upcoming
             ))
         }
     }
