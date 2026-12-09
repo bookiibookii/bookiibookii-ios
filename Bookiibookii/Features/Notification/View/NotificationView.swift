@@ -128,7 +128,11 @@ struct NotificationView: View {
         Task { await vm.markAsRead(item.id) }
 
         if let redirect = NotificationRedirectRouter.fromPayload(item.payload) {
-            NotificationRedirectDispatcher.dispatch(redirect, router: container.navigationRouter)
+            NotificationRedirectDispatcher.dispatch(
+                redirect,
+                router: container.navigationRouter,
+                fromNotificationList: true
+            )
             return
         }
 
