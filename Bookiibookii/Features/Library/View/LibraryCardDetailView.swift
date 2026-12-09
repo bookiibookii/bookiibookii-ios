@@ -47,15 +47,37 @@ struct LibraryCardDetailView: View {
 
     @State private var carouselViewportWidth: CGFloat = 0
 
-    private var cardWidth: CGFloat {
-        let width = carouselViewportWidth > 0
-            ? carouselViewportWidth
-            : UIScreen.main.bounds.width
-        return max(0, width - Self.carouselHorizontalInset * 2)
+    /// 세로 영역 실측값. 카드가 가로 기준 비율로만 커지면 세로가 짧은 기기에서
+    /// 테마 선택·반응 버튼이 화면 밖으로 밀리므로, 남는 높이에 맞춰 카드를 줄인다.
+    @State private var contentViewportHeight: CGFloat = 0
+    @State private var metadataHeight: CGFloat = 0
+    @State private var layoutButtonsHeight: CGFloat = 0
+    private static let carouselTopSpacing: CGFloat = 16
+    private static let contentBottomSpacing: CGFloat = 8
+
+    private var viewportWidth: CGFloat {
+        carouselViewportWidth > 0 ? carouselViewportWidth : UIScreen.main.bounds.width
     }
 
+    /// 가로 기준 카드 높이(피그마 비율)와 화면에 남는 높이 중 작은 값.
     private var cardHeight: CGFloat {
-        cardWidth / Self.cardAspectRatio
+        let widthBased = max(0, viewportWidth - Self.carouselHorizontalInset * 2) / Self.cardAspectRatio
+        guard contentViewportHeight > 0 else { return widthBased }
+        let available = contentViewportHeight
+            - metadataHeight
+            - Self.carouselTopSpacing
+            - layoutButtonsHeight
+            - Self.contentBottomSpacing
+        return max(0, min(widthBased, available))
+    }
+
+    /// 카드 비율은 유지한다. 높이가 줄면 폭도 함께 줄고 좌우 여백이 넓어진다.
+    private var cardWidth: CGFloat {
+        cardHeight * Self.cardAspectRatio
+    }
+
+    private var carouselSideInset: CGFloat {
+        max(Self.carouselHorizontalInset, (viewportWidth - cardWidth) / 2)
     }
 
     /// 안드로이드와 동일: PHOTO overlay→OVERLAY / split→SPLIT, TEXT t1→SPLIT / t2→OVERLAY
@@ -379,23 +401,36 @@ struct LibraryCardDetailView: View {
 
     private func detailContent(_ card: LibraryCard) -> some View {
         VStack(spacing: 0) {
-            metadataSection(card)
+            // 작은 화면에서 카드(가로 기준 비율 고정)와 반응 영역이 함께 들어가지 않아 반응 버튼이 잘리던 문제:
+            // 반응 버튼은 하단에 고정(플로팅)하고, 카드는 남는 높이에 맞춰 줄인다(cardHeight).
+            // 그래도 넘치는 극단적인 경우를 위해 위쪽 콘텐츠는 필요할 때만 세로 스크롤된다.
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 0) {
+                    metadataSection(card)
+                        .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { metadataHeight = $0 }
 
-            cardCarousel
-                .padding(.top, 16)
+                    cardCarousel
+                        .padding(.top, Self.carouselTopSpacing)
 
-            if card.cardType == .image {
-                imageLayoutButtons
+                    Group {
+                        if card.cardType == .image {
+                            imageLayoutButtons
+                        } else {
+                            textThemeButtons
+                        }
+                    }
                     .frame(maxWidth: .infinity)
-            } else {
-                textThemeButtons
-                    .frame(maxWidth: .infinity)
+                    .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { layoutButtonsHeight = $0 }
+                }
+                .padding(.bottom, Self.contentBottomSpacing)
             }
-
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
+            .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { contentViewportHeight = $0 }
 
             reactionButtons(card)
+                .padding(.top, 8)
                 .padding(.bottom, 20)
+                .background(Color("uiBg"))
         }
     }
 
@@ -411,8 +446,11 @@ struct LibraryCardDetailView: View {
             .scrollTargetLayout()
         }
         .scrollTargetBehavior(.viewAligned)
-        .contentMargins(.horizontal, Self.carouselHorizontalInset, for: .scrollContent)
+        .contentMargins(.horizontal, carouselSideInset, for: .scrollContent)
         .scrollPosition(id: $scrolledCardID)
+        // 실측 후 카드 크기가 바뀌면 이전 크기 기준 스크롤 위치가 남아 카드가 한쪽으로 밀린다.
+        // 크기가 바뀔 때 캐러셀을 다시 만들어 현재 카드(scrolledCardID) 위치로 맞춘다.
+        .id(Int(cardWidth.rounded()))
         .frame(height: cardHeight)
         .background(
             GeometryReader { geo in
@@ -433,6 +471,13 @@ struct LibraryCardDetailView: View {
             } else {
                 textCard(card.asDetail)
             }
+
+            // 카드에 남겨진 반응(나+상대)을 카드 오른쪽 아래에 표시한다.
+            // 반응을 누르면 날아오르는 애니메이션도 이 위치에서 시작한다.
+            cardReactionBadge(card)
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottomTrailing)
+                .padding(16)
+                .allowsHitTesting(false)
 
             if card.id == viewModel.currentCard?.id {
                 GeometryReader { proxy in
@@ -757,6 +802,27 @@ struct LibraryCardDetailView: View {
                 startPoint: .topLeading,
                 endPoint: .bottomTrailing
             )
+        }
+    }
+
+    @ViewBuilder
+    private func cardReactionBadge(_ card: LibraryCard) -> some View {
+        let reactions = LibraryCardReaction.allCases.filter {
+            card.activeReactions.contains($0) || (card.reactionCounts[$0] ?? 0) > 0
+        }
+        if !reactions.isEmpty {
+            HStack(spacing: 4) {
+                ForEach(reactions) { reaction in
+                    Image(reaction.iconName)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: 24, height: 24)
+                }
+            }
+            .padding(.horizontal, 8)
+            .padding(.vertical, 4)
+            .background(Capsule().fill(Color("white")))
+            .shadow(color: Color.black.opacity(0.08), radius: 4)
         }
     }
 

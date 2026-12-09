@@ -199,7 +199,7 @@ private extension LibraryCardDetail {
             isMine: isMine,
             isBookmarked: isBookmarked,
             activeReactions: activeReactions,
-            reactionCounts: [:],
+            reactionCounts: reactionCounts,
             createdAt: createdAt,
             messageCount: 0
         )
