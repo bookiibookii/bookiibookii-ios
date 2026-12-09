@@ -379,23 +379,31 @@ struct LibraryCardDetailView: View {
 
     private func detailContent(_ card: LibraryCard) -> some View {
         VStack(spacing: 0) {
-            metadataSection(card)
+            // 작은 화면에서 카드(가로 기준 비율 고정)와 반응 영역이 함께 들어가지 않아 반응 버튼이 잘리던 문제:
+            // 위쪽 콘텐츠는 필요할 때만 세로 스크롤되게 하고, 반응 버튼은 하단에 고정(플로팅)한다.
+            ScrollView(.vertical, showsIndicators: false) {
+                VStack(spacing: 0) {
+                    metadataSection(card)
 
-            cardCarousel
-                .padding(.top, 16)
+                    cardCarousel
+                        .padding(.top, 16)
 
-            if card.cardType == .image {
-                imageLayoutButtons
-                    .frame(maxWidth: .infinity)
-            } else {
-                textThemeButtons
-                    .frame(maxWidth: .infinity)
+                    if card.cardType == .image {
+                        imageLayoutButtons
+                            .frame(maxWidth: .infinity)
+                    } else {
+                        textThemeButtons
+                            .frame(maxWidth: .infinity)
+                    }
+                }
+                .padding(.bottom, 8)
             }
-
-            Spacer(minLength: 0)
+            .scrollBounceBehavior(.basedOnSize)
 
             reactionButtons(card)
+                .padding(.top, 8)
                 .padding(.bottom, 20)
+                .background(Color("uiBg"))
         }
     }
 
