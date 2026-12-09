@@ -448,6 +448,9 @@ struct LibraryCardDetailView: View {
         .scrollTargetBehavior(.viewAligned)
         .contentMargins(.horizontal, carouselSideInset, for: .scrollContent)
         .scrollPosition(id: $scrolledCardID)
+        // 실측 후 카드 크기가 바뀌면 이전 크기 기준 스크롤 위치가 남아 카드가 한쪽으로 밀린다.
+        // 크기가 바뀔 때 캐러셀을 다시 만들어 현재 카드(scrolledCardID) 위치로 맞춘다.
+        .id(Int(cardWidth.rounded()))
         .frame(height: cardHeight)
         .background(
             GeometryReader { geo in
