@@ -8,6 +8,8 @@ struct BookStarRatingView: View {
     let rating: Double
     var starSize: CGFloat = 16
     var spacing: CGFloat = 0
+    /// 빈 별 테두리 색. 화면마다 기존 디자인 색을 유지할 수 있도록 지정 가능.
+    var emptyColor: Color = Color("grey300")
 
     var body: some View {
         HStack(spacing: spacing) {
@@ -26,7 +28,7 @@ struct BookStarRatingView: View {
                 starImage("ic_star_fill", Color("sub100"))
                 starImage("ic_star", Color("sub200"))
             } else {
-                starImage("ic_star", Color("grey300"))
+                starImage("ic_star", emptyColor)
             }
         }
         .frame(width: starSize, height: starSize)
