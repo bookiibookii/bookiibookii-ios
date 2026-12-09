@@ -291,8 +291,10 @@ private struct ProfileShareDayNightToggle: View {
             HStack(spacing: 0) {
                 if isDark {
                     Image("ic_dark")
+                        .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
+                        .foregroundColor(Color("white"))
                         .frame(width: 14, height: 14)
                     Spacer(minLength: 0)
                     Circle()
@@ -304,8 +306,10 @@ private struct ProfileShareDayNightToggle: View {
                         .frame(width: 24, height: 24)
                     Spacer(minLength: 0)
                     Image("ic_light")
+                        .renderingMode(.template)
                         .resizable()
                         .scaledToFit()
+                        .foregroundColor(Color("white"))
                         .frame(width: 14, height: 14)
                 }
             }
@@ -376,8 +380,10 @@ struct ProfileShareCardContent: View {
 
             VStack(spacing: 4) {
                 Image("ic_quote")
+                    .renderingMode(.template)
                     .resizable()
                     .scaledToFit()
+                    .foregroundColor(Color("main200"))
                     .frame(width: 28, height: 28)
 
                 Text(introduction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
@@ -553,8 +559,10 @@ struct ProfileShareCardRenderContent: View {
 
             VStack(spacing: 4) {
                 Image("ic_quote")
+                    .renderingMode(.template)
                     .resizable()
                     .scaledToFit()
+                    .foregroundColor(Color("main200"))
                     .frame(width: 28, height: 28)
 
                 Text(introduction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
