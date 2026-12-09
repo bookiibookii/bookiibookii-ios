@@ -84,7 +84,7 @@ struct MyBookShelfView: View {
         }
         .sheet(isPresented: $viewModel.isRepresentativeEditSheetPresented) {
             RepresentativeBooksEditSheet(viewModel: viewModel)
-                .presentationDetents([.large])
+                .presentationFitContentHeight()
                 .presentationDragIndicator(.hidden)
                 .presentationCornerRadius(20)
         }
