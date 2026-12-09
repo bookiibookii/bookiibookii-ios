@@ -218,7 +218,8 @@ extension LibraryCard {
             isMine: isMine,
             isBookmarked: isBookmarked,
             activeReactions: activeReactions,
-            createdAt: createdAt
+            createdAt: createdAt,
+            reactionCounts: reactionCounts
         )
     }
 
@@ -324,6 +325,8 @@ struct LibraryCardDetail: Equatable {
     let isBookmarked: Bool
     let activeReactions: Set<LibraryCardReaction>
     let createdAt: String?
+    /// 반응별 전체 개수(나+상대). 공개 조회처럼 정보가 없으면 비어 있다.
+    var reactionCounts: [LibraryCardReaction: Int] = [:]
 }
 
 extension LibraryCardDetail {
@@ -346,7 +349,8 @@ extension LibraryCardDetail {
             isMine: isMine,
             isBookmarked: isBookmarked,
             activeReactions: activeReactions,
-            createdAt: createdAt
+            createdAt: createdAt,
+            reactionCounts: reactionCounts
         )
     }
 
@@ -379,7 +383,8 @@ extension LibraryCardDetail {
             isMine: isMine,
             isBookmarked: isBookmarked,
             activeReactions: reactions,
-            createdAt: createdAt
+            createdAt: createdAt,
+            reactionCounts: reactionCounts
         )
     }
 }
@@ -420,17 +425,7 @@ extension GroupCardResponseDTO {
             activeReactions: Set(
                 (myReactions ?? []).compactMap(LibraryCardReaction.init(rawValue:))
             ),
-            reactionCounts: Dictionary(
-                uniqueKeysWithValues: (reactionCounts ?? []).compactMap { item in
-                    guard let rawValue = item.reaction,
-                          let reaction = LibraryCardReaction(rawValue: rawValue),
-                          let count = item.count,
-                          count > 0 else {
-                        return nil
-                    }
-                    return (reaction, count)
-                }
-            ),
+            reactionCounts: domainReactionCounts,
             createdAt: createdAt,
             messageCount: 0
         )
@@ -457,7 +452,22 @@ extension GroupCardResponseDTO {
             activeReactions: Set(
                 (myReactions ?? []).compactMap(LibraryCardReaction.init(rawValue:))
             ),
-            createdAt: createdAt
+            createdAt: createdAt,
+            reactionCounts: domainReactionCounts
+        )
+    }
+
+    var domainReactionCounts: [LibraryCardReaction: Int] {
+        Dictionary(
+            uniqueKeysWithValues: (reactionCounts ?? []).compactMap { item in
+                guard let rawValue = item.reaction,
+                      let reaction = LibraryCardReaction(rawValue: rawValue),
+                      let count = item.count,
+                      count > 0 else {
+                    return nil
+                }
+                return (reaction, count)
+            }
         )
     }
 }
