@@ -393,27 +393,8 @@ private struct MyReviewsReactionChip: View {
 private struct MyReviewsStarRating: View {
     let rating: Double
 
+    // 반 별(0.5점)을 서재 리스트와 같은 표현(연한 채움 + 테두리)으로 통일. 빈 별 색은 기존 화면 색 유지
     var body: some View {
-        HStack(spacing: 0) {
-            ForEach(0..<5, id: \.self) { index in
-                starImage(for: index)
-                    .renderingMode(.template)
-                    .resizable()
-                    .scaledToFit()
-                    .frame(width: 16, height: 16)
-                    .foregroundColor(Color("sub200"))
-            }
-        }
-    }
-
-    private func starImage(for index: Int) -> Image {
-        let threshold = Double(index)
-        if rating >= threshold + 1 {
-            return Image("ic_star_fill")
-        } else if rating >= threshold + 0.5 {
-            return Image("ic_star_half")
-        } else {
-            return Image("ic_star")
-        }
+        BookStarRatingView(rating: rating, starSize: 16, emptyColor: Color("sub200"))
     }
 }
