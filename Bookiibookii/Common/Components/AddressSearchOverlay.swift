@@ -4,12 +4,12 @@ import SwiftUI
 struct AddressSearchOverlay: View {
     let title: String
     let onClose: () -> Void
-    let onSelect: (DaumPostcodeResult) -> Void
+    let onSelect: (PostcodeResult) -> Void
 
     var body: some View {
         VStack(spacing: 0) {
             header
-            DaumPostcodeView { result in
+            PostcodeView { result in
                 onSelect(result)
                 onClose()
             }

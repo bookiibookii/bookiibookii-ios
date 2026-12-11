@@ -61,7 +61,7 @@ struct DeliveryAddressFormState: Equatable {
         return value.range(of: pattern, options: .regularExpression) != nil
     }
 
-    mutating func apply(postcode: DaumPostcodeResult) {
+    mutating func apply(postcode: PostcodeResult) {
         address = postcode.roadAddress
         zipCode = postcode.zonecode
         if placeName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
@@ -290,7 +290,7 @@ final class AddressManagementViewModel: ObservableObject {
         showPlaceSearch = false
     }
 
-    func applyPostcode(_ result: DaumPostcodeResult) {
+    func applyPostcode(_ result: PostcodeResult) {
         deliveryFormState.apply(postcode: result)
         showPostcode = false
     }

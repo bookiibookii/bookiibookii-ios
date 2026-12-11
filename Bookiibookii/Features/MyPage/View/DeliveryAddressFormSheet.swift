@@ -7,7 +7,7 @@ struct DeliveryAddressFormSheet: View {
     let isSaving: Bool
     let onCancel: () -> Void
     let onSave: () -> Void
-    let onSelectAddress: (DaumPostcodeResult) -> Void
+    let onSelectAddress: (PostcodeResult) -> Void
 
     enum Mode {
         case add
